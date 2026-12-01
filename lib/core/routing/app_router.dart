@@ -1,3 +1,5 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nivo/core/helpers/shared_pref_helper.dart';
@@ -5,6 +7,7 @@ import 'package:nivo/core/routing/routes.dart';
 import 'package:nivo/core/utils/shared_pref_keys.dart';
 import 'package:nivo/features/authentication/presentation/screens/create_account_screen.dart';
 import 'package:nivo/features/authentication/presentation/screens/login_screen.dart';
+import 'package:nivo/features/main_shell/presentation/views/main_shell_view.dart';
 import 'package:nivo/features/onboarding/presentation/screens/onboarding_screen.dart';
 
 abstract class AppRouter {
@@ -14,10 +17,20 @@ abstract class AppRouter {
     final onboardingCompleted =
         SharedPrefHelper.getBool(key: SharedPrefKeys.onboardingCompleted) ??
             false;
+    final hasActiveSession =
+        Firebase.apps.isNotEmpty && FirebaseAuth.instance.currentUser != null;
+
+    final String initialLocation;
+    if (hasActiveSession) {
+      initialLocation = Routes.mainShell;
+    } else if (onboardingCompleted) {
+      initialLocation = Routes.login;
+    } else {
+      initialLocation = Routes.onboarding;
+    }
 
     router = GoRouter(
-      initialLocation:
-          onboardingCompleted ? Routes.login : Routes.onboarding,
+      initialLocation: initialLocation,
       routes: [
         GoRoute(
           path: Routes.onboarding,
@@ -25,23 +38,30 @@ abstract class AppRouter {
         ),
         GoRoute(
           path: Routes.login,
-          pageBuilder: (context, state) => _buildAuthTransitionPage(
+          pageBuilder: (context, state) => _buildTransitionPage(
             state: state,
             child: const LoginScreen(),
           ),
         ),
         GoRoute(
           path: Routes.createAccount,
-          pageBuilder: (context, state) => _buildAuthTransitionPage(
+          pageBuilder: (context, state) => _buildTransitionPage(
             state: state,
             child: const CreateAccountScreen(),
+          ),
+        ),
+        GoRoute(
+          path: Routes.mainShell,
+          pageBuilder: (context, state) => _buildTransitionPage(
+            state: state,
+            child: const MainShellView(),
           ),
         ),
       ],
     );
   }
 
-  static CustomTransitionPage<void> _buildAuthTransitionPage({
+  static CustomTransitionPage<void> _buildTransitionPage({
     required GoRouterState state,
     required Widget child,
   }) {

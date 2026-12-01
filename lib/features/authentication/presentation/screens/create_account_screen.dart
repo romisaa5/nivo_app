@@ -50,6 +50,7 @@ class CreateAccountScreen extends StatelessWidget {
                 );
               } else if (state is AuthRegisterSuccess) {
                 AppSnackBar.showSuccess(context, s.authRegisterSuccessMessage);
+                context.go(Routes.mainShell);
               }
             },
             builder: (context, state) {

@@ -67,5 +67,245 @@
   },
   "authLoginSuccessFallback": "Signed in successfully!",
   "authRegisterSuccessMessage": "Your account has been created successfully!",
-  "authSignedOutMessage": "Signed out successfully."
+  "authSignedOutMessage": "Signed out successfully.",
+  "shellTabHome": "Home",
+  "shellTabNevo": "Nevo",
+  "shellTabGrowth": "My Growth",
+  "shellTabPlanner": "Planner",
+  "shellTabLibrary": "Library",
+  "shellResetDemoTooltip": "Reset Demo",
+  "shellLogoutTooltip": "Logout",
+  "shellResetDemoTitle": "Reset demo data?",
+  "shellResetDemoDescription": "All Home dashboard demo interactions will be restored to defaults.",
+  "shellResetDemoConfirm": "Reset",
+  "shellLogoutTitle": "Sign out?",
+  "shellLogoutDescription": "Are you sure you want to sign out of your account?",
+  "shellLogoutConfirm": "Sign out",
+  "shellCancel": "Cancel",
+  "shellDemoResetDone": "Demo state has been reset.",
+  "shellTabComingSoon": "Coming soon to Nivo",
+  "shellTabComingSoonSubtitle": "The {tab} screen is currently being prepared.",
+  "@shellTabComingSoonSubtitle": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreeting": "Hi, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDefaultUserName": "Ahmed",
+  "homeStreakLabel": "{days}-day study streak",
+  "@homeStreakLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMoodBubbleDefault": "Good morning! How are your mood and energy feeling today?",
+  "homeMoodBubbleLogged": "Got it, logged. We'll pace with how you're feeling.",
+  "homeMoodBubbleHeavyDay": "Sounds like a heavy day. Take it one small step at a time.",
+  "homeMoodLabel": "Mood",
+  "homeMoodLegend": "1 Rough — 5 Great",
+  "homeEnergyLabel": "Energy",
+  "homeEnergyLegend": "1 Drained — 5 Full",
+  "homeMentalLoadToggle": "Add: Mental Load (optional)",
+  "homeMentalLoadLabel": "Mental Load",
+  "homeMentalLoadLegend": "1 Light — 5 Overloaded",
+  "homeTodayOverviewTitle": "What's ahead today",
+  "homePlannerButton": "Planner",
+  "homePriorityLearning": "Learning & Knowledge",
+  "homePriorityMentalHealth": "Mental Health",
+  "homeMoreTasksNote": "And {count} more in Planner. Not all of them are mandatory.",
+  "@homeMoreTasksNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNoTasksCalm": "Nothing planned yet. Nobody gets judged for a calm day.",
+  "homeCompletedSessionsToday": "{count} focus sessions completed today",
+  "@homeCompletedSessionsToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNearestDeadline": "Nearest deadline: {title} ({days}d left)",
+  "@homeNearestDeadline": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStartFocusButton": "Start Focus Session",
+  "homeTalkToNevoButton": "Talk to Nevo",
+  "homeFeaturedRecHeader": "One pick for you",
+  "homeDemoChip": "Demo",
+  "homeRecWhyPrefix": "Why:",
+  "homeRecEvidencePrefix": "From sessions:",
+  "homeRecBenefitPrefix": "Benefit:",
+  "homeRecHowPrefix": "How:",
+  "homeRecSaveLibrary": "Save to Library",
+  "homeRecHelpful": "Helpful",
+  "homeRecNotSuitable": "Not for me",
+  "homeRecMyAreas": "My Areas",
+  "homeRecSavedFeedback": "Saved to your Library.",
+  "homeRecHelpfulFeedback": "Thanks! We'll remember this helped.",
+  "homeRecSkippedFeedback": "Got it, switched to another suggestion.",
+  "homeDurationMinutes": "{minutes}m",
+  "@homeDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStudySectionTitle": "Study & Productivity",
+  "homeShowButton": "Show",
+  "homeHideButton": "Hide",
+  "homeStudyCollapsedSubtitle": "Productivity estimate, stats, and analytics. Optional for now.",
+  "homeProductivityHeroTitle": "Today's productivity estimate",
+  "homeExperimentalChip": "Experimental",
+  "homeProductivityHigh": "High productivity",
+  "homeProductivityMedium": "Moderate productivity",
+  "homeProductivityLow": "Low productivity",
+  "homeMetricSleep": "Sleep {hours}h",
+  "@homeMetricSleep": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMetricStudy": "Planned {hours}h",
+  "@homeMetricStudy": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMetricPhone": "Phone yest. {hours}h",
+  "@homeMetricPhone": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMetricStress": "Stress {level}/5",
+  "@homeMetricStress": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "homeProductivityDisclaimer": "This estimate is experimental and combines your check-in with session trends.",
+  "homeEditCheckInButton": "Edit check-in",
+  "homeCheckInEmptyDescription": "Answer 4 quick questions about sleep, stress, and today's plan for an experimental estimate.",
+  "homeStartCheckInButton": "Start daily check-in",
+  "homeReadyToStudyTitle": "Ready to study?",
+  "homeReadyToStudySubtitle": "Zero distractions during your session — Nevo waits until you finish.",
+  "homeReadyToStudyBubble": "Pick a topic or task and I'll track your focus rhythm.",
+  "homeStartNewSessionButton": "Start New Session",
+  "homeTodayRecsTitle": "Suggested for today",
+  "homeNewChip": "New",
+  "homeTodayRecsSubtitle": "Small actions tailored to your state and recent sessions.",
+  "homeAllRecsButton": "All recommendations",
+  "homeWeeklySessionsLabel": "Weekly sessions",
+  "homeStudyTimeLabel": "Study time",
+  "homeGoalsAchievedLabel": "Goals achieved",
+  "homeGoalsRatio": "{done} of {total}",
+  "@homeGoalsRatio": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAvgFocusLabel": "Avg focus",
+  "homeFocusRatio": "{avg} / 5",
+  "@homeFocusRatio": {
+    "placeholders": {
+      "avg": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHoursMinutes": "{hours}h {minutes}m",
+  "@homeHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWeeklyChartTitle": "Your last 7 days",
+  "homeWeeklyChartSubtitle": "In minutes",
+  "homeAnalyticsTitle": "Personal focus patterns",
+  "homeAnalyticsViewFullButton": "View full analysis",
+  "homeAnalyticsLockedText": "Complete {remaining} more sessions to unlock your focus patterns ({current} of {target}).",
+  "@homeAnalyticsLockedText": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAnalyticsViewDetailsButton": "View details",
+  "homeRecentSessionsTitle": "Recent sessions",
+  "homeAllHistoryButton": "Full history",
+  "homeSessionDetailsButton": "Details",
+  "homeSessionMockChip": "Mock",
+  "homeSessionEmptyBubble": "No sessions logged yet today. Your first session starts the log!",
+  "homeSessionDisclaimer": "Sessions marked Mock are sample preview entries.",
+  "checkInTitle": "Daily Check-in",
+  "checkInSubtitle": "Once a day. You can edit it later and your estimate updates.",
+  "checkInBubbleDefault": "Every number here helps me understand your day better.",
+  "checkInBubbleLowSleep": "Low sleep today. Keep sessions shorter and take more breaks.",
+  "checkInBubbleHighStress": "Stress feels high — start with an easy win to build momentum.",
+  "checkInBubbleLowStress": "Calm and steady! Great time to tackle an important task.",
+  "checkInSleepQuestion": "How many hours did you sleep?",
+  "checkInStudyQuestion": "Total study hours planned today?",
+  "checkInPhoneQuestion": "Phone screen time yesterday?",
+  "checkInStressQuestion": "Current stress level (1 calm — 5 very stressed)",
+  "checkInHoursUnit": "{hours}h",
+  "@checkInHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInCalculateButton": "Calculate Experimental Estimate",
+  "checkInBackButton": "Back",
+  "checkInUpdatedSnackbar": "Estimate updated"
 }
+

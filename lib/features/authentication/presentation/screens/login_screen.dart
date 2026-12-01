@@ -54,6 +54,7 @@ class LoginScreen extends StatelessWidget {
                     ? s.authLoginSuccessMessage(name)
                     : s.authLoginSuccessFallback;
                 AppSnackBar.showSuccess(context, message);
+                context.go(Routes.mainShell);
               }
             },
             builder: (context, state) {

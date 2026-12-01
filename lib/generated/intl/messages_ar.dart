@@ -22,6 +22,39 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(name) => "أهلاً بيك يا ${name}! تم تسجيل الدخول بنجاح.";
 
+  static String m1(hours) => "${hours} س";
+
+  static String m2(remaining, current, target) =>
+      "كمل ${remaining} جلسات كمان عشان تفتح أنماط تركيزك (${current} من ${target}).";
+
+  static String m3(count) => "خلصت ${count} جلسات تركيز النهارده";
+
+  static String m4(minutes) => "${minutes} د";
+
+  static String m5(avg) => "${avg} / 5";
+
+  static String m6(done, total) => "${done} من ${total}";
+
+  static String m7(name) => "أهلاً، ${name}";
+
+  static String m8(hours, minutes) => "${hours}س ${minutes}د";
+
+  static String m9(hours) => "موبايل أمس ${hours}h";
+
+  static String m10(hours) => "نوم ${hours}h";
+
+  static String m11(level) => "توتر ${level}/5";
+
+  static String m12(hours) => "مذاكرة مخططة ${hours}h";
+
+  static String m13(count) => "و${count} كمان في المخطط. مش لازم كلهم.";
+
+  static String m14(title, days) => "أقرب موعد: ${title} (باقي ${days} يوم)";
+
+  static String m15(days) => "${days} أيام مذاكرة ورا بعض";
+
+  static String m16(tab) => "شاشة ${tab} قيد التجهيز حاليًا.";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "authBrandName": MessageLookupByLibrary.simpleMessage("NIVO"),
@@ -136,6 +169,211 @@ class MessageLookup extends MessageLookupByLibrary {
     "authSignedOutMessage": MessageLookupByLibrary.simpleMessage(
       "تم تسجيل الخروج بنجاح.",
     ),
+    "checkInBackButton": MessageLookupByLibrary.simpleMessage("رجوع"),
+    "checkInBubbleDefault": MessageLookupByLibrary.simpleMessage(
+      "كل رقم هنا بيساعدني أفهم يومك أحسن.",
+    ),
+    "checkInBubbleHighStress": MessageLookupByLibrary.simpleMessage(
+      "التوتر عالي شوية — ابدأ بأسهل مهمة عشان تدخل في المود.",
+    ),
+    "checkInBubbleLowSleep": MessageLookupByLibrary.simpleMessage(
+      "نومك قليل النهارده. خلي الجلسات قصيرة وخد بريكات أكتر.",
+    ),
+    "checkInBubbleLowStress": MessageLookupByLibrary.simpleMessage(
+      "حالتك هادية ورايقة! وقت ممتاز تخلص فيه حاجة مهمة.",
+    ),
+    "checkInCalculateButton": MessageLookupByLibrary.simpleMessage(
+      "احسب التقدير التجريبي",
+    ),
+    "checkInHoursUnit": m1,
+    "checkInPhoneQuestion": MessageLookupByLibrary.simpleMessage(
+      "استخدمت الموبايل كام ساعة امبارح؟",
+    ),
+    "checkInSleepQuestion": MessageLookupByLibrary.simpleMessage(
+      "نمت كام ساعة؟",
+    ),
+    "checkInStressQuestion": MessageLookupByLibrary.simpleMessage(
+      "مستوى التوتر دلوقتي (1 هادي — 5 متوتر جدًا)",
+    ),
+    "checkInStudyQuestion": MessageLookupByLibrary.simpleMessage(
+      "هتذاكر كام ساعة النهارده إجمالًا؟",
+    ),
+    "checkInSubtitle": MessageLookupByLibrary.simpleMessage(
+      "مرة في اليوم. تقدر تعدّله بعدين والتقدير بيتحدّث.",
+    ),
+    "checkInTitle": MessageLookupByLibrary.simpleMessage("Check-in اليومي"),
+    "checkInUpdatedSnackbar": MessageLookupByLibrary.simpleMessage(
+      "التقدير اتحدّث",
+    ),
+    "homeAllHistoryButton": MessageLookupByLibrary.simpleMessage("كل السجل"),
+    "homeAllRecsButton": MessageLookupByLibrary.simpleMessage("كل الترشيحات"),
+    "homeAnalyticsLockedText": m2,
+    "homeAnalyticsTitle": MessageLookupByLibrary.simpleMessage(
+      "أنماط التركيز الشخصية",
+    ),
+    "homeAnalyticsViewDetailsButton": MessageLookupByLibrary.simpleMessage(
+      "شوف التفاصيل",
+    ),
+    "homeAnalyticsViewFullButton": MessageLookupByLibrary.simpleMessage(
+      "شوف تحليلك الكامل",
+    ),
+    "homeAvgFocusLabel": MessageLookupByLibrary.simpleMessage("متوسط التركيز"),
+    "homeCheckInEmptyDescription": MessageLookupByLibrary.simpleMessage(
+      "جاوب على ٤ أسئلة سريعة عن نومك وتوترك وخطتك النهارده عشان نطلعلك تقدير تجريبي.",
+    ),
+    "homeCompletedSessionsToday": m3,
+    "homeDefaultUserName": MessageLookupByLibrary.simpleMessage("أحمد"),
+    "homeDemoChip": MessageLookupByLibrary.simpleMessage("Demo"),
+    "homeDurationMinutes": m4,
+    "homeEditCheckInButton": MessageLookupByLibrary.simpleMessage(
+      "عدّل الـ check-in",
+    ),
+    "homeEnergyLabel": MessageLookupByLibrary.simpleMessage("الطاقة"),
+    "homeEnergyLegend": MessageLookupByLibrary.simpleMessage(
+      "1 فاضي — 5 مليان",
+    ),
+    "homeExperimentalChip": MessageLookupByLibrary.simpleMessage(
+      "Experimental",
+    ),
+    "homeFeaturedRecHeader": MessageLookupByLibrary.simpleMessage(
+      "ترشيح واحد ليك",
+    ),
+    "homeFocusRatio": m5,
+    "homeGoalsAchievedLabel": MessageLookupByLibrary.simpleMessage(
+      "أهداف اتحققت",
+    ),
+    "homeGoalsRatio": m6,
+    "homeGreeting": m7,
+    "homeHideButton": MessageLookupByLibrary.simpleMessage("إخفاء"),
+    "homeHoursMinutes": m8,
+    "homeMentalLoadLabel": MessageLookupByLibrary.simpleMessage(
+      "الحِمل الذهني",
+    ),
+    "homeMentalLoadLegend": MessageLookupByLibrary.simpleMessage(
+      "1 خفيف — 5 زحمة جدًا",
+    ),
+    "homeMentalLoadToggle": MessageLookupByLibrary.simpleMessage(
+      "زوّد: الحِمل الذهني (اختياري)",
+    ),
+    "homeMetricPhone": m9,
+    "homeMetricSleep": m10,
+    "homeMetricStress": m11,
+    "homeMetricStudy": m12,
+    "homeMoodBubbleDefault": MessageLookupByLibrary.simpleMessage(
+      "صباح الخير! قولي مزاجك وطاقتك عاملين إيه النهارده؟",
+    ),
+    "homeMoodBubbleHeavyDay": MessageLookupByLibrary.simpleMessage(
+      "واضح إنه يوم تقيل شوية. خدها خطوة خطوة ومفيش ضغط.",
+    ),
+    "homeMoodBubbleLogged": MessageLookupByLibrary.simpleMessage(
+      "تمام، سجلتها. هنمشي على قد حالك.",
+    ),
+    "homeMoodLabel": MessageLookupByLibrary.simpleMessage("المزاج"),
+    "homeMoodLegend": MessageLookupByLibrary.simpleMessage("1 وحش — 5 كويس"),
+    "homeMoreTasksNote": m13,
+    "homeNearestDeadline": m14,
+    "homeNewChip": MessageLookupByLibrary.simpleMessage("جديد"),
+    "homeNoTasksCalm": MessageLookupByLibrary.simpleMessage(
+      "مفيش حاجة مخططة. ومحدش بيتحاسب على يوم هادي.",
+    ),
+    "homePlannerButton": MessageLookupByLibrary.simpleMessage("المخطط"),
+    "homePriorityLearning": MessageLookupByLibrary.simpleMessage(
+      "التعلّم والمعرفة",
+    ),
+    "homePriorityMentalHealth": MessageLookupByLibrary.simpleMessage(
+      "الصحة النفسية",
+    ),
+    "homeProductivityDisclaimer": MessageLookupByLibrary.simpleMessage(
+      "التقدير ده تجريبي وبيعتمد على Check-in اليومي ومقارنة جلساتك.",
+    ),
+    "homeProductivityHeroTitle": MessageLookupByLibrary.simpleMessage(
+      "تقدير إنتاجية اليوم",
+    ),
+    "homeProductivityHigh": MessageLookupByLibrary.simpleMessage(
+      "إنتاجية عالية",
+    ),
+    "homeProductivityLow": MessageLookupByLibrary.simpleMessage(
+      "إنتاجية منخفضة",
+    ),
+    "homeProductivityMedium": MessageLookupByLibrary.simpleMessage(
+      "إنتاجية متوسطة",
+    ),
+    "homeReadyToStudyBubble": MessageLookupByLibrary.simpleMessage(
+      "اختار مادة أو مهمة، وأنا هحسبلك الوقت والتركيز.",
+    ),
+    "homeReadyToStudySubtitle": MessageLookupByLibrary.simpleMessage(
+      "مفيش تشتيت أثناء الجلسة — نيفو هيستناك بعد ما تخلص.",
+    ),
+    "homeReadyToStudyTitle": MessageLookupByLibrary.simpleMessage(
+      "جاهز تذاكر؟",
+    ),
+    "homeRecBenefitPrefix": MessageLookupByLibrary.simpleMessage("هتستفيد:"),
+    "homeRecEvidencePrefix": MessageLookupByLibrary.simpleMessage("من جلساتك:"),
+    "homeRecHelpful": MessageLookupByLibrary.simpleMessage("مفيد"),
+    "homeRecHelpfulFeedback": MessageLookupByLibrary.simpleMessage(
+      "شكرًا! هنفتكر إن الترشيح ده نفعك.",
+    ),
+    "homeRecHowPrefix": MessageLookupByLibrary.simpleMessage("إزاي:"),
+    "homeRecMyAreas": MessageLookupByLibrary.simpleMessage("مجالاتي"),
+    "homeRecNotSuitable": MessageLookupByLibrary.simpleMessage("مش مناسب"),
+    "homeRecSaveLibrary": MessageLookupByLibrary.simpleMessage(
+      "احفظ في المكتبة",
+    ),
+    "homeRecSavedFeedback": MessageLookupByLibrary.simpleMessage(
+      "تم حفظ الترشيح في مكتبتك.",
+    ),
+    "homeRecSkippedFeedback": MessageLookupByLibrary.simpleMessage(
+      "تمام، جبنالك ترشيح تاني أنسب.",
+    ),
+    "homeRecWhyPrefix": MessageLookupByLibrary.simpleMessage("ليه:"),
+    "homeRecentSessionsTitle": MessageLookupByLibrary.simpleMessage(
+      "آخر الجلسات",
+    ),
+    "homeSessionDetailsButton": MessageLookupByLibrary.simpleMessage(
+      "التفاصيل",
+    ),
+    "homeSessionDisclaimer": MessageLookupByLibrary.simpleMessage(
+      "الجلسات المعلمة بـ Mock هي بيانات تجريبية للمعاينة.",
+    ),
+    "homeSessionEmptyBubble": MessageLookupByLibrary.simpleMessage(
+      "لسه مسجلتش جلسات النهارده. أول جلسة هتفتح السجل!",
+    ),
+    "homeSessionMockChip": MessageLookupByLibrary.simpleMessage("Mock"),
+    "homeShowButton": MessageLookupByLibrary.simpleMessage("عرض"),
+    "homeStartCheckInButton": MessageLookupByLibrary.simpleMessage(
+      "ابدأ الـ check-in اليومي",
+    ),
+    "homeStartFocusButton": MessageLookupByLibrary.simpleMessage(
+      "ابدأ جلسة تركيز",
+    ),
+    "homeStartNewSessionButton": MessageLookupByLibrary.simpleMessage(
+      "ابدأ جلسة جديدة",
+    ),
+    "homeStreakLabel": m15,
+    "homeStudyCollapsedSubtitle": MessageLookupByLibrary.simpleMessage(
+      "تقدير الإنتاجية والإحصائيات والتحليلات. مش لازم دلوقتي.",
+    ),
+    "homeStudySectionTitle": MessageLookupByLibrary.simpleMessage(
+      "المذاكرة والإنتاجية",
+    ),
+    "homeStudyTimeLabel": MessageLookupByLibrary.simpleMessage("وقت المذاكرة"),
+    "homeTalkToNevoButton": MessageLookupByLibrary.simpleMessage("قول لنيفو"),
+    "homeTodayOverviewTitle": MessageLookupByLibrary.simpleMessage(
+      "اللي قدامك النهارده",
+    ),
+    "homeTodayRecsSubtitle": MessageLookupByLibrary.simpleMessage(
+      "خطوات صغيرة مبنية على حالتك وجلساتك الأخيرة.",
+    ),
+    "homeTodayRecsTitle": MessageLookupByLibrary.simpleMessage(
+      "مقترح لك النهارده",
+    ),
+    "homeWeeklyChartSubtitle": MessageLookupByLibrary.simpleMessage("بالدقايق"),
+    "homeWeeklyChartTitle": MessageLookupByLibrary.simpleMessage(
+      "مذاكرتك آخر 7 أيام",
+    ),
+    "homeWeeklySessionsLabel": MessageLookupByLibrary.simpleMessage(
+      "جلسات الأسبوع",
+    ),
     "onboardingHaveAccount": MessageLookupByLibrary.simpleMessage("عندي حساب"),
     "onboardingHaveAccountMessage": MessageLookupByLibrary.simpleMessage(
       "سيتم توجيهك لتسجيل الدخول قريباً.",
@@ -183,5 +421,34 @@ class MessageLookup extends MessageLookupByLibrary {
     "onboardingWorkflowTitle": MessageLookupByLibrary.simpleMessage(
       "هنعمل إيه سوا؟",
     ),
+    "shellCancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+    "shellDemoResetDone": MessageLookupByLibrary.simpleMessage(
+      "تمت إعادة ضبط بيانات التجربة.",
+    ),
+    "shellLogoutConfirm": MessageLookupByLibrary.simpleMessage("خروج"),
+    "shellLogoutDescription": MessageLookupByLibrary.simpleMessage(
+      "متأكد إنك عايز تسجّل خروجك من حسابك؟",
+    ),
+    "shellLogoutTitle": MessageLookupByLibrary.simpleMessage("تسجيل الخروج؟"),
+    "shellLogoutTooltip": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+    "shellResetDemoConfirm": MessageLookupByLibrary.simpleMessage("إعادة ضبط"),
+    "shellResetDemoDescription": MessageLookupByLibrary.simpleMessage(
+      "هيتم رجوع كل بيانات التجربة في الرئيسية للوضع الافتراضي.",
+    ),
+    "shellResetDemoTitle": MessageLookupByLibrary.simpleMessage(
+      "إعادة ضبط التجربة؟",
+    ),
+    "shellResetDemoTooltip": MessageLookupByLibrary.simpleMessage(
+      "إعادة ضبط التجربة",
+    ),
+    "shellTabComingSoon": MessageLookupByLibrary.simpleMessage(
+      "قريبًا في نيفو",
+    ),
+    "shellTabComingSoonSubtitle": m16,
+    "shellTabGrowth": MessageLookupByLibrary.simpleMessage("رحلتي"),
+    "shellTabHome": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "shellTabLibrary": MessageLookupByLibrary.simpleMessage("مكتبتي"),
+    "shellTabNevo": MessageLookupByLibrary.simpleMessage("نيفو"),
+    "shellTabPlanner": MessageLookupByLibrary.simpleMessage("المخطط"),
   };
 }

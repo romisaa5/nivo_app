@@ -67,5 +67,245 @@
   },
   "authLoginSuccessFallback": "تم تسجيل الدخول بنجاح!",
   "authRegisterSuccessMessage": "تم إنشاء حسابك بنجاح!",
-  "authSignedOutMessage": "تم تسجيل الخروج بنجاح."
+  "authSignedOutMessage": "تم تسجيل الخروج بنجاح.",
+  "shellTabHome": "الرئيسية",
+  "shellTabNevo": "نيفو",
+  "shellTabGrowth": "رحلتي",
+  "shellTabPlanner": "المخطط",
+  "shellTabLibrary": "مكتبتي",
+  "shellResetDemoTooltip": "إعادة ضبط التجربة",
+  "shellLogoutTooltip": "تسجيل الخروج",
+  "shellResetDemoTitle": "إعادة ضبط التجربة؟",
+  "shellResetDemoDescription": "هيتم رجوع كل بيانات التجربة في الرئيسية للوضع الافتراضي.",
+  "shellResetDemoConfirm": "إعادة ضبط",
+  "shellLogoutTitle": "تسجيل الخروج؟",
+  "shellLogoutDescription": "متأكد إنك عايز تسجّل خروجك من حسابك؟",
+  "shellLogoutConfirm": "خروج",
+  "shellCancel": "إلغاء",
+  "shellDemoResetDone": "تمت إعادة ضبط بيانات التجربة.",
+  "shellTabComingSoon": "قريبًا في نيفو",
+  "shellTabComingSoonSubtitle": "شاشة {tab} قيد التجهيز حاليًا.",
+  "@shellTabComingSoonSubtitle": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreeting": "أهلاً، {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDefaultUserName": "أحمد",
+  "homeStreakLabel": "{days} أيام مذاكرة ورا بعض",
+  "@homeStreakLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMoodBubbleDefault": "صباح الخير! قولي مزاجك وطاقتك عاملين إيه النهارده؟",
+  "homeMoodBubbleLogged": "تمام، سجلتها. هنمشي على قد حالك.",
+  "homeMoodBubbleHeavyDay": "واضح إنه يوم تقيل شوية. خدها خطوة خطوة ومفيش ضغط.",
+  "homeMoodLabel": "المزاج",
+  "homeMoodLegend": "1 وحش — 5 كويس",
+  "homeEnergyLabel": "الطاقة",
+  "homeEnergyLegend": "1 فاضي — 5 مليان",
+  "homeMentalLoadToggle": "زوّد: الحِمل الذهني (اختياري)",
+  "homeMentalLoadLabel": "الحِمل الذهني",
+  "homeMentalLoadLegend": "1 خفيف — 5 زحمة جدًا",
+  "homeTodayOverviewTitle": "اللي قدامك النهارده",
+  "homePlannerButton": "المخطط",
+  "homePriorityLearning": "التعلّم والمعرفة",
+  "homePriorityMentalHealth": "الصحة النفسية",
+  "homeMoreTasksNote": "و{count} كمان في المخطط. مش لازم كلهم.",
+  "@homeMoreTasksNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNoTasksCalm": "مفيش حاجة مخططة. ومحدش بيتحاسب على يوم هادي.",
+  "homeCompletedSessionsToday": "خلصت {count} جلسات تركيز النهارده",
+  "@homeCompletedSessionsToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNearestDeadline": "أقرب موعد: {title} (باقي {days} يوم)",
+  "@homeNearestDeadline": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStartFocusButton": "ابدأ جلسة تركيز",
+  "homeTalkToNevoButton": "قول لنيفو",
+  "homeFeaturedRecHeader": "ترشيح واحد ليك",
+  "homeDemoChip": "Demo",
+  "homeRecWhyPrefix": "ليه:",
+  "homeRecEvidencePrefix": "من جلساتك:",
+  "homeRecBenefitPrefix": "هتستفيد:",
+  "homeRecHowPrefix": "إزاي:",
+  "homeRecSaveLibrary": "احفظ في المكتبة",
+  "homeRecHelpful": "مفيد",
+  "homeRecNotSuitable": "مش مناسب",
+  "homeRecMyAreas": "مجالاتي",
+  "homeRecSavedFeedback": "تم حفظ الترشيح في مكتبتك.",
+  "homeRecHelpfulFeedback": "شكرًا! هنفتكر إن الترشيح ده نفعك.",
+  "homeRecSkippedFeedback": "تمام، جبنالك ترشيح تاني أنسب.",
+  "homeDurationMinutes": "{minutes} د",
+  "@homeDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStudySectionTitle": "المذاكرة والإنتاجية",
+  "homeShowButton": "عرض",
+  "homeHideButton": "إخفاء",
+  "homeStudyCollapsedSubtitle": "تقدير الإنتاجية والإحصائيات والتحليلات. مش لازم دلوقتي.",
+  "homeProductivityHeroTitle": "تقدير إنتاجية اليوم",
+  "homeExperimentalChip": "Experimental",
+  "homeProductivityHigh": "إنتاجية عالية",
+  "homeProductivityMedium": "إنتاجية متوسطة",
+  "homeProductivityLow": "إنتاجية منخفضة",
+  "homeMetricSleep": "نوم {hours}h",
+  "@homeMetricSleep": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMetricStudy": "مذاكرة مخططة {hours}h",
+  "@homeMetricStudy": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMetricPhone": "موبايل أمس {hours}h",
+  "@homeMetricPhone": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMetricStress": "توتر {level}/5",
+  "@homeMetricStress": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "homeProductivityDisclaimer": "التقدير ده تجريبي وبيعتمد على Check-in اليومي ومقارنة جلساتك.",
+  "homeEditCheckInButton": "عدّل الـ check-in",
+  "homeCheckInEmptyDescription": "جاوب على ٤ أسئلة سريعة عن نومك وتوترك وخطتك النهارده عشان نطلعلك تقدير تجريبي.",
+  "homeStartCheckInButton": "ابدأ الـ check-in اليومي",
+  "homeReadyToStudyTitle": "جاهز تذاكر؟",
+  "homeReadyToStudySubtitle": "مفيش تشتيت أثناء الجلسة — نيفو هيستناك بعد ما تخلص.",
+  "homeReadyToStudyBubble": "اختار مادة أو مهمة، وأنا هحسبلك الوقت والتركيز.",
+  "homeStartNewSessionButton": "ابدأ جلسة جديدة",
+  "homeTodayRecsTitle": "مقترح لك النهارده",
+  "homeNewChip": "جديد",
+  "homeTodayRecsSubtitle": "خطوات صغيرة مبنية على حالتك وجلساتك الأخيرة.",
+  "homeAllRecsButton": "كل الترشيحات",
+  "homeWeeklySessionsLabel": "جلسات الأسبوع",
+  "homeStudyTimeLabel": "وقت المذاكرة",
+  "homeGoalsAchievedLabel": "أهداف اتحققت",
+  "homeGoalsRatio": "{done} من {total}",
+  "@homeGoalsRatio": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAvgFocusLabel": "متوسط التركيز",
+  "homeFocusRatio": "{avg} / 5",
+  "@homeFocusRatio": {
+    "placeholders": {
+      "avg": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHoursMinutes": "{hours}س {minutes}د",
+  "@homeHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWeeklyChartTitle": "مذاكرتك آخر 7 أيام",
+  "homeWeeklyChartSubtitle": "بالدقايق",
+  "homeAnalyticsTitle": "أنماط التركيز الشخصية",
+  "homeAnalyticsViewFullButton": "شوف تحليلك الكامل",
+  "homeAnalyticsLockedText": "كمل {remaining} جلسات كمان عشان تفتح أنماط تركيزك ({current} من {target}).",
+  "@homeAnalyticsLockedText": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAnalyticsViewDetailsButton": "شوف التفاصيل",
+  "homeRecentSessionsTitle": "آخر الجلسات",
+  "homeAllHistoryButton": "كل السجل",
+  "homeSessionDetailsButton": "التفاصيل",
+  "homeSessionMockChip": "Mock",
+  "homeSessionEmptyBubble": "لسه مسجلتش جلسات النهارده. أول جلسة هتفتح السجل!",
+  "homeSessionDisclaimer": "الجلسات المعلمة بـ Mock هي بيانات تجريبية للمعاينة.",
+  "checkInTitle": "Check-in اليومي",
+  "checkInSubtitle": "مرة في اليوم. تقدر تعدّله بعدين والتقدير بيتحدّث.",
+  "checkInBubbleDefault": "كل رقم هنا بيساعدني أفهم يومك أحسن.",
+  "checkInBubbleLowSleep": "نومك قليل النهارده. خلي الجلسات قصيرة وخد بريكات أكتر.",
+  "checkInBubbleHighStress": "التوتر عالي شوية — ابدأ بأسهل مهمة عشان تدخل في المود.",
+  "checkInBubbleLowStress": "حالتك هادية ورايقة! وقت ممتاز تخلص فيه حاجة مهمة.",
+  "checkInSleepQuestion": "نمت كام ساعة؟",
+  "checkInStudyQuestion": "هتذاكر كام ساعة النهارده إجمالًا؟",
+  "checkInPhoneQuestion": "استخدمت الموبايل كام ساعة امبارح؟",
+  "checkInStressQuestion": "مستوى التوتر دلوقتي (1 هادي — 5 متوتر جدًا)",
+  "checkInHoursUnit": "{hours} س",
+  "@checkInHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInCalculateButton": "احسب التقدير التجريبي",
+  "checkInBackButton": "رجوع",
+  "checkInUpdatedSnackbar": "التقدير اتحدّث"
 }
+
