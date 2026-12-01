@@ -1689,6 +1689,1851 @@ class S {
       args: [],
     );
   }
+
+  /// `إعداد الجلسة`
+  String get focusSetupTitle {
+    return Intl.message(
+      'إعداد الجلسة',
+      name: 'focusSetupTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ظبّط هدفك ومدة التركيز عشان نيفو يظبط الإيقاع معاك.`
+  String get focusSetupSubtitle {
+    return Intl.message(
+      'ظبّط هدفك ومدة التركيز عشان نيفو يظبط الإيقاع معاك.',
+      name: 'focusSetupSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `من غير تقدير`
+  String get focusEstimateWithout {
+    return Intl.message(
+      'من غير تقدير',
+      name: 'focusEstimateWithout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Experimental {score}/100`
+  String focusEstimateChip(int score) {
+    return Intl.message(
+      'Experimental $score/100',
+      name: 'focusEstimateChip',
+      desc: '',
+      args: [score],
+    );
+  }
+
+  /// `اختر نوع المهمة والمدة، وأنا هفضل جنبك من غير إزعاج.`
+  String get focusSetupBubbleDefault {
+    return Intl.message(
+      'اختر نوع المهمة والمدة، وأنا هفضل جنبك من غير إزعاج.',
+      name: 'focusSetupBubbleDefault',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `توترك عالي شوية — ٢٥ دقيقة كفاية عشان تبدأ بهدوء.`
+  String get focusSetupBubbleHighStress {
+    return Intl.message(
+      'توترك عالي شوية — ٢٥ دقيقة كفاية عشان تبدأ بهدوء.',
+      name: 'focusSetupBubbleHighStress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لو الموبايل جنبك، حاول تقلب الشاشة أو تسيبه بعيد شوية.`
+  String get focusSetupBubblePhoneNearby {
+    return Intl.message(
+      'لو الموبايل جنبك، حاول تقلب الشاشة أو تسيبه بعيد شوية.',
+      name: 'focusSetupBubblePhoneNearby',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `طاقتك ممتازة وموبايلك بعيد! جلسة قوية مستنياك.`
+  String get focusSetupBubbleReadyLong {
+    return Intl.message(
+      'طاقتك ممتازة وموبايلك بعيد! جلسة قوية مستنياك.',
+      name: 'focusSetupBubbleReadyLong',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `هدف واضح: {goal}`
+  String focusSetupBubbleWithGoal(String goal) {
+    return Intl.message(
+      'هدف واضح: $goal',
+      name: 'focusSetupBubbleWithGoal',
+      desc: '',
+      args: [goal],
+    );
+  }
+
+  /// `الجلسة`
+  String get focusConfigSectionTitle {
+    return Intl.message(
+      'الجلسة',
+      name: 'focusConfigSectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `هدف الجلسة (اختياري)`
+  String get focusGoalLabel {
+    return Intl.message(
+      'هدف الجلسة (اختياري)',
+      name: 'focusGoalLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مثلاً: أحل 10 مسائل`
+  String get focusGoalHint {
+    return Intl.message(
+      'مثلاً: أحل 10 مسائل',
+      name: 'focusGoalHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نوع المهمة`
+  String get focusTaskTypeLabel {
+    return Intl.message(
+      'نوع المهمة',
+      name: 'focusTaskTypeLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حل مسائل`
+  String get focusTaskProblems {
+    return Intl.message(
+      'حل مسائل',
+      name: 'focusTaskProblems',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مراجعة`
+  String get focusTaskReview {
+    return Intl.message('مراجعة', name: 'focusTaskReview', desc: '', args: []);
+  }
+
+  /// `تلخيص`
+  String get focusTaskSummary {
+    return Intl.message('تلخيص', name: 'focusTaskSummary', desc: '', args: []);
+  }
+
+  /// `قراءة`
+  String get focusTaskReading {
+    return Intl.message('قراءة', name: 'focusTaskReading', desc: '', args: []);
+  }
+
+  /// `المدة (بالدقايق)`
+  String get focusDurationLabel {
+    return Intl.message(
+      'المدة (بالدقايق)',
+      name: 'focusDurationLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حالتك دلوقتي`
+  String get focusStateSectionTitle {
+    return Intl.message(
+      'حالتك دلوقتي',
+      name: 'focusStateSectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التوتر`
+  String get focusStressLabel {
+    return Intl.message('التوتر', name: 'focusStressLabel', desc: '', args: []);
+  }
+
+  /// `1 هادي — 5 متوتر جدًا`
+  String get focusStressLegend {
+    return Intl.message(
+      '1 هادي — 5 متوتر جدًا',
+      name: 'focusStressLegend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الطاقة`
+  String get focusEnergyLabel {
+    return Intl.message('الطاقة', name: 'focusEnergyLabel', desc: '', args: []);
+  }
+
+  /// `1 فاضي — 5 مليان`
+  String get focusEnergyLegend {
+    return Intl.message(
+      '1 فاضي — 5 مليان',
+      name: 'focusEnergyLegend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مكان الموبايل`
+  String get focusPhoneLabel {
+    return Intl.message(
+      'مكان الموبايل',
+      name: 'focusPhoneLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جنبي`
+  String get focusPhoneNearby {
+    return Intl.message('جنبي', name: 'focusPhoneNearby', desc: '', args: []);
+  }
+
+  /// `بعيد عني`
+  String get focusPhoneAway {
+    return Intl.message('بعيد عني', name: 'focusPhoneAway', desc: '', args: []);
+  }
+
+  /// `الكافيين`
+  String get focusCaffeineLabel {
+    return Intl.message(
+      'الكافيين',
+      name: 'focusCaffeineLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شربت`
+  String get focusCaffeineYes {
+    return Intl.message('شربت', name: 'focusCaffeineYes', desc: '', args: []);
+  }
+
+  /// `لا`
+  String get focusCaffeineNo {
+    return Intl.message('لا', name: 'focusCaffeineNo', desc: '', args: []);
+  }
+
+  /// `الجوع`
+  String get focusHungerLabel {
+    return Intl.message('الجوع', name: 'focusHungerLabel', desc: '', args: []);
+  }
+
+  /// `جعان`
+  String get focusHungerHungry {
+    return Intl.message('جعان', name: 'focusHungerHungry', desc: '', args: []);
+  }
+
+  /// `شبعان`
+  String get focusHungerFull {
+    return Intl.message('شبعان', name: 'focusHungerFull', desc: '', args: []);
+  }
+
+  /// `قبل ما تبدأ`
+  String get focusPreRecTitle {
+    return Intl.message(
+      'قبل ما تبدأ',
+      name: 'focusPreRecTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ترشيح`
+  String get focusPreRecChip {
+    return Intl.message('ترشيح', name: 'focusPreRecChip', desc: '', args: []);
+  }
+
+  /// `ابدأ جلسة التركيز`
+  String get focusStartButton {
+    return Intl.message(
+      'ابدأ جلسة التركيز',
+      name: 'focusStartButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `رجوع`
+  String get focusBackButton {
+    return Intl.message('رجوع', name: 'focusBackButton', desc: '', args: []);
+  }
+
+  /// `جلسة قيد التنفيذ`
+  String get focusInProgressTopBar {
+    return Intl.message(
+      'جلسة قيد التنفيذ',
+      name: 'focusInProgressTopBar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المتبقي`
+  String get focusRemainingLabel {
+    return Intl.message(
+      'المتبقي',
+      name: 'focusRemainingLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عرض مُسرّع: الثانية = دقيقة`
+  String get focusSpeedDemoBadge {
+    return Intl.message(
+      'عرض مُسرّع: الثانية = دقيقة',
+      name: 'focusSpeedDemoBadge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مكملين بهدوء… خطوة بخطوة.`
+  String get focusCheer1 {
+    return Intl.message(
+      'مكملين بهدوء… خطوة بخطوة.',
+      name: 'focusCheer1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تركيزك دلوقتي أهم من السرعة.`
+  String get focusCheer2 {
+    return Intl.message(
+      'تركيزك دلوقتي أهم من السرعة.',
+      name: 'focusCheer2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سيب الموبايل على جنب واستمر.`
+  String get focusCheer3 {
+    return Intl.message(
+      'سيب الموبايل على جنب واستمر.',
+      name: 'focusCheer3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إنت ماشي كويس جدًا، كمل!`
+  String get focusCheer4 {
+    return Intl.message(
+      'إنت ماشي كويس جدًا، كمل!',
+      name: 'focusCheer4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `دقايق صغيرة بتفرق كتير في الآخر.`
+  String get focusCheer5 {
+    return Intl.message(
+      'دقايق صغيرة بتفرق كتير في الآخر.',
+      name: 'focusCheer5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أنا هنا ساكت، بس بشجعك!`
+  String get focusCheer6 {
+    return Intl.message(
+      'أنا هنا ساكت، بس بشجعك!',
+      name: 'focusCheer6',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خلّصت بدري`
+  String get focusFinishEarlyButton {
+    return Intl.message(
+      'خلّصت بدري',
+      name: 'focusFinishEarlyButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وقّفت الجلسة`
+  String get focusAbandonButton {
+    return Intl.message(
+      'وقّفت الجلسة',
+      name: 'focusAbandonButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تسريع العرض (60x)`
+  String get focusSpeedToggleNormal {
+    return Intl.message(
+      'تسريع العرض (60x)',
+      name: 'focusSpeedToggleNormal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `السرعة العادية (1x)`
+  String get focusSpeedToggleFast {
+    return Intl.message(
+      'السرعة العادية (1x)',
+      name: 'focusSpeedToggleFast',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `توقّف الجلسة دلوقتي؟`
+  String get focusAbandonConfirmTitle {
+    return Intl.message(
+      'توقّف الجلسة دلوقتي؟',
+      name: 'focusAbandonConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تقدر تسجّل الوقت اللي ذاكرته كجلسة متوقفة أو تمسحها.`
+  String get focusAbandonConfirmDesc {
+    return Intl.message(
+      'تقدر تسجّل الوقت اللي ذاكرته كجلسة متوقفة أو تمسحها.',
+      name: 'focusAbandonConfirmDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وقّف الجلسة`
+  String get focusAbandonConfirmYes {
+    return Intl.message(
+      'وقّف الجلسة',
+      name: 'focusAbandonConfirmYes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وقّفت الجلسة`
+  String get focusAbandonTitle {
+    return Intl.message(
+      'وقّفت الجلسة',
+      name: 'focusAbandonTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المدة الفعلية: {duration}`
+  String focusAbandonDurationLabel(String duration) {
+    return Intl.message(
+      'المدة الفعلية: $duration',
+      name: 'focusAbandonDurationLabel',
+      desc: '',
+      args: [duration],
+    );
+  }
+
+  /// `مفيش مشكلة خالص. أحيانًا الوقفة بتكون أذكى قرار.`
+  String get focusAbandonBubble {
+    return Intl.message(
+      'مفيش مشكلة خالص. أحيانًا الوقفة بتكون أذكى قرار.',
+      name: 'focusAbandonBubble',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تسجيل الجلسة المتوقفة بيساعد نيفو يفهم إيه اللي بيقطع تركيزك من غير أي لوم.`
+  String get focusAbandonNote {
+    return Intl.message(
+      'تسجيل الجلسة المتوقفة بيساعد نيفو يفهم إيه اللي بيقطع تركيزك من غير أي لوم.',
+      name: 'focusAbandonNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سجّلها كمتوقفة`
+  String get focusLogAbandonedButton {
+    return Intl.message(
+      'سجّلها كمتوقفة',
+      name: 'focusLogAbandonedButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `امسحها`
+  String get focusDiscardSessionButton {
+    return Intl.message(
+      'امسحها',
+      name: 'focusDiscardSessionButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خلّصت المدة كلها!`
+  String get focusCompletedFullTitle {
+    return Intl.message(
+      'خلّصت المدة كلها!',
+      name: 'focusCompletedFullTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الجلسة خلصت`
+  String get focusCompletedEarlyTitle {
+    return Intl.message(
+      'الجلسة خلصت',
+      name: 'focusCompletedEarlyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الفعلي: {actual} من {planned}`
+  String focusActualVsPlanned(String actual, String planned) {
+    return Intl.message(
+      'الفعلي: $actual من $planned',
+      name: 'focusActualVsPlanned',
+      desc: '',
+      args: [actual, planned],
+    );
+  }
+
+  /// `قولّي الجلسة كانت إزاي`
+  String get focusReflectionTitle {
+    return Intl.message(
+      'قولّي الجلسة كانت إزاي',
+      name: 'focusReflectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `البريكات`
+  String get focusBreaksLabel {
+    return Intl.message(
+      'البريكات',
+      name: 'focusBreaksLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `٠`
+  String get focusBreaks0 {
+    return Intl.message('٠', name: 'focusBreaks0', desc: '', args: []);
+  }
+
+  /// `١`
+  String get focusBreaks1 {
+    return Intl.message('١', name: 'focusBreaks1', desc: '', args: []);
+  }
+
+  /// `٢`
+  String get focusBreaks2 {
+    return Intl.message('٢', name: 'focusBreaks2', desc: '', args: []);
+  }
+
+  /// `٣+`
+  String get focusBreaks3Plus {
+    return Intl.message('٣+', name: 'focusBreaks3Plus', desc: '', args: []);
+  }
+
+  /// `المشتتات`
+  String get focusDistractionsLabel {
+    return Intl.message(
+      'المشتتات',
+      name: 'focusDistractionsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `٠`
+  String get focusDistractions0 {
+    return Intl.message('٠', name: 'focusDistractions0', desc: '', args: []);
+  }
+
+  /// `١–٢`
+  String get focusDistractions1To2 {
+    return Intl.message(
+      '١–٢',
+      name: 'focusDistractions1To2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `٣–٥`
+  String get focusDistractions3To5 {
+    return Intl.message(
+      '٣–٥',
+      name: 'focusDistractions3To5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `٦+`
+  String get focusDistractions6Plus {
+    return Intl.message(
+      '٦+',
+      name: 'focusDistractions6Plus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إنجاز الهدف`
+  String get focusGoalOutcomeLabel {
+    return Intl.message(
+      'إنجاز الهدف',
+      name: 'focusGoalOutcomeLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خلصت هدفي`
+  String get focusOutcomeMet {
+    return Intl.message(
+      'خلصت هدفي',
+      name: 'focusOutcomeMet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خلصت جزء منه`
+  String get focusOutcomePartial {
+    return Intl.message(
+      'خلصت جزء منه',
+      name: 'focusOutcomePartial',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ماخلصتوش`
+  String get focusOutcomeMissed {
+    return Intl.message(
+      'ماخلصتوش',
+      name: 'focusOutcomeMissed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مستوى التركيز`
+  String get focusRatingLabel {
+    return Intl.message(
+      'مستوى التركيز',
+      name: 'focusRatingLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `صعوبة المهمة (اختياري)`
+  String get focusDifficultyLabel {
+    return Intl.message(
+      'صعوبة المهمة (اختياري)',
+      name: 'focusDifficultyLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حفظ الجلسة`
+  String get focusSaveButton {
+    return Intl.message(
+      'حفظ الجلسة',
+      name: 'focusSaveButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اتحفظت الجلسة`
+  String get focusSavedSnackbar {
+    return Intl.message(
+      'اتحفظت الجلسة',
+      name: 'focusSavedSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ملخص الجلسة`
+  String get focusSummaryTitle {
+    return Intl.message(
+      'ملخص الجلسة',
+      name: 'focusSummaryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `متوقفة`
+  String get focusAbandonedChip {
+    return Intl.message(
+      'متوقفة',
+      name: 'focusAbandonedChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المدة الفعلية`
+  String get focusSummaryDurationStat {
+    return Intl.message(
+      'المدة الفعلية',
+      name: 'focusSummaryDurationStat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `البريكات`
+  String get focusSummaryBreaksStat {
+    return Intl.message(
+      'البريكات',
+      name: 'focusSummaryBreaksStat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المشتتات`
+  String get focusSummaryDistractionsStat {
+    return Intl.message(
+      'المشتتات',
+      name: 'focusSummaryDistractionsStat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التركيز المسجّل`
+  String get focusSummaryFocusStat {
+    return Intl.message(
+      'التركيز المسجّل',
+      name: 'focusSummaryFocusStat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أداءك الفعلي كان أقوى من التقدير! استمر على نفس الإيقاع.`
+  String get focusComparisonHigh {
+    return Intl.message(
+      'أداءك الفعلي كان أقوى من التقدير! استمر على نفس الإيقاع.',
+      name: 'focusComparisonHigh',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `النتيجة ماشية مع تقدير اليوم بشكل قريب جدًا.`
+  String get focusComparisonMatched {
+    return Intl.message(
+      'النتيجة ماشية مع تقدير اليوم بشكل قريب جدًا.',
+      name: 'focusComparisonMatched',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التشتت أو التعب أثّروا شوية — جرّب جلسة أقصر المرة الجاية.`
+  String get focusComparisonLow {
+    return Intl.message(
+      'التشتت أو التعب أثّروا شوية — جرّب جلسة أقصر المرة الجاية.',
+      name: 'focusComparisonLow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `قبل الجلسة — تقدير اليوم`
+  String get focusBeforeCardTitle {
+    return Intl.message(
+      'قبل الجلسة — تقدير اليوم',
+      name: 'focusBeforeCardTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مفيش check-in اتسجل النهارده للمقارنة.`
+  String get focusBeforeEmptyNote {
+    return Intl.message(
+      'مفيش check-in اتسجل النهارده للمقارنة.',
+      name: 'focusBeforeEmptyNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بعد الجلسة — تركيزك وإنجاز هدفك`
+  String get focusAfterCardTitle {
+    return Intl.message(
+      'بعد الجلسة — تركيزك وإنجاز هدفك',
+      name: 'focusAfterCardTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الجلسة اتسجلت كمتوقفة ومش بتتحسب في تقييم الأهداف.`
+  String get focusAfterAbandonedNote {
+    return Intl.message(
+      'الجلسة اتسجلت كمتوقفة ومش بتتحسب في تقييم الأهداف.',
+      name: 'focusAfterAbandonedNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حالتك وقت الجلسة`
+  String get focusConditionsTitle {
+    return Intl.message(
+      'حالتك وقت الجلسة',
+      name: 'focusConditionsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الخطوة الجاية`
+  String get focusNextStepTitle {
+    return Intl.message(
+      'الخطوة الجاية',
+      name: 'focusNextStepTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الرئيسية`
+  String get focusHomeAction {
+    return Intl.message(
+      'الرئيسية',
+      name: 'focusHomeAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جلسة جديدة`
+  String get focusNewSessionAction {
+    return Intl.message(
+      'جلسة جديدة',
+      name: 'focusNewSessionAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `السجل`
+  String get focusHistoryAction {
+    return Intl.message(
+      'السجل',
+      name: 'focusHistoryAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سجل الجلسات`
+  String get focusHistoryTitle {
+    return Intl.message(
+      'سجل الجلسات',
+      name: 'focusHistoryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لسه مفيش جلسات مسجلة. ابدأ أول جلسة تركيز دلوقتي!`
+  String get focusHistoryEmpty {
+    return Intl.message(
+      'لسه مفيش جلسات مسجلة. ابدأ أول جلسة تركيز دلوقتي!',
+      name: 'focusHistoryEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} د`
+  String focusMinutesShort(int count) {
+    return Intl.message(
+      '$count د',
+      name: 'focusMinutesShort',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} ث`
+  String focusSecondsShort(int count) {
+    return Intl.message(
+      '$count ث',
+      name: 'focusSecondsShort',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `حسابي`
+  String get shellTabProfile {
+    return Intl.message('حسابي', name: 'shellTabProfile', desc: '', args: []);
+  }
+
+  /// `الملف الشخصي والإعدادات`
+  String get profileTitle {
+    return Intl.message(
+      'الملف الشخصي والإعدادات',
+      name: 'profileTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ahmed.focus@nivo.app`
+  String get profileDefaultEmail {
+    return Intl.message(
+      'ahmed.focus@nivo.app',
+      name: 'profileDefaultEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعديل الملف الشخصي`
+  String get profileEditButton {
+    return Intl.message(
+      'تعديل الملف الشخصي',
+      name: 'profileEditButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعديل الاسم`
+  String get profileEditSheetTitle {
+    return Intl.message(
+      'تعديل الاسم',
+      name: 'profileEditSheetTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الاسم ده هيظهر في الترحيب اليومي داخل نيفو.`
+  String get profileEditSheetSubtitle {
+    return Intl.message(
+      'الاسم ده هيظهر في الترحيب اليومي داخل نيفو.',
+      name: 'profileEditSheetSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الاسم`
+  String get profileEditNameLabel {
+    return Intl.message(
+      'الاسم',
+      name: 'profileEditNameLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اكتب اسمك`
+  String get profileEditNameHint {
+    return Intl.message(
+      'اكتب اسمك',
+      name: 'profileEditNameHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حفظ التغييرات`
+  String get profileEditSaveButton {
+    return Intl.message(
+      'حفظ التغييرات',
+      name: 'profileEditSaveButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم تحديث الاسم بنجاح`
+  String get profileEditUpdatedSnackbar {
+    return Intl.message(
+      'تم تحديث الاسم بنجاح',
+      name: 'profileEditUpdatedSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} جلسات`
+  String profileStatSessions(int count) {
+    return Intl.message(
+      '$count جلسات',
+      name: 'profileStatSessions',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{days} أيام streak`
+  String profileStatStreak(int days) {
+    return Intl.message(
+      '$days أيام streak',
+      name: 'profileStatStreak',
+      desc: '',
+      args: [days],
+    );
+  }
+
+  /// `{count} أولويات`
+  String profileStatPriorities(int count) {
+    return Intl.message(
+      '$count أولويات',
+      name: 'profileStatPriorities',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `المظهر`
+  String get profileAppearanceTitle {
+    return Intl.message(
+      'المظهر',
+      name: 'profileAppearanceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اختار الوضع المناسب لتركيزك دلوقتي.`
+  String get profileAppearanceSubtitle {
+    return Intl.message(
+      'اختار الوضع المناسب لتركيزك دلوقتي.',
+      name: 'profileAppearanceSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `داكن`
+  String get profileThemeDark {
+    return Intl.message('داكن', name: 'profileThemeDark', desc: '', args: []);
+  }
+
+  /// `فاتح`
+  String get profileThemeLight {
+    return Intl.message('فاتح', name: 'profileThemeLight', desc: '', args: []);
+  }
+
+  /// `اللغة`
+  String get profileLanguageTitle {
+    return Intl.message(
+      'اللغة',
+      name: 'profileLanguageTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `يتغيّر اتجاه الواجهة واللغة فورًا.`
+  String get profileLanguageSubtitle {
+    return Intl.message(
+      'يتغيّر اتجاه الواجهة واللغة فورًا.',
+      name: 'profileLanguageSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `العربية (AR)`
+  String get profileLangArabic {
+    return Intl.message(
+      'العربية (AR)',
+      name: 'profileLangArabic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `English (EN)`
+  String get profileLangEnglish {
+    return Intl.message(
+      'English (EN)',
+      name: 'profileLangEnglish',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم تغيير اللغة إلى العربية`
+  String get profileLangUpdatedSnackbar {
+    return Intl.message(
+      'تم تغيير اللغة إلى العربية',
+      name: 'profileLangUpdatedSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تفضيلات التطبيق`
+  String get profilePreferencesTitle {
+    return Intl.message(
+      'تفضيلات التطبيق',
+      name: 'profilePreferencesTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تقليل الحركات`
+  String get profileReduceAnimationsTitle {
+    return Intl.message(
+      'تقليل الحركات',
+      name: 'profileReduceAnimationsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تقليل الانتقالات والاهتزازات البصرية.`
+  String get profileReduceAnimationsSubtitle {
+    return Intl.message(
+      'تقليل الانتقالات والاهتزازات البصرية.',
+      name: 'profileReduceAnimationsSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تذكير الـ Check-in اليومي`
+  String get profileDailyReminderTitle {
+    return Intl.message(
+      'تذكير الـ Check-in اليومي',
+      name: 'profileDailyReminderTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تذكير خفيف كل صباح قبل المذاكرة.`
+  String get profileDailyReminderSubtitle {
+    return Intl.message(
+      'تذكير خفيف كل صباح قبل المذاكرة.',
+      name: 'profileDailyReminderSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أولوياتي ومجالاتي`
+  String get profilePrioritiesRowTitle {
+    return Intl.message(
+      'أولوياتي ومجالاتي',
+      name: 'profilePrioritiesRowTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إدارة مجالات التركيز والنمو الشخصي.`
+  String get profilePrioritiesRowSubtitle {
+    return Intl.message(
+      'إدارة مجالات التركيز والنمو الشخصي.',
+      name: 'profilePrioritiesRowSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الحساب والبيانات`
+  String get profileAccountTitle {
+    return Intl.message(
+      'الحساب والبيانات',
+      name: 'profileAccountTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إعادة ضبط بيانات العرض`
+  String get profileResetDemoTitle {
+    return Intl.message(
+      'إعادة ضبط بيانات العرض',
+      name: 'profileResetDemoTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `رجوع حالة التجربة للوضع الافتراضي.`
+  String get profileResetDemoSubtitle {
+    return Intl.message(
+      'رجوع حالة التجربة للوضع الافتراضي.',
+      name: 'profileResetDemoSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تسجيل الخروج`
+  String get profileLogoutButton {
+    return Intl.message(
+      'تسجيل الخروج',
+      name: 'profileLogoutButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NVIO v1.0.0`
+  String get profileAppVersion {
+    return Intl.message(
+      'NVIO v1.0.0',
+      name: 'profileAppVersion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نيفو`
+  String get nevoTitle {
+    return Intl.message('نيفو', name: 'nevoTitle', desc: '', args: []);
+  }
+
+  /// `محاكاة بقواعد، مش AI`
+  String get nevoRuleBadge {
+    return Intl.message(
+      'محاكاة بقواعد، مش AI',
+      name: 'nevoRuleBadge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اكتب براحتك، وأنا بسمعك الأول.`
+  String get nevoSubtitle {
+    return Intl.message(
+      'اكتب براحتك، وأنا بسمعك الأول.',
+      name: 'nevoSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أولوياتك: {priorities}.`
+  String nevoActivePrioritiesPrefix(String priorities) {
+    return Intl.message(
+      'أولوياتك: $priorities.',
+      name: 'nevoActivePrioritiesPrefix',
+      desc: '',
+      args: [priorities],
+    );
+  }
+
+  /// `أنا هنا. تحب تحكي، نفهم حاجة سوا، ولا نرتّب يومك؟`
+  String get nevoWelcomeMessage {
+    return Intl.message(
+      'أنا هنا. تحب تحكي، نفهم حاجة سوا، ولا نرتّب يومك؟',
+      name: 'nevoWelcomeMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `كلام وسماع`
+  String get nevoGroupTalkLabel {
+    return Intl.message(
+      'كلام وسماع',
+      name: 'nevoGroupTalkLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حاسس إني تايه`
+  String get nevoPromptLost {
+    return Intl.message(
+      'حاسس إني تايه',
+      name: 'nevoPromptLost',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عايز أفضفض بس`
+  String get nevoPromptVent {
+    return Intl.message(
+      'عايز أفضفض بس',
+      name: 'nevoPromptVent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المخطط (بأوامر عامية)`
+  String get nevoGroupPlannerLabel {
+    return Intl.message(
+      'المخطط (بأوامر عامية)',
+      name: 'nevoGroupPlannerLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عايز أذاكر يوم الجمعة من الساعة 5 لـ 7`
+  String get nevoPromptFridayStudy {
+    return Intl.message(
+      'عايز أذاكر يوم الجمعة من الساعة 5 لـ 7',
+      name: 'nevoPromptFridayStudy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ارتب يومي`
+  String get nevoPromptOrganize {
+    return Intl.message(
+      'ارتب يومي',
+      name: 'nevoPromptOrganize',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خفف الخطة`
+  String get nevoPromptLighten {
+    return Intl.message(
+      'خفف الخطة',
+      name: 'nevoPromptLighten',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مصادر`
+  String get nevoGroupResourcesLabel {
+    return Intl.message(
+      'مصادر',
+      name: 'nevoGroupResourcesLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عايز أفهم Atomic Habits`
+  String get nevoPromptAtomicHabits {
+    return Intl.message(
+      'عايز أفهم Atomic Habits',
+      name: 'nevoPromptAtomicHabits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اكتب رسالتك أو أمر للمخطط...`
+  String get nevoInputHint {
+    return Intl.message(
+      'اكتب رسالتك أو أمر للمخطط...',
+      name: 'nevoInputHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ابعت`
+  String get nevoSendButton {
+    return Intl.message('ابعت', name: 'nevoSendButton', desc: '', args: []);
+  }
+
+  /// `الوضع: {mode}`
+  String nevoModePrefix(String mode) {
+    return Intl.message(
+      'الوضع: $mode',
+      name: 'nevoModePrefix',
+      desc: '',
+      args: [mode],
+    );
+  }
+
+  /// `تلقائي`
+  String get nevoModeAuto {
+    return Intl.message('تلقائي', name: 'nevoModeAuto', desc: '', args: []);
+  }
+
+  /// `اسمعني بس`
+  String get nevoModeListen {
+    return Intl.message(
+      'اسمعني بس',
+      name: 'nevoModeListen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نفهم سوا`
+  String get nevoModeReflect {
+    return Intl.message(
+      'نفهم سوا',
+      name: 'nevoModeReflect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إرشاد`
+  String get nevoModeGuide {
+    return Intl.message('إرشاد', name: 'nevoModeGuide', desc: '', args: []);
+  }
+
+  /// `نرتب`
+  String get nevoModeOrganize {
+    return Intl.message('نرتب', name: 'nevoModeOrganize', desc: '', args: []);
+  }
+
+  /// `مصادر`
+  String get nevoModeResources {
+    return Intl.message('مصادر', name: 'nevoModeResources', desc: '', args: []);
+  }
+
+  /// `ابدأ من الأول`
+  String get nevoResetChatButton {
+    return Intl.message(
+      'ابدأ من الأول',
+      name: 'nevoResetChatButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أوامر المخطط بتشتغل بـ NLU بقواعد وبتحتاج موافقتك قبل التنفيذ. الشات مش بيتحفظ، ونيفو رفيق تأمل ومش معالج نفسي.`
+  String get nevoDisclaimer {
+    return Intl.message(
+      'أوامر المخطط بتشتغل بـ NLU بقواعد وبتحتاج موافقتك قبل التنفيذ. الشات مش بيتحفظ، ونيفو رفيق تأمل ومش معالج نفسي.',
+      name: 'nevoDisclaimer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ضيفها للخطة`
+  String get nevoActionAddToPlan {
+    return Intl.message(
+      'ضيفها للخطة',
+      name: 'nevoActionAddToPlan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اختار أولوياتك`
+  String get nevoActionChoosePriorities {
+    return Intl.message(
+      'اختار أولوياتك',
+      name: 'nevoActionChoosePriorities',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `احفظه في المكتبة`
+  String get nevoActionSaveLibrary {
+    return Intl.message(
+      'احفظه في المكتبة',
+      name: 'nevoActionSaveLibrary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NLU بقواعد`
+  String get nevoNluBadge {
+    return Intl.message('NLU بقواعد', name: 'nevoNluBadge', desc: '', args: []);
+  }
+
+  /// `مستني موافقتك`
+  String get nevoStatusPending {
+    return Intl.message(
+      'مستني موافقتك',
+      name: 'nevoStatusPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اتنفّذ`
+  String get nevoStatusExecuted {
+    return Intl.message(
+      'اتنفّذ',
+      name: 'nevoStatusExecuted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اتلغى`
+  String get nevoStatusCancelled {
+    return Intl.message(
+      'اتلغى',
+      name: 'nevoStatusCancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إضافة نشاط للمخطط`
+  String get nevoProposalAddTitle {
+    return Intl.message(
+      'إضافة نشاط للمخطط',
+      name: 'nevoProposalAddTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعديل ميعاد نشاط`
+  String get nevoProposalMoveTitle {
+    return Intl.message(
+      'تعديل ميعاد نشاط',
+      name: 'nevoProposalMoveTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حذف نشاط من الخطة`
+  String get nevoProposalDelTitle {
+    return Intl.message(
+      'حذف نشاط من الخطة',
+      name: 'nevoProposalDelTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعليم نشاط كمهم`
+  String get nevoProposalPrioTitle {
+    return Intl.message(
+      'تعليم نشاط كمهم',
+      name: 'nevoProposalPrioTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تحديث أولوياتك`
+  String get nevoProposalAreaTitle {
+    return Intl.message(
+      'تحديث أولوياتك',
+      name: 'nevoProposalAreaTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تخفيف خطة النهارده`
+  String get nevoProposalLightTitle {
+    return Intl.message(
+      'تخفيف خطة النهارده',
+      name: 'nevoProposalLightTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ترتيب خطة النهارده`
+  String get nevoProposalOrgTitle {
+    return Intl.message(
+      'ترتيب خطة النهارده',
+      name: 'nevoProposalOrgTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `النشاط`
+  String get nevoFieldActivity {
+    return Intl.message(
+      'النشاط',
+      name: 'nevoFieldActivity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التاريخ`
+  String get nevoFieldDate {
+    return Intl.message('التاريخ', name: 'nevoFieldDate', desc: '', args: []);
+  }
+
+  /// `من`
+  String get nevoFieldStartTime {
+    return Intl.message('من', name: 'nevoFieldStartTime', desc: '', args: []);
+  }
+
+  /// `لـ`
+  String get nevoFieldEndTime {
+    return Intl.message('لـ', name: 'nevoFieldEndTime', desc: '', args: []);
+  }
+
+  /// `المدة (دقيقة)`
+  String get nevoFieldDuration {
+    return Intl.message(
+      'المدة (دقيقة)',
+      name: 'nevoFieldDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مهم`
+  String get nevoFieldImportant {
+    return Intl.message('مهم', name: 'nevoFieldImportant', desc: '', args: []);
+  }
+
+  /// `النشاط المستهدف`
+  String get nevoFieldTarget {
+    return Intl.message(
+      'النشاط المستهدف',
+      name: 'nevoFieldTarget',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المجال`
+  String get nevoFieldArea {
+    return Intl.message('المجال', name: 'nevoFieldArea', desc: '', args: []);
+  }
+
+  /// `الأولويات الحالية`
+  String get nevoFieldCurrentPriorities {
+    return Intl.message(
+      'الأولويات الحالية',
+      name: 'nevoFieldCurrentPriorities',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `هيتشال`
+  String get nevoFieldWillReplace {
+    return Intl.message(
+      'هيتشال',
+      name: 'nevoFieldWillReplace',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `النهارده`
+  String get nevoDateToday {
+    return Intl.message('النهارده', name: 'nevoDateToday', desc: '', args: []);
+  }
+
+  /// `بكره`
+  String get nevoDateTomorrow {
+    return Intl.message('بكره', name: 'nevoDateTomorrow', desc: '', args: []);
+  }
+
+  /// `من غير ميعاد`
+  String get nevoDateUnscheduled {
+    return Intl.message(
+      'من غير ميعاد',
+      name: 'nevoDateUnscheduled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `صباحًا`
+  String get nevoTimeAm {
+    return Intl.message('صباحًا', name: 'nevoTimeAm', desc: '', args: []);
+  }
+
+  /// `مساءً`
+  String get nevoTimePm {
+    return Intl.message('مساءً', name: 'nevoTimePm', desc: '', args: []);
+  }
+
+  /// `حدّد اليوم:`
+  String get nevoMissingDateLabel {
+    return Intl.message(
+      'حدّد اليوم:',
+      name: 'nevoMissingDateLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الوقت صباحًا ولا مساءً؟`
+  String get nevoMissingAmPmLabel {
+    return Intl.message(
+      'الوقت صباحًا ولا مساءً؟',
+      name: 'nevoMissingAmPmLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تقصد أي نشاط؟`
+  String get nevoMissingTaskLabel {
+    return Intl.message(
+      'تقصد أي نشاط؟',
+      name: 'nevoMissingTaskLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وصلت للحد الأقصى (٢) — اختار أولوية تتبدل:`
+  String get nevoReplacePriorityLabel {
+    return Intl.message(
+      'وصلت للحد الأقصى (٢) — اختار أولوية تتبدل:',
+      name: 'nevoReplacePriorityLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `افتراضات: {text}`
+  String nevoAssumptionsPrefix(String text) {
+    return Intl.message(
+      'افتراضات: $text',
+      name: 'nevoAssumptionsPrefix',
+      desc: '',
+      args: [text],
+    );
+  }
+
+  /// `مفيش حاجة هتتغير لحد ما تأكد.`
+  String get nevoFooterApprovalNote {
+    return Intl.message(
+      'مفيش حاجة هتتغير لحد ما تأكد.',
+      name: 'nevoFooterApprovalNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `نفّذ`
+  String get nevoExecuteButton {
+    return Intl.message('نفّذ', name: 'nevoExecuteButton', desc: '', args: []);
+  }
+
+  /// `إلغاء`
+  String get nevoCancelButton {
+    return Intl.message('إلغاء', name: 'nevoCancelButton', desc: '', args: []);
+  }
+
+  /// `اتنفّذ بموافقتك`
+  String get nevoExecutedSnackbar {
+    return Intl.message(
+      'اتنفّذ بموافقتك',
+      name: 'nevoExecutedSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم الحفظ في مكتبتك`
+  String get nevoSavedLibrarySnackbar {
+    return Intl.message(
+      'تم الحفظ في مكتبتك',
+      name: 'nevoSavedLibrarySnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أنا هنا. تحب تحكي ولا نرتّب يومك؟`
+  String get nevoEmptyGreeting {
+    return Intl.message(
+      'أنا هنا. تحب تحكي ولا نرتّب يومك؟',
+      name: 'nevoEmptyGreeting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وضع نيفو`
+  String get nevoModeSheetTitle {
+    return Intl.message(
+      'وضع نيفو',
+      name: 'nevoModeSheetTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عن نيفو`
+  String get nevoInfoSheetTitle {
+    return Intl.message(
+      'عن نيفو',
+      name: 'nevoInfoSheetTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعديل`
+  String get nevoEditProposalButton {
+    return Intl.message(
+      'تعديل',
+      name: 'nevoEditProposalButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم`
+  String get nevoHideEditButton {
+    return Intl.message('تم', name: 'nevoHideEditButton', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -5,16 +5,17 @@ import '../../helpers/shared_pref_helper.dart';
 class ThemeCubit extends Cubit<ThemeMode> {
   static const String _themeKey = 'app_theme_mode';
 
-  ThemeCubit() : super(ThemeMode.light) {
+  ThemeCubit() : super(ThemeMode.dark) {
     _loadSavedTheme();
   }
 
-  // Load the saved theme from SharedPreferences
+  // Load the saved theme from SharedPreferences, preserving Dark Mode as default.
   void _loadSavedTheme() {
-    final savedThemeIndex = SharedPrefHelper.getInt(key: _themeKey);
-    if (savedThemeIndex != null && savedThemeIndex != 0) {
-      final themeMode = ThemeMode.values[savedThemeIndex];
-      emit(themeMode);
+    final savedThemeIndex = SharedPrefHelper.prefs.getInt(_themeKey);
+    if (savedThemeIndex != null &&
+        savedThemeIndex >= 0 &&
+        savedThemeIndex < ThemeMode.values.length) {
+      emit(ThemeMode.values[savedThemeIndex]);
     }
   }
 

@@ -5,6 +5,11 @@ import 'package:nivo/core/helpers/app_snackbar.dart';
 import 'package:nivo/core/helpers/extensions.dart';
 import 'package:nivo/core/widgets/staggered_spring_entrance.dart';
 import 'package:nivo/features/authentication/manager/cubit/auth_cubit.dart';
+import 'package:nivo/features/focus_sessions/presentation/cubit/focus_session_cubit.dart';
+import 'package:nivo/features/focus_sessions/presentation/navigation/focus_route_transitions.dart';
+import 'package:nivo/features/focus_sessions/presentation/views/session_history_view.dart';
+import 'package:nivo/features/focus_sessions/presentation/views/session_setup_view.dart';
+import 'package:nivo/features/focus_sessions/presentation/views/session_summary_view.dart';
 import 'package:nivo/features/home/data/mock_home_data.dart';
 import 'package:nivo/features/home/presentation/cubit/home_ui_cubit.dart';
 import 'package:nivo/features/home/presentation/cubit/home_ui_state.dart';
@@ -15,6 +20,7 @@ import 'package:nivo/features/home/presentation/widgets/home_greeting_banner.dar
 import 'package:nivo/features/home/presentation/widgets/study_productivity_toggle_card.dart';
 import 'package:nivo/features/home/presentation/widgets/today_overview_card.dart';
 import 'package:nivo/features/main_shell/presentation/cubit/main_shell_cubit.dart';
+import 'package:nivo/features/profile_settings/presentation/cubit/profile_settings_cubit.dart';
 import 'package:nivo/generated/l10n.dart';
 
 /// Concise NVIO Home Dashboard composing modular cards with staggered entrances.
@@ -22,6 +28,44 @@ class HomeView extends StatelessWidget {
   const HomeView({super.key, required this.onOpenTab});
 
   final ValueChanged<int> onOpenTab;
+
+  void _openFocusSetup(BuildContext context, int? estimateScore) {
+    final focusCubit = context.read<FocusSessionCubit>()
+      ..prepareNewSession()
+      ..syncEstimateScore(estimateScore);
+    Navigator.of(context).push(
+      buildFocusRoute(
+        context: context,
+        cubit: focusCubit,
+        page: const SessionSetupView(),
+      ),
+    );
+  }
+
+  void _openSessionHistory(BuildContext context) {
+    final focusCubit = context.read<FocusSessionCubit>();
+    Navigator.of(context).push(
+      buildFocusRoute(
+        context: context,
+        cubit: focusCubit,
+        page: const SessionHistoryView(),
+      ),
+    );
+  }
+
+  void _openSessionDetails(BuildContext context, int index) {
+    final focusCubit = context.read<FocusSessionCubit>();
+    final records = focusCubit.state.history;
+    if (records.isEmpty) return;
+    focusCubit.viewRecordSummary(records[index.clamp(0, records.length - 1)]);
+    Navigator.of(context).push(
+      buildFocusRoute(
+        context: context,
+        cubit: focusCubit,
+        page: const SessionSummaryView(),
+      ),
+    );
+  }
 
   void _openDailyCheckIn(BuildContext context) {
     final cubit = context.read<HomeUiCubit>();
@@ -62,10 +106,14 @@ class HomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = S.of(context);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final customName =
+        context.watch<ProfileSettingsCubit>().state.customDisplayName.trim();
     final authName = context.read<AuthCubit>().currentUser?.displayName?.trim();
-    final userName = (authName != null && authName.isNotEmpty)
-        ? authName
-        : s.homeDefaultUserName;
+    final userName = customName.isNotEmpty
+        ? customName
+        : ((authName != null && authName.isNotEmpty)
+            ? authName
+            : s.homeDefaultUserName);
     final tasks = MockHomeData.todayTasks(isArabic);
     final recs = MockHomeData.recommendations(isArabic);
     final weeklyDays = MockHomeData.weeklyStudyDays(isArabic);
@@ -116,10 +164,8 @@ class HomeView extends StatelessWidget {
                       nearestDeadlineDaysLeft: state.nearestDeadlineDaysLeft,
                       onOpenPlanner: () =>
                           onOpenTab(MainShellCubit.plannerIndex),
-                      onStartFocus: () => AppSnackBar.showInfo(
-                        context,
-                        s.homeReadyToStudyBubble,
-                      ),
+                      onStartFocus: () =>
+                          _openFocusSetup(context, state.checkIn?.score),
                       onTalkToNevo: () => onOpenTab(MainShellCubit.nevoIndex),
                     ),
                   ),
@@ -164,21 +210,18 @@ class HomeView extends StatelessWidget {
                       recentSessions: sessions,
                       onToggle: cubit.toggleStudySectionExpanded,
                       onOpenCheckIn: () => _openDailyCheckIn(context),
-                      onStartSession: () => AppSnackBar.showInfo(
-                        context,
-                        s.homeReadyToStudyBubble,
-                      ),
+                      onStartSession: () =>
+                          _openFocusSetup(context, state.checkIn?.score),
                       onRecTap: (_) => onOpenTab(MainShellCubit.libraryIndex),
                       onAllRecsTap: () =>
                           onOpenTab(MainShellCubit.libraryIndex),
                       onAnalyticsTap: () =>
                           onOpenTab(MainShellCubit.growthIndex),
-                      onHistoryTap: () =>
-                          onOpenTab(MainShellCubit.libraryIndex),
-                      onSessionDetailsTap: (session) => AppSnackBar.showInfo(
-                        context,
-                        '${session.title} — ${session.actualDurationLabel}',
-                      ),
+                      onHistoryTap: () => _openSessionHistory(context),
+                      onSessionDetailsTap: (session) {
+                        final idx = sessions.indexOf(session);
+                        _openSessionDetails(context, idx < 0 ? 0 : idx);
+                      },
                     ),
                   ),
                 ],

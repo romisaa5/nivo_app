@@ -306,6 +306,301 @@
   },
   "checkInCalculateButton": "احسب التقدير التجريبي",
   "checkInBackButton": "رجوع",
-  "checkInUpdatedSnackbar": "التقدير اتحدّث"
+  "checkInUpdatedSnackbar": "التقدير اتحدّث",
+  "focusSetupTitle": "إعداد الجلسة",
+  "focusSetupSubtitle": "ظبّط هدفك ومدة التركيز عشان نيفو يظبط الإيقاع معاك.",
+  "focusEstimateWithout": "من غير تقدير",
+  "focusEstimateChip": "Experimental {score}/100",
+  "@focusEstimateChip": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSetupBubbleDefault": "اختر نوع المهمة والمدة، وأنا هفضل جنبك من غير إزعاج.",
+  "focusSetupBubbleHighStress": "توترك عالي شوية — ٢٥ دقيقة كفاية عشان تبدأ بهدوء.",
+  "focusSetupBubblePhoneNearby": "لو الموبايل جنبك، حاول تقلب الشاشة أو تسيبه بعيد شوية.",
+  "focusSetupBubbleReadyLong": "طاقتك ممتازة وموبايلك بعيد! جلسة قوية مستنياك.",
+  "focusSetupBubbleWithGoal": "هدف واضح: {goal}",
+  "@focusSetupBubbleWithGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "focusConfigSectionTitle": "الجلسة",
+  "focusGoalLabel": "هدف الجلسة (اختياري)",
+  "focusGoalHint": "مثلاً: أحل 10 مسائل",
+  "focusTaskTypeLabel": "نوع المهمة",
+  "focusTaskProblems": "حل مسائل",
+  "focusTaskReview": "مراجعة",
+  "focusTaskSummary": "تلخيص",
+  "focusTaskReading": "قراءة",
+  "focusDurationLabel": "المدة (بالدقايق)",
+  "focusStateSectionTitle": "حالتك دلوقتي",
+  "focusStressLabel": "التوتر",
+  "focusStressLegend": "1 هادي — 5 متوتر جدًا",
+  "focusEnergyLabel": "الطاقة",
+  "focusEnergyLegend": "1 فاضي — 5 مليان",
+  "focusPhoneLabel": "مكان الموبايل",
+  "focusPhoneNearby": "جنبي",
+  "focusPhoneAway": "بعيد عني",
+  "focusCaffeineLabel": "الكافيين",
+  "focusCaffeineYes": "شربت",
+  "focusCaffeineNo": "لا",
+  "focusHungerLabel": "الجوع",
+  "focusHungerHungry": "جعان",
+  "focusHungerFull": "شبعان",
+  "focusPreRecTitle": "قبل ما تبدأ",
+  "focusPreRecChip": "ترشيح",
+  "focusStartButton": "ابدأ جلسة التركيز",
+  "focusBackButton": "رجوع",
+  "focusInProgressTopBar": "جلسة قيد التنفيذ",
+  "focusRemainingLabel": "المتبقي",
+  "focusSpeedDemoBadge": "عرض مُسرّع: الثانية = دقيقة",
+  "focusCheer1": "مكملين بهدوء… خطوة بخطوة.",
+  "focusCheer2": "تركيزك دلوقتي أهم من السرعة.",
+  "focusCheer3": "سيب الموبايل على جنب واستمر.",
+  "focusCheer4": "إنت ماشي كويس جدًا، كمل!",
+  "focusCheer5": "دقايق صغيرة بتفرق كتير في الآخر.",
+  "focusCheer6": "أنا هنا ساكت، بس بشجعك!",
+  "focusFinishEarlyButton": "خلّصت بدري",
+  "focusAbandonButton": "وقّفت الجلسة",
+  "focusSpeedToggleNormal": "تسريع العرض (60x)",
+  "focusSpeedToggleFast": "السرعة العادية (1x)",
+  "focusAbandonConfirmTitle": "توقّف الجلسة دلوقتي؟",
+  "focusAbandonConfirmDesc": "تقدر تسجّل الوقت اللي ذاكرته كجلسة متوقفة أو تمسحها.",
+  "focusAbandonConfirmYes": "وقّف الجلسة",
+  "focusAbandonTitle": "وقّفت الجلسة",
+  "focusAbandonDurationLabel": "المدة الفعلية: {duration}",
+  "@focusAbandonDurationLabel": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "focusAbandonBubble": "مفيش مشكلة خالص. أحيانًا الوقفة بتكون أذكى قرار.",
+  "focusAbandonNote": "تسجيل الجلسة المتوقفة بيساعد نيفو يفهم إيه اللي بيقطع تركيزك من غير أي لوم.",
+  "focusLogAbandonedButton": "سجّلها كمتوقفة",
+  "focusDiscardSessionButton": "امسحها",
+  "focusCompletedFullTitle": "خلّصت المدة كلها!",
+  "focusCompletedEarlyTitle": "الجلسة خلصت",
+  "focusActualVsPlanned": "الفعلي: {actual} من {planned}",
+  "@focusActualVsPlanned": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "planned": {
+        "type": "String"
+      }
+    }
+  },
+  "focusReflectionTitle": "قولّي الجلسة كانت إزاي",
+  "focusBreaksLabel": "البريكات",
+  "focusBreaks0": "٠",
+  "focusBreaks1": "١",
+  "focusBreaks2": "٢",
+  "focusBreaks3Plus": "٣+",
+  "focusDistractionsLabel": "المشتتات",
+  "focusDistractions0": "٠",
+  "focusDistractions1To2": "١–٢",
+  "focusDistractions3To5": "٣–٥",
+  "focusDistractions6Plus": "٦+",
+  "focusGoalOutcomeLabel": "إنجاز الهدف",
+  "focusOutcomeMet": "خلصت هدفي",
+  "focusOutcomePartial": "خلصت جزء منه",
+  "focusOutcomeMissed": "ماخلصتوش",
+  "focusRatingLabel": "مستوى التركيز",
+  "focusDifficultyLabel": "صعوبة المهمة (اختياري)",
+  "focusSaveButton": "حفظ الجلسة",
+  "focusSavedSnackbar": "اتحفظت الجلسة",
+  "focusSummaryTitle": "ملخص الجلسة",
+  "focusAbandonedChip": "متوقفة",
+  "focusSummaryDurationStat": "المدة الفعلية",
+  "focusSummaryBreaksStat": "البريكات",
+  "focusSummaryDistractionsStat": "المشتتات",
+  "focusSummaryFocusStat": "التركيز المسجّل",
+  "focusComparisonHigh": "أداءك الفعلي كان أقوى من التقدير! استمر على نفس الإيقاع.",
+  "focusComparisonMatched": "النتيجة ماشية مع تقدير اليوم بشكل قريب جدًا.",
+  "focusComparisonLow": "التشتت أو التعب أثّروا شوية — جرّب جلسة أقصر المرة الجاية.",
+  "focusBeforeCardTitle": "قبل الجلسة — تقدير اليوم",
+  "focusBeforeEmptyNote": "مفيش check-in اتسجل النهارده للمقارنة.",
+  "focusAfterCardTitle": "بعد الجلسة — تركيزك وإنجاز هدفك",
+  "focusAfterAbandonedNote": "الجلسة اتسجلت كمتوقفة ومش بتتحسب في تقييم الأهداف.",
+  "focusConditionsTitle": "حالتك وقت الجلسة",
+  "focusNextStepTitle": "الخطوة الجاية",
+  "focusHomeAction": "الرئيسية",
+  "focusNewSessionAction": "جلسة جديدة",
+  "focusHistoryAction": "السجل",
+  "focusHistoryTitle": "سجل الجلسات",
+  "focusHistoryEmpty": "لسه مفيش جلسات مسجلة. ابدأ أول جلسة تركيز دلوقتي!",
+  "focusMinutesShort": "{count} د",
+  "@focusMinutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSecondsShort": "{count} ث",
+  "@focusSecondsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellTabProfile": "حسابي",
+  "profileTitle": "الملف الشخصي والإعدادات",
+  "profileDefaultEmail": "ahmed.focus@nivo.app",
+  "profileEditButton": "تعديل الملف الشخصي",
+  "profileEditSheetTitle": "تعديل الاسم",
+  "profileEditSheetSubtitle": "الاسم ده هيظهر في الترحيب اليومي داخل نيفو.",
+  "profileEditNameLabel": "الاسم",
+  "profileEditNameHint": "اكتب اسمك",
+  "profileEditSaveButton": "حفظ التغييرات",
+  "profileEditUpdatedSnackbar": "تم تحديث الاسم بنجاح",
+  "profileStatSessions": "{count} جلسات",
+  "@profileStatSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileStatStreak": "{days} أيام streak",
+  "@profileStatStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "profileStatPriorities": "{count} أولويات",
+  "@profileStatPriorities": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileAppearanceTitle": "المظهر",
+  "profileAppearanceSubtitle": "اختار الوضع المناسب لتركيزك دلوقتي.",
+  "profileThemeDark": "داكن",
+  "profileThemeLight": "فاتح",
+  "profileLanguageTitle": "اللغة",
+  "profileLanguageSubtitle": "يتغيّر اتجاه الواجهة واللغة فورًا.",
+  "profileLangArabic": "العربية (AR)",
+  "profileLangEnglish": "English (EN)",
+  "profileLangUpdatedSnackbar": "تم تغيير اللغة إلى العربية",
+  "profilePreferencesTitle": "تفضيلات التطبيق",
+  "profileReduceAnimationsTitle": "تقليل الحركات",
+  "profileReduceAnimationsSubtitle": "تقليل الانتقالات والاهتزازات البصرية.",
+  "profileDailyReminderTitle": "تذكير الـ Check-in اليومي",
+  "profileDailyReminderSubtitle": "تذكير خفيف كل صباح قبل المذاكرة.",
+  "profilePrioritiesRowTitle": "أولوياتي ومجالاتي",
+  "profilePrioritiesRowSubtitle": "إدارة مجالات التركيز والنمو الشخصي.",
+  "profileAccountTitle": "الحساب والبيانات",
+  "profileResetDemoTitle": "إعادة ضبط بيانات العرض",
+  "profileResetDemoSubtitle": "رجوع حالة التجربة للوضع الافتراضي.",
+  "profileLogoutButton": "تسجيل الخروج",
+  "profileAppVersion": "NVIO v1.0.0",
+  "nevoTitle": "نيفو",
+  "nevoRuleBadge": "محاكاة بقواعد، مش AI",
+  "nevoSubtitle": "اكتب براحتك، وأنا بسمعك الأول.",
+  "nevoActivePrioritiesPrefix": "أولوياتك: {priorities}.",
+  "@nevoActivePrioritiesPrefix": {
+    "placeholders": {
+      "priorities": {
+        "type": "String"
+      }
+    }
+  },
+  "nevoWelcomeMessage": "أنا هنا. تحب تحكي، نفهم حاجة سوا، ولا نرتّب يومك؟",
+  "nevoGroupTalkLabel": "كلام وسماع",
+  "nevoPromptLost": "حاسس إني تايه",
+  "nevoPromptVent": "عايز أفضفض بس",
+  "nevoGroupPlannerLabel": "المخطط (بأوامر عامية)",
+  "nevoPromptFridayStudy": "عايز أذاكر يوم الجمعة من الساعة 5 لـ 7",
+  "nevoPromptOrganize": "ارتب يومي",
+  "nevoPromptLighten": "خفف الخطة",
+  "nevoGroupResourcesLabel": "مصادر",
+  "nevoPromptAtomicHabits": "عايز أفهم Atomic Habits",
+  "nevoInputHint": "اكتب رسالتك أو أمر للمخطط...",
+  "nevoSendButton": "ابعت",
+  "nevoModePrefix": "الوضع: {mode}",
+  "@nevoModePrefix": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "nevoModeAuto": "تلقائي",
+  "nevoModeListen": "اسمعني بس",
+  "nevoModeReflect": "نفهم سوا",
+  "nevoModeGuide": "إرشاد",
+  "nevoModeOrganize": "نرتب",
+  "nevoModeResources": "مصادر",
+  "nevoResetChatButton": "ابدأ من الأول",
+  "nevoDisclaimer": "أوامر المخطط بتشتغل بـ NLU بقواعد وبتحتاج موافقتك قبل التنفيذ. الشات مش بيتحفظ، ونيفو رفيق تأمل ومش معالج نفسي.",
+  "nevoActionAddToPlan": "ضيفها للخطة",
+  "nevoActionChoosePriorities": "اختار أولوياتك",
+  "nevoActionSaveLibrary": "احفظه في المكتبة",
+  "nevoNluBadge": "NLU بقواعد",
+  "nevoStatusPending": "مستني موافقتك",
+  "nevoStatusExecuted": "اتنفّذ",
+  "nevoStatusCancelled": "اتلغى",
+  "nevoProposalAddTitle": "إضافة نشاط للمخطط",
+  "nevoProposalMoveTitle": "تعديل ميعاد نشاط",
+  "nevoProposalDelTitle": "حذف نشاط من الخطة",
+  "nevoProposalPrioTitle": "تعليم نشاط كمهم",
+  "nevoProposalAreaTitle": "تحديث أولوياتك",
+  "nevoProposalLightTitle": "تخفيف خطة النهارده",
+  "nevoProposalOrgTitle": "ترتيب خطة النهارده",
+  "nevoFieldActivity": "النشاط",
+  "nevoFieldDate": "التاريخ",
+  "nevoFieldStartTime": "من",
+  "nevoFieldEndTime": "لـ",
+  "nevoFieldDuration": "المدة (دقيقة)",
+  "nevoFieldImportant": "مهم",
+  "nevoFieldTarget": "النشاط المستهدف",
+  "nevoFieldArea": "المجال",
+  "nevoFieldCurrentPriorities": "الأولويات الحالية",
+  "nevoFieldWillReplace": "هيتشال",
+  "nevoDateToday": "النهارده",
+  "nevoDateTomorrow": "بكره",
+  "nevoDateUnscheduled": "من غير ميعاد",
+  "nevoTimeAm": "صباحًا",
+  "nevoTimePm": "مساءً",
+  "nevoMissingDateLabel": "حدّد اليوم:",
+  "nevoMissingAmPmLabel": "الوقت صباحًا ولا مساءً؟",
+  "nevoMissingTaskLabel": "تقصد أي نشاط؟",
+  "nevoReplacePriorityLabel": "وصلت للحد الأقصى (٢) — اختار أولوية تتبدل:",
+  "nevoAssumptionsPrefix": "افتراضات: {text}",
+  "@nevoAssumptionsPrefix": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "nevoFooterApprovalNote": "مفيش حاجة هتتغير لحد ما تأكد.",
+  "nevoExecuteButton": "نفّذ",
+  "nevoCancelButton": "إلغاء",
+  "nevoExecutedSnackbar": "اتنفّذ بموافقتك",
+  "nevoSavedLibrarySnackbar": "تم الحفظ في مكتبتك",
+  "nevoEmptyGreeting": "أنا هنا. تحب تحكي ولا نرتّب يومك؟",
+  "nevoModeSheetTitle": "وضع نيفو",
+  "nevoInfoSheetTitle": "عن نيفو",
+  "nevoEditProposalButton": "تعديل",
+  "nevoHideEditButton": "تم"
 }
+
+
+
 

@@ -306,6 +306,301 @@
   },
   "checkInCalculateButton": "Calculate Experimental Estimate",
   "checkInBackButton": "Back",
-  "checkInUpdatedSnackbar": "Estimate updated"
+  "checkInUpdatedSnackbar": "Estimate updated",
+  "focusSetupTitle": "Session Setup",
+  "focusSetupSubtitle": "Set your goal and focus duration so Nevo can pace with you.",
+  "focusEstimateWithout": "No estimate",
+  "focusEstimateChip": "Experimental {score}/100",
+  "@focusEstimateChip": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSetupBubbleDefault": "Pick your task type and duration, and I'll stay quietly by your side.",
+  "focusSetupBubbleHighStress": "Stress feels high — 25 minutes is enough for a calm start.",
+  "focusSetupBubblePhoneNearby": "Since your phone is nearby, try flipping it face-down or moving it away.",
+  "focusSetupBubbleReadyLong": "Great energy and phone away! A deep focus session awaits.",
+  "focusSetupBubbleWithGoal": "Clear goal: {goal}",
+  "@focusSetupBubbleWithGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "focusConfigSectionTitle": "The Session",
+  "focusGoalLabel": "Session goal (optional)",
+  "focusGoalHint": "e.g. Solve 10 problems",
+  "focusTaskTypeLabel": "Task Type",
+  "focusTaskProblems": "Problem Solving",
+  "focusTaskReview": "Review",
+  "focusTaskSummary": "Summarizing",
+  "focusTaskReading": "Reading",
+  "focusDurationLabel": "Duration (minutes)",
+  "focusStateSectionTitle": "Your State Right Now",
+  "focusStressLabel": "Stress",
+  "focusStressLegend": "1 Calm — 5 Very stressed",
+  "focusEnergyLabel": "Energy",
+  "focusEnergyLegend": "1 Drained — 5 Full",
+  "focusPhoneLabel": "Phone Location",
+  "focusPhoneNearby": "Nearby",
+  "focusPhoneAway": "Away from me",
+  "focusCaffeineLabel": "Caffeine",
+  "focusCaffeineYes": "Had some",
+  "focusCaffeineNo": "No",
+  "focusHungerLabel": "Hunger",
+  "focusHungerHungry": "Hungry",
+  "focusHungerFull": "Full",
+  "focusPreRecTitle": "Before You Start",
+  "focusPreRecChip": "Suggestion",
+  "focusStartButton": "Start Focus Session",
+  "focusBackButton": "Back",
+  "focusInProgressTopBar": "Session in progress",
+  "focusRemainingLabel": "Remaining",
+  "focusSpeedDemoBadge": "Fast Demo: 1s = 1m",
+  "focusCheer1": "Going steady… one step at a time.",
+  "focusCheer2": "Present focus matters more than speed.",
+  "focusCheer3": "Keep the phone aside and stay in flow.",
+  "focusCheer4": "You're doing great, keep going!",
+  "focusCheer5": "Small focused minutes add up fast.",
+  "focusCheer6": "I'm staying quiet, cheering you on!",
+  "focusFinishEarlyButton": "Finished Early",
+  "focusAbandonButton": "Stop Session",
+  "focusSpeedToggleNormal": "Speed Up Demo (60x)",
+  "focusSpeedToggleFast": "Normal Speed (1x)",
+  "focusAbandonConfirmTitle": "Stop session now?",
+  "focusAbandonConfirmDesc": "You can log the time studied as abandoned or discard it.",
+  "focusAbandonConfirmYes": "Stop Session",
+  "focusAbandonTitle": "Session Stopped",
+  "focusAbandonDurationLabel": "Actual time: {duration}",
+  "@focusAbandonDurationLabel": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "focusAbandonBubble": "Totally okay. Sometimes pausing early is the smartest move.",
+  "focusAbandonNote": "Logging stopped sessions helps Nevo learn what interrupts your focus without judgment.",
+  "focusLogAbandonedButton": "Log as Abandoned",
+  "focusDiscardSessionButton": "Discard",
+  "focusCompletedFullTitle": "Completed full duration!",
+  "focusCompletedEarlyTitle": "Session Finished",
+  "focusActualVsPlanned": "Actual: {actual} of {planned}",
+  "@focusActualVsPlanned": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "planned": {
+        "type": "String"
+      }
+    }
+  },
+  "focusReflectionTitle": "Tell me how the session went",
+  "focusBreaksLabel": "Breaks Taken",
+  "focusBreaks0": "0",
+  "focusBreaks1": "1",
+  "focusBreaks2": "2",
+  "focusBreaks3Plus": "3+",
+  "focusDistractionsLabel": "Distractions",
+  "focusDistractions0": "0",
+  "focusDistractions1To2": "1–2",
+  "focusDistractions3To5": "3–5",
+  "focusDistractions6Plus": "6+",
+  "focusGoalOutcomeLabel": "Goal Outcome",
+  "focusOutcomeMet": "Goal Met",
+  "focusOutcomePartial": "Partially Met",
+  "focusOutcomeMissed": "Not Finished",
+  "focusRatingLabel": "Focus Rating",
+  "focusDifficultyLabel": "Task Difficulty (optional)",
+  "focusSaveButton": "Save Session",
+  "focusSavedSnackbar": "Session saved",
+  "focusSummaryTitle": "Session Summary",
+  "focusAbandonedChip": "Abandoned",
+  "focusSummaryDurationStat": "Actual Duration",
+  "focusSummaryBreaksStat": "Breaks",
+  "focusSummaryDistractionsStat": "Distractions",
+  "focusSummaryFocusStat": "Recorded Focus",
+  "focusComparisonHigh": "Your actual focus beat today's estimate! Keep this rhythm going.",
+  "focusComparisonMatched": "Your session lined up closely with today's estimate.",
+  "focusComparisonLow": "Distractions or fatigue had an impact — try a shorter block next time.",
+  "focusBeforeCardTitle": "Before — Today's Estimate",
+  "focusBeforeEmptyNote": "No daily check-in recorded today for comparison.",
+  "focusAfterCardTitle": "After — Focus & Goal Outcome",
+  "focusAfterAbandonedNote": "Logged as abandoned and excluded from goal completion.",
+  "focusConditionsTitle": "Your State During Session",
+  "focusNextStepTitle": "Next Step",
+  "focusHomeAction": "Home",
+  "focusNewSessionAction": "New Session",
+  "focusHistoryAction": "History",
+  "focusHistoryTitle": "Session History",
+  "focusHistoryEmpty": "No sessions logged yet. Start your first focus session!",
+  "focusMinutesShort": "{count}m",
+  "@focusMinutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSecondsShort": "{count}s",
+  "@focusSecondsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shellTabProfile": "Profile",
+  "profileTitle": "Profile & Settings",
+  "profileDefaultEmail": "ahmed.focus@nivo.app",
+  "profileEditButton": "Edit Profile",
+  "profileEditSheetTitle": "Edit Name",
+  "profileEditSheetSubtitle": "This name appears in your daily Nivo greeting.",
+  "profileEditNameLabel": "Display Name",
+  "profileEditNameHint": "Enter your name",
+  "profileEditSaveButton": "Save Changes",
+  "profileEditUpdatedSnackbar": "Profile name updated",
+  "profileStatSessions": "{count} sessions",
+  "@profileStatSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileStatStreak": "{days}d streak",
+  "@profileStatStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "profileStatPriorities": "{count} priorities",
+  "@profileStatPriorities": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileAppearanceTitle": "Appearance",
+  "profileAppearanceSubtitle": "Choose the visual mode that fits your focus.",
+  "profileThemeDark": "Dark",
+  "profileThemeLight": "Light",
+  "profileLanguageTitle": "Language",
+  "profileLanguageSubtitle": "Updates app language and RTL/LTR layout live.",
+  "profileLangArabic": "العربية (AR)",
+  "profileLangEnglish": "English (EN)",
+  "profileLangUpdatedSnackbar": "Language switched to English",
+  "profilePreferencesTitle": "App Preferences",
+  "profileReduceAnimationsTitle": "Reduce Animations",
+  "profileReduceAnimationsSubtitle": "Minimize motion and spring transitions.",
+  "profileDailyReminderTitle": "Daily Check-in Reminder",
+  "profileDailyReminderSubtitle": "Gentle morning nudge before studying.",
+  "profilePrioritiesRowTitle": "My Priorities & Areas",
+  "profilePrioritiesRowSubtitle": "Manage your focus and personal growth areas.",
+  "profileAccountTitle": "Account & Data",
+  "profileResetDemoTitle": "Reset Demo Data",
+  "profileResetDemoSubtitle": "Restore Home dashboard preview defaults.",
+  "profileLogoutButton": "Logout",
+  "profileAppVersion": "NVIO v1.0.0",
+  "nevoTitle": "Nevo",
+  "nevoRuleBadge": "Rule-based sim, not AI",
+  "nevoSubtitle": "Write freely — I listen first.",
+  "nevoActivePrioritiesPrefix": "Your priorities: {priorities}.",
+  "@nevoActivePrioritiesPrefix": {
+    "placeholders": {
+      "priorities": {
+        "type": "String"
+      }
+    }
+  },
+  "nevoWelcomeMessage": "I'm here. Want to talk, reflect together, or organize your day?",
+  "nevoGroupTalkLabel": "Talk & Listen",
+  "nevoPromptLost": "I feel a bit lost",
+  "nevoPromptVent": "I just want to vent",
+  "nevoGroupPlannerLabel": "Planner (natural commands)",
+  "nevoPromptFridayStudy": "I want to study Friday from 5 to 7",
+  "nevoPromptOrganize": "Organize my day",
+  "nevoPromptLighten": "Lighten the plan",
+  "nevoGroupResourcesLabel": "Resources",
+  "nevoPromptAtomicHabits": "Explain Atomic Habits",
+  "nevoInputHint": "Write your message or a planner command...",
+  "nevoSendButton": "Send",
+  "nevoModePrefix": "Mode: {mode}",
+  "@nevoModePrefix": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "nevoModeAuto": "Auto",
+  "nevoModeListen": "Just listen",
+  "nevoModeReflect": "Reflect",
+  "nevoModeGuide": "Guide",
+  "nevoModeOrganize": "Organize",
+  "nevoModeResources": "Resources",
+  "nevoResetChatButton": "Start over",
+  "nevoDisclaimer": "Planner commands use rule-based NLU and always wait for your approval. Chat isn't saved, and Nevo is a reflection companion, not a therapist.",
+  "nevoActionAddToPlan": "Add to plan",
+  "nevoActionChoosePriorities": "Choose priorities",
+  "nevoActionSaveLibrary": "Save to Library",
+  "nevoNluBadge": "Rule NLU",
+  "nevoStatusPending": "Needs approval",
+  "nevoStatusExecuted": "Executed",
+  "nevoStatusCancelled": "Cancelled",
+  "nevoProposalAddTitle": "Add activity to Planner",
+  "nevoProposalMoveTitle": "Reschedule activity",
+  "nevoProposalDelTitle": "Remove activity from plan",
+  "nevoProposalPrioTitle": "Mark activity important",
+  "nevoProposalAreaTitle": "Update your priorities",
+  "nevoProposalLightTitle": "Lighten today's plan",
+  "nevoProposalOrgTitle": "Organize today's plan",
+  "nevoFieldActivity": "Activity",
+  "nevoFieldDate": "Date",
+  "nevoFieldStartTime": "Start",
+  "nevoFieldEndTime": "End",
+  "nevoFieldDuration": "Duration (min)",
+  "nevoFieldImportant": "Important",
+  "nevoFieldTarget": "Target activity",
+  "nevoFieldArea": "Life area",
+  "nevoFieldCurrentPriorities": "Current priorities",
+  "nevoFieldWillReplace": "Will replace",
+  "nevoDateToday": "Today",
+  "nevoDateTomorrow": "Tomorrow",
+  "nevoDateUnscheduled": "No date",
+  "nevoTimeAm": "AM",
+  "nevoTimePm": "PM",
+  "nevoMissingDateLabel": "Pick a day:",
+  "nevoMissingAmPmLabel": "Morning or evening?",
+  "nevoMissingTaskLabel": "Which activity did you mean?",
+  "nevoReplacePriorityLabel": "Limit (2) reached — pick one to replace:",
+  "nevoAssumptionsPrefix": "Assumptions: {text}",
+  "@nevoAssumptionsPrefix": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "nevoFooterApprovalNote": "Nothing changes until you confirm.",
+  "nevoExecuteButton": "Execute",
+  "nevoCancelButton": "Cancel",
+  "nevoExecutedSnackbar": "Executed with your approval",
+  "nevoSavedLibrarySnackbar": "Saved to your Library",
+  "nevoEmptyGreeting": "I'm here. Want to talk or organize your day?",
+  "nevoModeSheetTitle": "Nevo Mode",
+  "nevoInfoSheetTitle": "About Nevo",
+  "nevoEditProposalButton": "Edit",
+  "nevoHideEditButton": "Done"
 }
+
+
+
 

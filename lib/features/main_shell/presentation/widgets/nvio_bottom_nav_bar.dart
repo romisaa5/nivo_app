@@ -52,6 +52,11 @@ class NvioBottomNavBar extends StatelessWidget {
         activeIcon: Icons.view_column_rounded,
         label: s.shellTabLibrary,
       ),
+      (
+        icon: Icons.person_outline_rounded,
+        activeIcon: Icons.person_rounded,
+        label: s.shellTabProfile,
+      ),
     ];
 
     return Container(
@@ -68,7 +73,7 @@ class NvioBottomNavBar extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final slotWidth = constraints.maxWidth / items.length;
-              final pillWidth = math.min(56.w, slotWidth - 8.w);
+              final pillWidth = math.min(48.w, slotWidth - 8.w);
               final pillStart =
                   (currentIndex * slotWidth) + ((slotWidth - pillWidth) / 2);
 
