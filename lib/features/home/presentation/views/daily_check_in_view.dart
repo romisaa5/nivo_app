@@ -10,8 +10,11 @@ import 'package:nivo/core/widgets/nevo_mascot_bubble.dart';
 import 'package:nivo/core/widgets/nvio_card.dart';
 import 'package:nivo/core/widgets/nvio_segmented_selector.dart';
 import 'package:nivo/features/home/presentation/cubit/home_ui_cubit.dart';
+import 'package:nivo/features/home/presentation/widgets/focus_level_selector_section.dart';
 import 'package:nivo/features/home/presentation/widgets/labeled_range_slider.dart';
 import 'package:nivo/generated/l10n.dart';
+
+enum _CheckInField { sleep, stress, focus }
 
 /// Interactive Daily Check-in screen updating Nevo's experimental estimate.
 class DailyCheckInView extends StatefulWidget {
@@ -26,20 +29,30 @@ class _DailyCheckInViewState extends State<DailyCheckInView> {
   late double _plannedStudyHours;
   late double _phoneHours;
   late int _stressLevel;
+  late int _focusLevel;
+  _CheckInField? _lastChanged;
 
   @override
   void initState() {
     super.initState();
-    final existing = context.read<HomeUiCubit>().state.checkIn;
+    final state = context.read<HomeUiCubit>().state;
+    final existing = state.checkIn;
     _sleepHours = existing?.sleepHours ?? 7.0;
     _plannedStudyHours = existing?.plannedStudyHours ?? 4.0;
     _phoneHours = existing?.phoneHoursYesterday ?? 3.5;
     _stressLevel = existing?.stressLevel ?? 2;
+    _focusLevel = existing?.focusLevel ?? state.focusLevel;
   }
 
   String _resolveBubbleMessage(S s) {
+    if (_lastChanged == _CheckInField.focus) {
+      if (_focusLevel <= 2) return s.checkInBubbleLowFocus;
+      if (_focusLevel >= 4) return s.checkInBubbleHighFocus;
+    }
     if (_sleepHours < 5) return s.checkInBubbleLowSleep;
     if (_stressLevel >= 4) return s.checkInBubbleHighStress;
+    if (_focusLevel <= 2) return s.checkInBubbleLowFocus;
+    if (_focusLevel >= 4) return s.checkInBubbleHighFocus;
     if (_stressLevel <= 2) return s.checkInBubbleLowStress;
     return s.checkInBubbleDefault;
   }
@@ -53,6 +66,7 @@ class _DailyCheckInViewState extends State<DailyCheckInView> {
           plannedStudyHours: _plannedStudyHours,
           phoneHoursYesterday: _phoneHours,
           stressLevel: _stressLevel,
+          focusLevel: _focusLevel,
         );
     final message = S.of(context).checkInUpdatedSnackbar;
     Navigator.of(context).pop();
@@ -105,7 +119,10 @@ class _DailyCheckInViewState extends State<DailyCheckInView> {
                       value: _sleepHours,
                       valueBadge: s.checkInHoursUnit(_formatHours(_sleepHours)),
                       max: 12,
-                      onChanged: (v) => setState(() => _sleepHours = v),
+                      onChanged: (v) => setState(() {
+                        _sleepHours = v;
+                        _lastChanged = _CheckInField.sleep;
+                      }),
                     ),
                     10.h.ph,
                     LabeledRangeSlider(
@@ -130,7 +147,18 @@ class _DailyCheckInViewState extends State<DailyCheckInView> {
                       options: const [1, 2, 3, 4, 5],
                       selectedValue: _stressLevel,
                       labelBuilder: (v) => '$v',
-                      onSelected: (v) => setState(() => _stressLevel = v),
+                      onSelected: (v) => setState(() {
+                        _stressLevel = v;
+                        _lastChanged = _CheckInField.stress;
+                      }),
+                    ),
+                    14.h.ph,
+                    FocusLevelSelectorSection(
+                      focusLevel: _focusLevel,
+                      onFocusSelected: (v) => setState(() {
+                        _focusLevel = v;
+                        _lastChanged = _CheckInField.focus;
+                      }),
                     ),
                     22.h.ph,
                     BouncyTap(

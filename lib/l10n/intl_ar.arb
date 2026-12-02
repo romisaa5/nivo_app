@@ -217,7 +217,7 @@
   },
   "homeProductivityDisclaimer": "التقدير ده تجريبي وبيعتمد على Check-in اليومي ومقارنة جلساتك.",
   "homeEditCheckInButton": "عدّل الـ check-in",
-  "homeCheckInEmptyDescription": "جاوب على ٤ أسئلة سريعة عن نومك وتوترك وخطتك النهارده عشان نطلعلك تقدير تجريبي.",
+  "homeCheckInEmptyDescription": "جاوب على ٥ أسئلة سريعة عن نومك وتوترك وتركيزك وخطتك النهارده عشان نطلعلك تقدير تجريبي.",
   "homeStartCheckInButton": "ابدأ الـ check-in اليومي",
   "homeReadyToStudyTitle": "جاهز تذاكر؟",
   "homeReadyToStudySubtitle": "مفيش تشتيت أثناء الجلسة — نيفو هيستناك بعد ما تخلص.",
@@ -598,7 +598,432 @@
   "nevoModeSheetTitle": "وضع نيفو",
   "nevoInfoSheetTitle": "عن نيفو",
   "nevoEditProposalButton": "تعديل",
-  "nevoHideEditButton": "تم"
+  "nevoHideEditButton": "تم",
+  "checkInFocusQuestion": "مستوى التركيز دلوقتي (1 مشتّت جدًا — 5 مركز جدًا)",
+  "checkInBubbleLowFocus": "التركيز قليل شوية؟ عادي، نبدأ بحاجة خفيفة.",
+  "checkInBubbleHighFocus": "تركيزك عالي النهارده، فرصة حلوة لجلسة قوية!",
+  "homeMetricFocus": "تركيز {level}/5",
+  "@homeMetricFocus": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "growthTitle": "رحلتي",
+  "growthSubtitle": "اختار اللي يهمك، ومش لازم كله.",
+  "growthEditAreasButton": "تعديل مجالاتي",
+  "growthTabMyAreas": "مجالاتي",
+  "growthTabMoodReflections": "حالتي وتأملاتي",
+  "growthManageSheetTitle": "اختيار المجالات والأولويات",
+  "growthManageSheetSubtitle": "فعّل اللي يهمك ونجم لحد أولويتين بس.",
+  "growthPriorityLimitSnackbar": "لحد أولويتين بس، عشان منزحمش",
+  "growthSpiOptionalNote": "انت اللي بتحدد اللي تتابعه، ومفيش تذنيب لو فاتك حاجة.",
+  "growthDoneButton": "تم",
+  "areaWellTitle": "الصحة النفسية",
+  "areaMindTitle": "الوعي الذاتي والعقلية",
+  "areaHabTitle": "العادات والانضباط",
+  "areaLearnTitle": "التعلّم والمعرفة",
+  "areaRelTitle": "التواصل والعلاقات",
+  "areaFitTitle": "الصحة والرياضة",
+  "areaSpiTitle": "الروحانيات (اختياري)",
+  "areaWellDesc": "مساحة هادية لمتابعة راحتك النفسية وتخفيف الضغط اليومي.",
+  "areaMindDesc": "فهم أسلوب تفكيرك بهدوء ومن غير جلد ذات.",
+  "areaHabDesc": "بناء خطوات صغيرة مستمرة أهم من الكمال.",
+  "areaLearnDesc": "تطوير فهمك ومهاراتك على قد طاقتك ووقتك.",
+  "areaRelDesc": "تواصل دافئ وحدود صحية مع اللي حواليك.",
+  "areaFitDesc": "اهتمام خفيف بجسمك وحركتك لدعم تركيزك.",
+  "areaSpiDesc": "لحظات هدوء ومعنى شخصي على طريقتك.",
+  "areaWellMicroStep": "تنفّس بطيء 4-7-8",
+  "areaMindMicroStep": "سؤال تأمّل واحد",
+  "areaHabMicroStep": "أصغر نسخة من العادة",
+  "areaLearnMicroStep": "ملخّص فكرة واحدة",
+  "areaRelMicroStep": "رسالة اطمئنان سريعة",
+  "areaFitMicroStep": "تمشية خفيفة بره الشاشة",
+  "areaSpiMicroStep": "٣ دقايق امتنان أو ذكر",
+  "growthPrioritiesSectionTitle": "أولوياتك الحالية",
+  "growthNoPrioritiesTitle": "لسه مختارتش أولوية",
+  "growthNoPrioritiesSubtitle": "اضغط تعديل مجالاتي ونجم مجال أو اتنين عشان يظهروا هنا.",
+  "growthNoActiveAreasSubtitle": "فعّل مجال على الأقل من تعديل مجالاتي عشان تبدأ.",
+  "growthPriorityChip": "أولوية",
+  "growthMicroStepBadge": "خطوة صغيرة: {step} · {minutes} د",
+  "@growthMicroStepBadge": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "growthSevenDayProgress": "سجلتها {count} مرة آخر 7 أيام",
+  "@growthSevenDayProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "growthIDidItButton": "عملتها",
+  "growthIDidItSnackbar": "اتسجلت. ومفيش حد بيحاسبك",
+  "growthLibraryButton": "المكتبة ({count})",
+  "@growthLibraryButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "growthOtherAreasToggle": "باقي مجالاتك ({count})",
+  "@growthOtherAreasToggle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "growthRecsTitle": "مقترح ليك",
+  "growthRecsEmpty": "مفيش ترشيحات حالية — فعّل مجالات أكتر أو جرب بعدين.",
+  "growthRecsAllButton": "كل الترشيحات",
+  "growthRecsAnalyticsButton": "تحليلاتي",
+  "growthRecAlreadySavedSnackbar": "موجود بالفعل في مكتبتك",
+  "growthRecKindHabit": "عادة",
+  "growthRecKindTechnique": "أسلوب",
+  "growthMoodChartTitle": "حالتك عبر الأيام",
+  "growthMoodFromLogsChip": "من تسجيلك",
+  "growthMoodNotEnoughLogs": "سجّل حالتك من الرئيسية لمدة ٣ أيام على الأقل عشان يظهرلك ملخص لطيف هنا.",
+  "growthMoodSummary": "في آخر 7 أيام: توتر عالي في {stressDays} أيام، طاقة قليلة في {lowEnergyDays} أيام، وحِمل ذهني عالي في {highLoadDays} أيام.",
+  "@growthMoodSummary": {
+    "placeholders": {
+      "stressDays": {
+        "type": "int"
+      },
+      "lowEnergyDays": {
+        "type": "int"
+      },
+      "highLoadDays": {
+        "type": "int"
+      }
+    }
+  },
+  "growthReflectionTitle": "تأمل شخصي",
+  "growthReflectionLocalChip": "محفوظ محليًا بس",
+  "growthReflectionHint": "اكتب اللي في بالك (اختياري)",
+  "growthReflectionSaveButton": "احفظ",
+  "growthReflectionSavedSnackbar": "تم حفظ التأمل محليًا",
+  "growthReflectionDeletedSnackbar": "تم حذف الملاحظة",
+  "growthReflectionEmpty": "لسه مكتبتش ملاحظات. مساحة هادية ليك لوحدك.",
+  "libraryTitle": "مكتبتي",
+  "librarySubtitle": "احفظ وارجع بعدين. الحفظ مش بيعمل مهمة.",
+  "libraryAddButton": "+ إضافة",
+  "libraryFilterAll": "الكل",
+  "libraryStatusToExplore": "لسه هستكشفه",
+  "libraryStatusInProgress": "شغال فيه",
+  "libraryStatusDone": "خلص",
+  "libraryTypeBook": "كتاب",
+  "libraryTypeArticle": "مقال",
+  "libraryTypeVideo": "فيديو",
+  "libraryTypeCourse": "كورس",
+  "libraryTypeTool": "أداة",
+  "libraryTypeNote": "ملاحظة",
+  "librarySampleChip": "عينة",
+  "libraryAreaFilterPrefix": "المجال: {area}",
+  "@libraryAreaFilterPrefix": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryClearAreaButton": "الكل",
+  "libraryEmptyBubble": "مفيش حاجة هنا بالفلتر ده. تقدر تحفظ حاجة جديدة.",
+  "libraryResetFiltersButton": "اعرض الكل",
+  "libraryLinkLaunchError": "تعذر فتح الرابط على هذا الجهاز",
+  "libraryDeletedSnackbar": "تم حذف «{title}»",
+  "@libraryDeletedSnackbar": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryUndoAction": "تراجع",
+  "libraryAddSheetTitle": "إضافة لمكتبتي",
+  "libraryTitleLabel": "العنوان",
+  "libraryTitleHint": "مثال: كتاب العادات الذرية",
+  "libraryTitleRequiredError": "من فضلك اكتب عنوان العنصر",
+  "libraryLinkLabel": "الرابط (اختياري)",
+  "libraryLinkHint": "https://example.com",
+  "libraryTagsLabel": "الوسوم (افصل بفاصلة)",
+  "libraryTagsHint": "تركيز، برمجة، عادات",
+  "libraryNoteLabel": "ملاحظة (اختياري)",
+  "libraryNoteHint": "فكرة سريعة أو سبب الحفظ...",
+  "libraryTypeLabel": "النوع",
+  "libraryAreaLabel": "المجال (اختياري)",
+  "librarySaveButton": "احفظ",
+  "librarySavedSnackbar": "اتحفظ. مفيش مهمة اتضافت",
+  "plannerTitle": "المخطط",
+  "plannerSubtitle": "خطة واقعية، مش جدول مزدحم.",
+  "plannerTalkToNevo": "قول لنيفو",
+  "plannerAddButton": "+ إضافة",
+  "plannerCapacityTitle": "وقتك النهارده",
+  "plannerHourUnit": "{hours} ساعة",
+  "@plannerHourUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerCapacityProgress": "{used} من {cap} د",
+  "@plannerCapacityProgress": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerCapacityOkChip": "في الحدود",
+  "plannerCapacityOverChip": "فوق الوقت",
+  "plannerNoPrioritiesLink": "لسه ما اخترتش (من رحلتي)",
+  "plannerOverCapacityNote": "الخطة أكبر من وقتك. شيل حاجة أو زوّد الوقت.",
+  "plannerLightenBubble": "الطاقة قليلة والتوتر عالي. أقترح نخفف الخطة وتفضل الأولويات بس. تحب؟",
+  "plannerLightenAcceptButton": "خفف الخطة",
+  "plannerLightenDismissButton": "سيبها زي ما هي",
+  "plannerLightenedSnackbar": "الخطة اتخففت",
+  "plannerTabMyPlan": "خطتي",
+  "plannerTabDeadlines": "مواعيد مهمة",
+  "plannerTodayTitle": "خطة النهارده",
+  "plannerCompletedSessionTitle": "جلسة مذاكرة: {title}",
+  "@plannerCompletedSessionTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerCompletedSessionMeta": "اتسجلت · {minutes} د",
+  "@plannerCompletedSessionMeta": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerCompletedChip": "خلصت",
+  "plannerTaskPersonal": "شخصي",
+  "plannerTaskOverdue": "متأخرة",
+  "plannerTaskDuePrefix": "لحد {due}",
+  "@plannerTaskDuePrefix": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerTaskImportant": "⭐ مهم",
+  "plannerTaskDoneLabel": "تمت",
+  "plannerTaskCheckHint": "تمت؟",
+  "plannerTaskRemoveTooltip": "شيل",
+  "plannerEmptyTitle": "فاضية. وده اختيار مقبول.",
+  "plannerEmptyAddButton": "ضيف خطوة صغيرة",
+  "plannerUpcomingTitle": "الأيام الجاية",
+  "plannerStudyCardTitle": "جلسات المذاكرة",
+  "plannerStudyCardNote": "الجلسات اللي بتخلصها بتظهر في الخطة وفي الرئيسية.",
+  "plannerStartSessionButton": "ابدأ جلسة",
+  "plannerHistoryButton": "السجل",
+  "plannerAnalyticsButton": "تحليلاتي",
+  "plannerDeadlineToday": "النهارده!",
+  "plannerDeadlineTomorrow": "بكرة",
+  "plannerDeadlineDaysLeft": "باقي {days} يوم",
+  "@plannerDeadlineDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerDeadlineOverdue": "عدّى من {days} يوم",
+  "@plannerDeadlineOverdue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerDeadlinesEmpty": "مفيش مواعيد. أضف امتحان أو تسليم لو عندك.",
+  "plannerDeadlinesAddButton": "أضف موعد",
+  "plannerSheetSuggestionsTitle": "أفكار سريعة من مجالاتك (اختياري)",
+  "plannerSheetQuickAdd": "+ ضيف",
+  "plannerSheetAddedSuggestionSnackbar": "اتضافت لخطتك بموافقتك",
+  "plannerSheetWriteOwnTitle": "أو اكتب بنفسك",
+  "plannerSheetActivityLabel": "النشاط",
+  "plannerSheetActivityHint": "مثال: مراجعة فصل ١",
+  "plannerSheetActivityError": "من فضلك اكتب اسم النشاط",
+  "plannerSheetMinutesLabel": "المدة (من 5 إلى 240 دقيقة)",
+  "plannerSheetDateLabel": "التاريخ (اختياري)",
+  "plannerSheetTodayDefault": "النهارده (افتراضي)",
+  "plannerSheetAddSubmit": "ضيف",
+  "plannerDeadlineSheetTitle": "أضف موعد مهم",
+  "plannerDeadlineTitleLabel": "الموعد",
+  "plannerDeadlineTitleHint": "امتحان، تسليم...",
+  "plannerDeadlineTitleError": "من فضلك اكتب عنوان الموعد",
+  "plannerDeadlineDateLabel": "التاريخ",
+  "plannerDeadlineSubmit": "أضف موعد",
+  "plannerDeadlineAddedSnackbar": "تمت إضافة الموعد",
+  "analyticsTitle": "تحليلاتي",
+  "analyticsInfoTooltip": "إزاي بنحسب؟",
+  "analyticsMethodTitle": "إزاي بنحسب؟",
+  "analyticsMethodBody": "التحليلات دي بتتحسب محليًا من جلسات تركيزك المسجلة.\n• خط المتوسط المتحرك بيسهّل رؤية الاتجاه العام وسط تغيّرات الأيام.\n• الفترات اللي فيها أقل من 5 جلسات بتظهر باهتة لإن العيّنة لسه صغيرة.\n• بنحتاج 20 جلسة على الأقل قبل عرض أنماط موثوقة.",
+  "analyticsDemoUnlocked": "معاينة: 42 جلسة",
+  "analyticsDemoLocked": "معاينة: 14 جلسة",
+  "analyticsLockedBadge": "بيانات غير كافية",
+  "analyticsLockedProgress": "{current} من {target} جلسة مسجّلة",
+  "@analyticsLockedProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "target": { "type": "int" }
+    }
+  },
+  "analyticsLockedBody": "سجّل شوية جلسات كمان بنفسك، ووقتها هنقدر نطلعلك أوقات تركيزك الذهبية وأنماطك الحقيقية من غير تخمين.",
+  "analyticsLockedPreviewTitle": "اللي هتحصل عليه",
+  "analyticsPreviewTrendTitle": "الاتجاه",
+  "analyticsPreviewTrendDesc": "تطور تركيزك عبر آخر الجلسات مقارنة بالبداية",
+  "analyticsPreviewTimeTitle": "الوقت",
+  "analyticsPreviewTimeDesc": "أفضل وقت في اليوم بتحقق فيه تركيز وإنجاز",
+  "analyticsPreviewDurTitle": "المدة",
+  "analyticsPreviewDurDesc": "المدة الأنسب ليك ونسبة الالتزام بالوقت المخطط",
+  "analyticsPreviewFacTitle": "التركيز والتشتت",
+  "analyticsPreviewFacDesc": "تأثير الموبايل والطاقة والتوتر والكافيين على جلساتك",
+  "analyticsDataGoodChip": "بيانات كويسة",
+  "analyticsDataStarterChip": "أنماط مبدئية",
+  "analyticsDataCountSubtitle": "{count} جلسة مسجّلة · من {since}",
+  "@analyticsDataCountSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "since": { "type": "String" }
+    }
+  },
+  "analyticsAccuracyNote": "كل ما زادت الجلسات ناحية 40 جلسة، بتبقى الأنماط أدق وأوضح.",
+  "analyticsTopInsightsTitle": "أهم ملاحظاتك",
+  "analyticsTabTrend": "الاتجاه",
+  "analyticsTabTime": "الوقت",
+  "analyticsTabDuration": "المدة",
+  "analyticsTabFocus": "التركيز",
+  "analyticsTrendChartTitle": "منحنى التركيز عبر الجلسات",
+  "analyticsTrendImprovingChip": "بيتحسّن",
+  "analyticsLegendSession": "جلسة",
+  "analyticsLegendAvg": "متوسط متحرك",
+  "analyticsRecentComparisonTitle": "مقارنة آخر 10 جلسات",
+  "analyticsRecentSubtitle": "البداية ← آخر 10",
+  "analyticsCompFocus": "التركيز",
+  "analyticsCompGoals": "الأهداف",
+  "analyticsCompDuration": "مدة الجلسة",
+  "analyticsWeeklySessionsTitle": "جلسات كل أسبوع",
+  "analyticsTimeOfDayTitle": "أداءك حسب وقت اليوم",
+  "analyticsBestPeriodChip": "الأعلى عندك",
+  "analyticsLowSampleHint": "< 5 جلسات",
+  "analyticsGoalLabel": "أهداف {pct}%",
+  "@analyticsGoalLabel": {
+    "placeholders": {
+      "pct": { "type": "int" }
+    }
+  },
+  "analyticsSessionsShort": "{count} جلسة",
+  "@analyticsSessionsShort": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "analyticsPlannedVsActualTitle": "المدة المخططة مقابل الفعلية",
+  "analyticsPlannedLabel": "مخطط {mins} د",
+  "@analyticsPlannedLabel": {
+    "placeholders": {
+      "mins": { "type": "int" }
+    }
+  },
+  "analyticsActualLabel": "فعلي {mins} د",
+  "@analyticsActualLabel": {
+    "placeholders": {
+      "mins": { "type": "String" }
+    }
+  },
+  "analyticsDurationBucketsTitle": "التركيز والإنجاز حسب المدة",
+  "analyticsFactorsTitle": "إيه أكتر حاجة بتأثر في تركيزك؟",
+  "analyticsConditionsTitle": "مقارنة ظروف الجلسة",
+  "analyticsToRecsTitle": "من التحليل للترشيحات",
+  "analyticsSeeRecsButton": "شوف الترشيحات",
+  "recsTitle": "ترشيحاتي",
+  "recsInterestsPill": "اهتماماتي",
+  "recsHowTitle": "إزاي بنختار الترشيحات؟",
+  "recsHowBody": "الترشيحات بتتطابق محليًا مع أنماط جلساتك، تقدير اليوم، واهتماماتك — من غير تتبع خارجي أو إشعارات مزعجة.\n• «إجراءات شخصية» لخطوة خفيفة تقلل التشتت.\n• «طرق مذاكرة» لتحسين التركيز.\n• «محتوى تعليمي» مرتبط باهتماماتك ومستواك.",
+  "recsDataGoodChip": "بيانات كويسة",
+  "recsDataStarterChip": "بداية",
+  "recsDataNoSessionsChip": "من غير جلسات",
+  "recsTodayEstimateLabel": "تقدير اليوم",
+  "recsStartCheckInCta": "ابدأ الـ check-in",
+  "recsDetailsToggle": "تفاصيل ملفك",
+  "recsTopInterestsTitle": "أبرز اهتماماتك",
+  "recsCurrentNeedsTitle": "احتياجاتك الحالية",
+  "recsFilterAll": "الكل",
+  "recsFilterPersonalAction": "إجراءات شخصية",
+  "recsFilterStudyMethod": "طرق مذاكرة",
+  "recsFilterEducational": "محتوى تعليمي",
+  "recsFilterGrowth": "من رحلتي",
+  "recsFormatVideo": "فيديو",
+  "recsFormatArticle": "مقال",
+  "recsFormatExercise": "تمرين",
+  "recsFormatGuide": "دليل",
+  "recsFormatCourse": "كورس",
+  "recsLevelBeginner": "مبتدئ",
+  "recsLevelIntermediate": "متوسط",
+  "recsLevelAdvanced": "متقدم",
+  "recsMatchBadge": "تطابق {pct}%",
+  "@recsMatchBadge": {
+    "placeholders": {
+      "pct": { "type": "int" }
+    }
+  },
+  "recsDurationMinuteLabel": "{mins} دقيقة",
+  "@recsDurationMinuteLabel": {
+    "placeholders": {
+      "mins": { "type": "int" }
+    }
+  },
+  "recsWhyBoxTitle": "ليه اتقترح عليك؟",
+  "recsActionLike": "عجبني",
+  "recsActionDone": "جرّبتها",
+  "recsActionSave": "احفظ",
+  "recsActionSkip": "مش مهتم",
+  "recsShowMoreButton": "شوف أكتر ({count})",
+  "@recsShowMoreButton": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "recsInterestsSheetTitle": "اهتماماتي ومستواي",
+  "recsInterestsTopicsLabel": "اختار المواضيع اللي تهمك",
+  "recsInterestsLevelLabel": "المستوى العام (اختياري)",
+  "recsInteractedPill": "تفاعلك مع الترشيحات ({count})",
+  "@recsInteractedPill": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "recsInteractedSheetTitle": "سجل تفاعلاتك",
+  "recsResetAllButton": "ابدأ من الأول",
+  "recsEmptyTitle": "جرّبت أو حفظت كل اللي في الفئة دي.",
+  "recsEmptyResetHint": "تقدر تتراجع من سجل التفاعلات أو تختار فلتر تاني.",
+  "recsReactionSnackbarLiked": "اتسجّل كـ عجبني",
+  "recsReactionSnackbarDone": "عاش! اتسجّلت كـ جرّبتها",
+  "recsReactionSnackbarSaved": "اتحفظ في مكتبتك",
+  "recsReactionSnackbarSkipped": "تمام، شلناه من الترشيحات",
+  "recsFooterAnalytics": "تحليلاتي",
+  "recsFooterGrowth": "رحلتي"
 }
 
 

@@ -25,9 +25,16 @@ import 'package:nivo/generated/l10n.dart';
 
 /// Concise NVIO Home Dashboard composing modular cards with staggered entrances.
 class HomeView extends StatelessWidget {
-  const HomeView({super.key, required this.onOpenTab});
+  const HomeView({
+    super.key,
+    required this.onOpenTab,
+    this.onOpenAnalytics,
+    this.onOpenRecommendations,
+  });
 
   final ValueChanged<int> onOpenTab;
+  final VoidCallback? onOpenAnalytics;
+  final VoidCallback? onOpenRecommendations;
 
   void _openFocusSetup(BuildContext context, int? estimateScore) {
     final focusCubit = context.read<FocusSessionCubit>()
@@ -212,11 +219,13 @@ class HomeView extends StatelessWidget {
                       onOpenCheckIn: () => _openDailyCheckIn(context),
                       onStartSession: () =>
                           _openFocusSetup(context, state.checkIn?.score),
-                      onRecTap: (_) => onOpenTab(MainShellCubit.libraryIndex),
-                      onAllRecsTap: () =>
-                          onOpenTab(MainShellCubit.libraryIndex),
-                      onAnalyticsTap: () =>
-                          onOpenTab(MainShellCubit.growthIndex),
+                      onRecTap: (_) => onOpenRecommendations != null
+                          ? onOpenRecommendations!()
+                          : onOpenTab(MainShellCubit.libraryIndex),
+                      onAllRecsTap: onOpenRecommendations ??
+                          () => onOpenTab(MainShellCubit.libraryIndex),
+                      onAnalyticsTap: onOpenAnalytics ??
+                          () => onOpenTab(MainShellCubit.growthIndex),
                       onHistoryTap: () => _openSessionHistory(context),
                       onSessionDetailsTap: (session) {
                         final idx = sessions.indexOf(session);

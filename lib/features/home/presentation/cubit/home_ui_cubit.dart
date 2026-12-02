@@ -18,6 +18,10 @@ class HomeUiCubit extends Cubit<HomeUiState> {
     emit(state.copyWith(mentalLoad: value));
   }
 
+  void selectFocusLevel(int value) {
+    emit(state.copyWith(focusLevel: value.clamp(1, 5)));
+  }
+
   void toggleMentalLoadExpanded() {
     emit(state.copyWith(isMentalLoadExpanded: !state.isMentalLoadExpanded));
   }
@@ -33,24 +37,38 @@ class HomeUiCubit extends Cubit<HomeUiState> {
     required double plannedStudyHours,
     required double phoneHoursYesterday,
     required int stressLevel,
+    int? focusLevel,
   }) {
+    final effectiveFocus = (focusLevel ?? state.focusLevel).clamp(1, 5);
     final sleepFactor = ((sleepHours - 4.0) * 7.5).clamp(-15.0, 30.0);
     final studyFactor = (plannedStudyHours * 3.2).clamp(0.0, 26.0);
     final phonePenalty = (phoneHoursYesterday * 2.8).clamp(0.0, 28.0);
     final stressPenalty = ((stressLevel - 1) * 7.5).clamp(0.0, 30.0);
-    final rawScore =
-        (60.0 + sleepFactor + studyFactor - phonePenalty - stressPenalty)
-            .round()
-            .clamp(5, 98);
+    final focusFactor = ((effectiveFocus - 3) * 5.0).clamp(-10.0, 10.0);
+    final rawScore = (60.0 +
+            sleepFactor +
+            studyFactor +
+            focusFactor -
+            phonePenalty -
+            stressPenalty)
+        .round()
+        .clamp(5, 98);
 
     final model = DailyCheckInModel(
       sleepHours: sleepHours,
       plannedStudyHours: plannedStudyHours,
       phoneHoursYesterday: phoneHoursYesterday,
       stressLevel: stressLevel,
+      focusLevel: effectiveFocus,
       score: rawScore,
     );
-    emit(state.copyWith(checkIn: model, isStudySectionExpanded: true));
+    emit(
+      state.copyWith(
+        focusLevel: effectiveFocus,
+        checkIn: model,
+        isStudySectionExpanded: true,
+      ),
+    );
     return model;
   }
 
@@ -79,6 +97,7 @@ class HomeUiCubit extends Cubit<HomeUiState> {
         mood: null,
         energy: null,
         mentalLoad: null,
+        focusLevel: 3,
         isMentalLoadExpanded: false,
         isStudySectionExpanded: false,
         checkIn: null,

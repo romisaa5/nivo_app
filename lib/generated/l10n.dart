@@ -1270,10 +1270,10 @@ class S {
     );
   }
 
-  /// `جاوب على ٤ أسئلة سريعة عن نومك وتوترك وخطتك النهارده عشان نطلعلك تقدير تجريبي.`
+  /// `جاوب على ٥ أسئلة سريعة عن نومك وتوترك وتركيزك وخطتك النهارده عشان نطلعلك تقدير تجريبي.`
   String get homeCheckInEmptyDescription {
     return Intl.message(
-      'جاوب على ٤ أسئلة سريعة عن نومك وتوترك وخطتك النهارده عشان نطلعلك تقدير تجريبي.',
+      'جاوب على ٥ أسئلة سريعة عن نومك وتوترك وتركيزك وخطتك النهارده عشان نطلعلك تقدير تجريبي.',
       name: 'homeCheckInEmptyDescription',
       desc: '',
       args: [],
@@ -3533,6 +3533,2405 @@ class S {
   /// `تم`
   String get nevoHideEditButton {
     return Intl.message('تم', name: 'nevoHideEditButton', desc: '', args: []);
+  }
+
+  /// `مستوى التركيز دلوقتي (1 مشتّت جدًا — 5 مركز جدًا)`
+  String get checkInFocusQuestion {
+    return Intl.message(
+      'مستوى التركيز دلوقتي (1 مشتّت جدًا — 5 مركز جدًا)',
+      name: 'checkInFocusQuestion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التركيز قليل شوية؟ عادي، نبدأ بحاجة خفيفة.`
+  String get checkInBubbleLowFocus {
+    return Intl.message(
+      'التركيز قليل شوية؟ عادي، نبدأ بحاجة خفيفة.',
+      name: 'checkInBubbleLowFocus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تركيزك عالي النهارده، فرصة حلوة لجلسة قوية!`
+  String get checkInBubbleHighFocus {
+    return Intl.message(
+      'تركيزك عالي النهارده، فرصة حلوة لجلسة قوية!',
+      name: 'checkInBubbleHighFocus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تركيز {level}/5`
+  String homeMetricFocus(int level) {
+    return Intl.message(
+      'تركيز $level/5',
+      name: 'homeMetricFocus',
+      desc: '',
+      args: [level],
+    );
+  }
+
+  /// `رحلتي`
+  String get growthTitle {
+    return Intl.message('رحلتي', name: 'growthTitle', desc: '', args: []);
+  }
+
+  /// `اختار اللي يهمك، ومش لازم كله.`
+  String get growthSubtitle {
+    return Intl.message(
+      'اختار اللي يهمك، ومش لازم كله.',
+      name: 'growthSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعديل مجالاتي`
+  String get growthEditAreasButton {
+    return Intl.message(
+      'تعديل مجالاتي',
+      name: 'growthEditAreasButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مجالاتي`
+  String get growthTabMyAreas {
+    return Intl.message(
+      'مجالاتي',
+      name: 'growthTabMyAreas',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حالتي وتأملاتي`
+  String get growthTabMoodReflections {
+    return Intl.message(
+      'حالتي وتأملاتي',
+      name: 'growthTabMoodReflections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اختيار المجالات والأولويات`
+  String get growthManageSheetTitle {
+    return Intl.message(
+      'اختيار المجالات والأولويات',
+      name: 'growthManageSheetTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فعّل اللي يهمك ونجم لحد أولويتين بس.`
+  String get growthManageSheetSubtitle {
+    return Intl.message(
+      'فعّل اللي يهمك ونجم لحد أولويتين بس.',
+      name: 'growthManageSheetSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لحد أولويتين بس، عشان منزحمش`
+  String get growthPriorityLimitSnackbar {
+    return Intl.message(
+      'لحد أولويتين بس، عشان منزحمش',
+      name: 'growthPriorityLimitSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انت اللي بتحدد اللي تتابعه، ومفيش تذنيب لو فاتك حاجة.`
+  String get growthSpiOptionalNote {
+    return Intl.message(
+      'انت اللي بتحدد اللي تتابعه، ومفيش تذنيب لو فاتك حاجة.',
+      name: 'growthSpiOptionalNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم`
+  String get growthDoneButton {
+    return Intl.message('تم', name: 'growthDoneButton', desc: '', args: []);
+  }
+
+  /// `الصحة النفسية`
+  String get areaWellTitle {
+    return Intl.message(
+      'الصحة النفسية',
+      name: 'areaWellTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الوعي الذاتي والعقلية`
+  String get areaMindTitle {
+    return Intl.message(
+      'الوعي الذاتي والعقلية',
+      name: 'areaMindTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `العادات والانضباط`
+  String get areaHabTitle {
+    return Intl.message(
+      'العادات والانضباط',
+      name: 'areaHabTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التعلّم والمعرفة`
+  String get areaLearnTitle {
+    return Intl.message(
+      'التعلّم والمعرفة',
+      name: 'areaLearnTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التواصل والعلاقات`
+  String get areaRelTitle {
+    return Intl.message(
+      'التواصل والعلاقات',
+      name: 'areaRelTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الصحة والرياضة`
+  String get areaFitTitle {
+    return Intl.message(
+      'الصحة والرياضة',
+      name: 'areaFitTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الروحانيات (اختياري)`
+  String get areaSpiTitle {
+    return Intl.message(
+      'الروحانيات (اختياري)',
+      name: 'areaSpiTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مساحة هادية لمتابعة راحتك النفسية وتخفيف الضغط اليومي.`
+  String get areaWellDesc {
+    return Intl.message(
+      'مساحة هادية لمتابعة راحتك النفسية وتخفيف الضغط اليومي.',
+      name: 'areaWellDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فهم أسلوب تفكيرك بهدوء ومن غير جلد ذات.`
+  String get areaMindDesc {
+    return Intl.message(
+      'فهم أسلوب تفكيرك بهدوء ومن غير جلد ذات.',
+      name: 'areaMindDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بناء خطوات صغيرة مستمرة أهم من الكمال.`
+  String get areaHabDesc {
+    return Intl.message(
+      'بناء خطوات صغيرة مستمرة أهم من الكمال.',
+      name: 'areaHabDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تطوير فهمك ومهاراتك على قد طاقتك ووقتك.`
+  String get areaLearnDesc {
+    return Intl.message(
+      'تطوير فهمك ومهاراتك على قد طاقتك ووقتك.',
+      name: 'areaLearnDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تواصل دافئ وحدود صحية مع اللي حواليك.`
+  String get areaRelDesc {
+    return Intl.message(
+      'تواصل دافئ وحدود صحية مع اللي حواليك.',
+      name: 'areaRelDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اهتمام خفيف بجسمك وحركتك لدعم تركيزك.`
+  String get areaFitDesc {
+    return Intl.message(
+      'اهتمام خفيف بجسمك وحركتك لدعم تركيزك.',
+      name: 'areaFitDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لحظات هدوء ومعنى شخصي على طريقتك.`
+  String get areaSpiDesc {
+    return Intl.message(
+      'لحظات هدوء ومعنى شخصي على طريقتك.',
+      name: 'areaSpiDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تنفّس بطيء 4-7-8`
+  String get areaWellMicroStep {
+    return Intl.message(
+      'تنفّس بطيء 4-7-8',
+      name: 'areaWellMicroStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سؤال تأمّل واحد`
+  String get areaMindMicroStep {
+    return Intl.message(
+      'سؤال تأمّل واحد',
+      name: 'areaMindMicroStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أصغر نسخة من العادة`
+  String get areaHabMicroStep {
+    return Intl.message(
+      'أصغر نسخة من العادة',
+      name: 'areaHabMicroStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ملخّص فكرة واحدة`
+  String get areaLearnMicroStep {
+    return Intl.message(
+      'ملخّص فكرة واحدة',
+      name: 'areaLearnMicroStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `رسالة اطمئنان سريعة`
+  String get areaRelMicroStep {
+    return Intl.message(
+      'رسالة اطمئنان سريعة',
+      name: 'areaRelMicroStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تمشية خفيفة بره الشاشة`
+  String get areaFitMicroStep {
+    return Intl.message(
+      'تمشية خفيفة بره الشاشة',
+      name: 'areaFitMicroStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `٣ دقايق امتنان أو ذكر`
+  String get areaSpiMicroStep {
+    return Intl.message(
+      '٣ دقايق امتنان أو ذكر',
+      name: 'areaSpiMicroStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أولوياتك الحالية`
+  String get growthPrioritiesSectionTitle {
+    return Intl.message(
+      'أولوياتك الحالية',
+      name: 'growthPrioritiesSectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لسه مختارتش أولوية`
+  String get growthNoPrioritiesTitle {
+    return Intl.message(
+      'لسه مختارتش أولوية',
+      name: 'growthNoPrioritiesTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اضغط تعديل مجالاتي ونجم مجال أو اتنين عشان يظهروا هنا.`
+  String get growthNoPrioritiesSubtitle {
+    return Intl.message(
+      'اضغط تعديل مجالاتي ونجم مجال أو اتنين عشان يظهروا هنا.',
+      name: 'growthNoPrioritiesSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فعّل مجال على الأقل من تعديل مجالاتي عشان تبدأ.`
+  String get growthNoActiveAreasSubtitle {
+    return Intl.message(
+      'فعّل مجال على الأقل من تعديل مجالاتي عشان تبدأ.',
+      name: 'growthNoActiveAreasSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أولوية`
+  String get growthPriorityChip {
+    return Intl.message(
+      'أولوية',
+      name: 'growthPriorityChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خطوة صغيرة: {step} · {minutes} د`
+  String growthMicroStepBadge(String step, int minutes) {
+    return Intl.message(
+      'خطوة صغيرة: $step · $minutes د',
+      name: 'growthMicroStepBadge',
+      desc: '',
+      args: [step, minutes],
+    );
+  }
+
+  /// `سجلتها {count} مرة آخر 7 أيام`
+  String growthSevenDayProgress(int count) {
+    return Intl.message(
+      'سجلتها $count مرة آخر 7 أيام',
+      name: 'growthSevenDayProgress',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `عملتها`
+  String get growthIDidItButton {
+    return Intl.message(
+      'عملتها',
+      name: 'growthIDidItButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اتسجلت. ومفيش حد بيحاسبك`
+  String get growthIDidItSnackbar {
+    return Intl.message(
+      'اتسجلت. ومفيش حد بيحاسبك',
+      name: 'growthIDidItSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المكتبة ({count})`
+  String growthLibraryButton(int count) {
+    return Intl.message(
+      'المكتبة ($count)',
+      name: 'growthLibraryButton',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `باقي مجالاتك ({count})`
+  String growthOtherAreasToggle(int count) {
+    return Intl.message(
+      'باقي مجالاتك ($count)',
+      name: 'growthOtherAreasToggle',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `مقترح ليك`
+  String get growthRecsTitle {
+    return Intl.message(
+      'مقترح ليك',
+      name: 'growthRecsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مفيش ترشيحات حالية — فعّل مجالات أكتر أو جرب بعدين.`
+  String get growthRecsEmpty {
+    return Intl.message(
+      'مفيش ترشيحات حالية — فعّل مجالات أكتر أو جرب بعدين.',
+      name: 'growthRecsEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `كل الترشيحات`
+  String get growthRecsAllButton {
+    return Intl.message(
+      'كل الترشيحات',
+      name: 'growthRecsAllButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تحليلاتي`
+  String get growthRecsAnalyticsButton {
+    return Intl.message(
+      'تحليلاتي',
+      name: 'growthRecsAnalyticsButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `موجود بالفعل في مكتبتك`
+  String get growthRecAlreadySavedSnackbar {
+    return Intl.message(
+      'موجود بالفعل في مكتبتك',
+      name: 'growthRecAlreadySavedSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عادة`
+  String get growthRecKindHabit {
+    return Intl.message('عادة', name: 'growthRecKindHabit', desc: '', args: []);
+  }
+
+  /// `أسلوب`
+  String get growthRecKindTechnique {
+    return Intl.message(
+      'أسلوب',
+      name: 'growthRecKindTechnique',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حالتك عبر الأيام`
+  String get growthMoodChartTitle {
+    return Intl.message(
+      'حالتك عبر الأيام',
+      name: 'growthMoodChartTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `من تسجيلك`
+  String get growthMoodFromLogsChip {
+    return Intl.message(
+      'من تسجيلك',
+      name: 'growthMoodFromLogsChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سجّل حالتك من الرئيسية لمدة ٣ أيام على الأقل عشان يظهرلك ملخص لطيف هنا.`
+  String get growthMoodNotEnoughLogs {
+    return Intl.message(
+      'سجّل حالتك من الرئيسية لمدة ٣ أيام على الأقل عشان يظهرلك ملخص لطيف هنا.',
+      name: 'growthMoodNotEnoughLogs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `في آخر 7 أيام: توتر عالي في {stressDays} أيام، طاقة قليلة في {lowEnergyDays} أيام، وحِمل ذهني عالي في {highLoadDays} أيام.`
+  String growthMoodSummary(
+    int stressDays,
+    int lowEnergyDays,
+    int highLoadDays,
+  ) {
+    return Intl.message(
+      'في آخر 7 أيام: توتر عالي في $stressDays أيام، طاقة قليلة في $lowEnergyDays أيام، وحِمل ذهني عالي في $highLoadDays أيام.',
+      name: 'growthMoodSummary',
+      desc: '',
+      args: [stressDays, lowEnergyDays, highLoadDays],
+    );
+  }
+
+  /// `تأمل شخصي`
+  String get growthReflectionTitle {
+    return Intl.message(
+      'تأمل شخصي',
+      name: 'growthReflectionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `محفوظ محليًا بس`
+  String get growthReflectionLocalChip {
+    return Intl.message(
+      'محفوظ محليًا بس',
+      name: 'growthReflectionLocalChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اكتب اللي في بالك (اختياري)`
+  String get growthReflectionHint {
+    return Intl.message(
+      'اكتب اللي في بالك (اختياري)',
+      name: 'growthReflectionHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `احفظ`
+  String get growthReflectionSaveButton {
+    return Intl.message(
+      'احفظ',
+      name: 'growthReflectionSaveButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم حفظ التأمل محليًا`
+  String get growthReflectionSavedSnackbar {
+    return Intl.message(
+      'تم حفظ التأمل محليًا',
+      name: 'growthReflectionSavedSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم حذف الملاحظة`
+  String get growthReflectionDeletedSnackbar {
+    return Intl.message(
+      'تم حذف الملاحظة',
+      name: 'growthReflectionDeletedSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لسه مكتبتش ملاحظات. مساحة هادية ليك لوحدك.`
+  String get growthReflectionEmpty {
+    return Intl.message(
+      'لسه مكتبتش ملاحظات. مساحة هادية ليك لوحدك.',
+      name: 'growthReflectionEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مكتبتي`
+  String get libraryTitle {
+    return Intl.message('مكتبتي', name: 'libraryTitle', desc: '', args: []);
+  }
+
+  /// `احفظ وارجع بعدين. الحفظ مش بيعمل مهمة.`
+  String get librarySubtitle {
+    return Intl.message(
+      'احفظ وارجع بعدين. الحفظ مش بيعمل مهمة.',
+      name: 'librarySubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `+ إضافة`
+  String get libraryAddButton {
+    return Intl.message(
+      '+ إضافة',
+      name: 'libraryAddButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الكل`
+  String get libraryFilterAll {
+    return Intl.message('الكل', name: 'libraryFilterAll', desc: '', args: []);
+  }
+
+  /// `لسه هستكشفه`
+  String get libraryStatusToExplore {
+    return Intl.message(
+      'لسه هستكشفه',
+      name: 'libraryStatusToExplore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شغال فيه`
+  String get libraryStatusInProgress {
+    return Intl.message(
+      'شغال فيه',
+      name: 'libraryStatusInProgress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خلص`
+  String get libraryStatusDone {
+    return Intl.message('خلص', name: 'libraryStatusDone', desc: '', args: []);
+  }
+
+  /// `كتاب`
+  String get libraryTypeBook {
+    return Intl.message('كتاب', name: 'libraryTypeBook', desc: '', args: []);
+  }
+
+  /// `مقال`
+  String get libraryTypeArticle {
+    return Intl.message('مقال', name: 'libraryTypeArticle', desc: '', args: []);
+  }
+
+  /// `فيديو`
+  String get libraryTypeVideo {
+    return Intl.message('فيديو', name: 'libraryTypeVideo', desc: '', args: []);
+  }
+
+  /// `كورس`
+  String get libraryTypeCourse {
+    return Intl.message('كورس', name: 'libraryTypeCourse', desc: '', args: []);
+  }
+
+  /// `أداة`
+  String get libraryTypeTool {
+    return Intl.message('أداة', name: 'libraryTypeTool', desc: '', args: []);
+  }
+
+  /// `ملاحظة`
+  String get libraryTypeNote {
+    return Intl.message('ملاحظة', name: 'libraryTypeNote', desc: '', args: []);
+  }
+
+  /// `عينة`
+  String get librarySampleChip {
+    return Intl.message('عينة', name: 'librarySampleChip', desc: '', args: []);
+  }
+
+  /// `المجال: {area}`
+  String libraryAreaFilterPrefix(String area) {
+    return Intl.message(
+      'المجال: $area',
+      name: 'libraryAreaFilterPrefix',
+      desc: '',
+      args: [area],
+    );
+  }
+
+  /// `الكل`
+  String get libraryClearAreaButton {
+    return Intl.message(
+      'الكل',
+      name: 'libraryClearAreaButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مفيش حاجة هنا بالفلتر ده. تقدر تحفظ حاجة جديدة.`
+  String get libraryEmptyBubble {
+    return Intl.message(
+      'مفيش حاجة هنا بالفلتر ده. تقدر تحفظ حاجة جديدة.',
+      name: 'libraryEmptyBubble',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اعرض الكل`
+  String get libraryResetFiltersButton {
+    return Intl.message(
+      'اعرض الكل',
+      name: 'libraryResetFiltersButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعذر فتح الرابط على هذا الجهاز`
+  String get libraryLinkLaunchError {
+    return Intl.message(
+      'تعذر فتح الرابط على هذا الجهاز',
+      name: 'libraryLinkLaunchError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تم حذف «{title}»`
+  String libraryDeletedSnackbar(String title) {
+    return Intl.message(
+      'تم حذف «$title»',
+      name: 'libraryDeletedSnackbar',
+      desc: '',
+      args: [title],
+    );
+  }
+
+  /// `تراجع`
+  String get libraryUndoAction {
+    return Intl.message('تراجع', name: 'libraryUndoAction', desc: '', args: []);
+  }
+
+  /// `إضافة لمكتبتي`
+  String get libraryAddSheetTitle {
+    return Intl.message(
+      'إضافة لمكتبتي',
+      name: 'libraryAddSheetTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `العنوان`
+  String get libraryTitleLabel {
+    return Intl.message(
+      'العنوان',
+      name: 'libraryTitleLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مثال: كتاب العادات الذرية`
+  String get libraryTitleHint {
+    return Intl.message(
+      'مثال: كتاب العادات الذرية',
+      name: 'libraryTitleHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `من فضلك اكتب عنوان العنصر`
+  String get libraryTitleRequiredError {
+    return Intl.message(
+      'من فضلك اكتب عنوان العنصر',
+      name: 'libraryTitleRequiredError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الرابط (اختياري)`
+  String get libraryLinkLabel {
+    return Intl.message(
+      'الرابط (اختياري)',
+      name: 'libraryLinkLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `https://example.com`
+  String get libraryLinkHint {
+    return Intl.message(
+      'https://example.com',
+      name: 'libraryLinkHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الوسوم (افصل بفاصلة)`
+  String get libraryTagsLabel {
+    return Intl.message(
+      'الوسوم (افصل بفاصلة)',
+      name: 'libraryTagsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تركيز، برمجة، عادات`
+  String get libraryTagsHint {
+    return Intl.message(
+      'تركيز، برمجة، عادات',
+      name: 'libraryTagsHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ملاحظة (اختياري)`
+  String get libraryNoteLabel {
+    return Intl.message(
+      'ملاحظة (اختياري)',
+      name: 'libraryNoteLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فكرة سريعة أو سبب الحفظ...`
+  String get libraryNoteHint {
+    return Intl.message(
+      'فكرة سريعة أو سبب الحفظ...',
+      name: 'libraryNoteHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `النوع`
+  String get libraryTypeLabel {
+    return Intl.message('النوع', name: 'libraryTypeLabel', desc: '', args: []);
+  }
+
+  /// `المجال (اختياري)`
+  String get libraryAreaLabel {
+    return Intl.message(
+      'المجال (اختياري)',
+      name: 'libraryAreaLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `احفظ`
+  String get librarySaveButton {
+    return Intl.message('احفظ', name: 'librarySaveButton', desc: '', args: []);
+  }
+
+  /// `اتحفظ. مفيش مهمة اتضافت`
+  String get librarySavedSnackbar {
+    return Intl.message(
+      'اتحفظ. مفيش مهمة اتضافت',
+      name: 'librarySavedSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المخطط`
+  String get plannerTitle {
+    return Intl.message('المخطط', name: 'plannerTitle', desc: '', args: []);
+  }
+
+  /// `خطة واقعية، مش جدول مزدحم.`
+  String get plannerSubtitle {
+    return Intl.message(
+      'خطة واقعية، مش جدول مزدحم.',
+      name: 'plannerSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `قول لنيفو`
+  String get plannerTalkToNevo {
+    return Intl.message(
+      'قول لنيفو',
+      name: 'plannerTalkToNevo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `+ إضافة`
+  String get plannerAddButton {
+    return Intl.message(
+      '+ إضافة',
+      name: 'plannerAddButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `وقتك النهارده`
+  String get plannerCapacityTitle {
+    return Intl.message(
+      'وقتك النهارده',
+      name: 'plannerCapacityTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{hours} ساعة`
+  String plannerHourUnit(int hours) {
+    return Intl.message(
+      '$hours ساعة',
+      name: 'plannerHourUnit',
+      desc: '',
+      args: [hours],
+    );
+  }
+
+  /// `{used} من {cap} د`
+  String plannerCapacityProgress(int used, int cap) {
+    return Intl.message(
+      '$used من $cap د',
+      name: 'plannerCapacityProgress',
+      desc: '',
+      args: [used, cap],
+    );
+  }
+
+  /// `في الحدود`
+  String get plannerCapacityOkChip {
+    return Intl.message(
+      'في الحدود',
+      name: 'plannerCapacityOkChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فوق الوقت`
+  String get plannerCapacityOverChip {
+    return Intl.message(
+      'فوق الوقت',
+      name: 'plannerCapacityOverChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لسه ما اخترتش (من رحلتي)`
+  String get plannerNoPrioritiesLink {
+    return Intl.message(
+      'لسه ما اخترتش (من رحلتي)',
+      name: 'plannerNoPrioritiesLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الخطة أكبر من وقتك. شيل حاجة أو زوّد الوقت.`
+  String get plannerOverCapacityNote {
+    return Intl.message(
+      'الخطة أكبر من وقتك. شيل حاجة أو زوّد الوقت.',
+      name: 'plannerOverCapacityNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الطاقة قليلة والتوتر عالي. أقترح نخفف الخطة وتفضل الأولويات بس. تحب؟`
+  String get plannerLightenBubble {
+    return Intl.message(
+      'الطاقة قليلة والتوتر عالي. أقترح نخفف الخطة وتفضل الأولويات بس. تحب؟',
+      name: 'plannerLightenBubble',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خفف الخطة`
+  String get plannerLightenAcceptButton {
+    return Intl.message(
+      'خفف الخطة',
+      name: 'plannerLightenAcceptButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `سيبها زي ما هي`
+  String get plannerLightenDismissButton {
+    return Intl.message(
+      'سيبها زي ما هي',
+      name: 'plannerLightenDismissButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الخطة اتخففت`
+  String get plannerLightenedSnackbar {
+    return Intl.message(
+      'الخطة اتخففت',
+      name: 'plannerLightenedSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خطتي`
+  String get plannerTabMyPlan {
+    return Intl.message('خطتي', name: 'plannerTabMyPlan', desc: '', args: []);
+  }
+
+  /// `مواعيد مهمة`
+  String get plannerTabDeadlines {
+    return Intl.message(
+      'مواعيد مهمة',
+      name: 'plannerTabDeadlines',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `خطة النهارده`
+  String get plannerTodayTitle {
+    return Intl.message(
+      'خطة النهارده',
+      name: 'plannerTodayTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جلسة مذاكرة: {title}`
+  String plannerCompletedSessionTitle(String title) {
+    return Intl.message(
+      'جلسة مذاكرة: $title',
+      name: 'plannerCompletedSessionTitle',
+      desc: '',
+      args: [title],
+    );
+  }
+
+  /// `اتسجلت · {minutes} د`
+  String plannerCompletedSessionMeta(int minutes) {
+    return Intl.message(
+      'اتسجلت · $minutes د',
+      name: 'plannerCompletedSessionMeta',
+      desc: '',
+      args: [minutes],
+    );
+  }
+
+  /// `خلصت`
+  String get plannerCompletedChip {
+    return Intl.message(
+      'خلصت',
+      name: 'plannerCompletedChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شخصي`
+  String get plannerTaskPersonal {
+    return Intl.message(
+      'شخصي',
+      name: 'plannerTaskPersonal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `متأخرة`
+  String get plannerTaskOverdue {
+    return Intl.message(
+      'متأخرة',
+      name: 'plannerTaskOverdue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لحد {due}`
+  String plannerTaskDuePrefix(String due) {
+    return Intl.message(
+      'لحد $due',
+      name: 'plannerTaskDuePrefix',
+      desc: '',
+      args: [due],
+    );
+  }
+
+  /// `⭐ مهم`
+  String get plannerTaskImportant {
+    return Intl.message(
+      '⭐ مهم',
+      name: 'plannerTaskImportant',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تمت`
+  String get plannerTaskDoneLabel {
+    return Intl.message(
+      'تمت',
+      name: 'plannerTaskDoneLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تمت؟`
+  String get plannerTaskCheckHint {
+    return Intl.message(
+      'تمت؟',
+      name: 'plannerTaskCheckHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شيل`
+  String get plannerTaskRemoveTooltip {
+    return Intl.message(
+      'شيل',
+      name: 'plannerTaskRemoveTooltip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فاضية. وده اختيار مقبول.`
+  String get plannerEmptyTitle {
+    return Intl.message(
+      'فاضية. وده اختيار مقبول.',
+      name: 'plannerEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ضيف خطوة صغيرة`
+  String get plannerEmptyAddButton {
+    return Intl.message(
+      'ضيف خطوة صغيرة',
+      name: 'plannerEmptyAddButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الأيام الجاية`
+  String get plannerUpcomingTitle {
+    return Intl.message(
+      'الأيام الجاية',
+      name: 'plannerUpcomingTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جلسات المذاكرة`
+  String get plannerStudyCardTitle {
+    return Intl.message(
+      'جلسات المذاكرة',
+      name: 'plannerStudyCardTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الجلسات اللي بتخلصها بتظهر في الخطة وفي الرئيسية.`
+  String get plannerStudyCardNote {
+    return Intl.message(
+      'الجلسات اللي بتخلصها بتظهر في الخطة وفي الرئيسية.',
+      name: 'plannerStudyCardNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ابدأ جلسة`
+  String get plannerStartSessionButton {
+    return Intl.message(
+      'ابدأ جلسة',
+      name: 'plannerStartSessionButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `السجل`
+  String get plannerHistoryButton {
+    return Intl.message(
+      'السجل',
+      name: 'plannerHistoryButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تحليلاتي`
+  String get plannerAnalyticsButton {
+    return Intl.message(
+      'تحليلاتي',
+      name: 'plannerAnalyticsButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `النهارده!`
+  String get plannerDeadlineToday {
+    return Intl.message(
+      'النهارده!',
+      name: 'plannerDeadlineToday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بكرة`
+  String get plannerDeadlineTomorrow {
+    return Intl.message(
+      'بكرة',
+      name: 'plannerDeadlineTomorrow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `باقي {days} يوم`
+  String plannerDeadlineDaysLeft(int days) {
+    return Intl.message(
+      'باقي $days يوم',
+      name: 'plannerDeadlineDaysLeft',
+      desc: '',
+      args: [days],
+    );
+  }
+
+  /// `عدّى من {days} يوم`
+  String plannerDeadlineOverdue(int days) {
+    return Intl.message(
+      'عدّى من $days يوم',
+      name: 'plannerDeadlineOverdue',
+      desc: '',
+      args: [days],
+    );
+  }
+
+  /// `مفيش مواعيد. أضف امتحان أو تسليم لو عندك.`
+  String get plannerDeadlinesEmpty {
+    return Intl.message(
+      'مفيش مواعيد. أضف امتحان أو تسليم لو عندك.',
+      name: 'plannerDeadlinesEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أضف موعد`
+  String get plannerDeadlinesAddButton {
+    return Intl.message(
+      'أضف موعد',
+      name: 'plannerDeadlinesAddButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أفكار سريعة من مجالاتك (اختياري)`
+  String get plannerSheetSuggestionsTitle {
+    return Intl.message(
+      'أفكار سريعة من مجالاتك (اختياري)',
+      name: 'plannerSheetSuggestionsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `+ ضيف`
+  String get plannerSheetQuickAdd {
+    return Intl.message(
+      '+ ضيف',
+      name: 'plannerSheetQuickAdd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اتضافت لخطتك بموافقتك`
+  String get plannerSheetAddedSuggestionSnackbar {
+    return Intl.message(
+      'اتضافت لخطتك بموافقتك',
+      name: 'plannerSheetAddedSuggestionSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أو اكتب بنفسك`
+  String get plannerSheetWriteOwnTitle {
+    return Intl.message(
+      'أو اكتب بنفسك',
+      name: 'plannerSheetWriteOwnTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `النشاط`
+  String get plannerSheetActivityLabel {
+    return Intl.message(
+      'النشاط',
+      name: 'plannerSheetActivityLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مثال: مراجعة فصل ١`
+  String get plannerSheetActivityHint {
+    return Intl.message(
+      'مثال: مراجعة فصل ١',
+      name: 'plannerSheetActivityHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `من فضلك اكتب اسم النشاط`
+  String get plannerSheetActivityError {
+    return Intl.message(
+      'من فضلك اكتب اسم النشاط',
+      name: 'plannerSheetActivityError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المدة (من 5 إلى 240 دقيقة)`
+  String get plannerSheetMinutesLabel {
+    return Intl.message(
+      'المدة (من 5 إلى 240 دقيقة)',
+      name: 'plannerSheetMinutesLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التاريخ (اختياري)`
+  String get plannerSheetDateLabel {
+    return Intl.message(
+      'التاريخ (اختياري)',
+      name: 'plannerSheetDateLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `النهارده (افتراضي)`
+  String get plannerSheetTodayDefault {
+    return Intl.message(
+      'النهارده (افتراضي)',
+      name: 'plannerSheetTodayDefault',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ضيف`
+  String get plannerSheetAddSubmit {
+    return Intl.message(
+      'ضيف',
+      name: 'plannerSheetAddSubmit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أضف موعد مهم`
+  String get plannerDeadlineSheetTitle {
+    return Intl.message(
+      'أضف موعد مهم',
+      name: 'plannerDeadlineSheetTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الموعد`
+  String get plannerDeadlineTitleLabel {
+    return Intl.message(
+      'الموعد',
+      name: 'plannerDeadlineTitleLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `امتحان، تسليم...`
+  String get plannerDeadlineTitleHint {
+    return Intl.message(
+      'امتحان، تسليم...',
+      name: 'plannerDeadlineTitleHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `من فضلك اكتب عنوان الموعد`
+  String get plannerDeadlineTitleError {
+    return Intl.message(
+      'من فضلك اكتب عنوان الموعد',
+      name: 'plannerDeadlineTitleError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التاريخ`
+  String get plannerDeadlineDateLabel {
+    return Intl.message(
+      'التاريخ',
+      name: 'plannerDeadlineDateLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أضف موعد`
+  String get plannerDeadlineSubmit {
+    return Intl.message(
+      'أضف موعد',
+      name: 'plannerDeadlineSubmit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تمت إضافة الموعد`
+  String get plannerDeadlineAddedSnackbar {
+    return Intl.message(
+      'تمت إضافة الموعد',
+      name: 'plannerDeadlineAddedSnackbar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تحليلاتي`
+  String get analyticsTitle {
+    return Intl.message('تحليلاتي', name: 'analyticsTitle', desc: '', args: []);
+  }
+
+  /// `إزاي بنحسب؟`
+  String get analyticsInfoTooltip {
+    return Intl.message(
+      'إزاي بنحسب؟',
+      name: 'analyticsInfoTooltip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إزاي بنحسب؟`
+  String get analyticsMethodTitle {
+    return Intl.message(
+      'إزاي بنحسب؟',
+      name: 'analyticsMethodTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التحليلات دي بتتحسب محليًا من جلسات تركيزك المسجلة.\n• خط المتوسط المتحرك بيسهّل رؤية الاتجاه العام وسط تغيّرات الأيام.\n• الفترات اللي فيها أقل من 5 جلسات بتظهر باهتة لإن العيّنة لسه صغيرة.\n• بنحتاج 20 جلسة على الأقل قبل عرض أنماط موثوقة.`
+  String get analyticsMethodBody {
+    return Intl.message(
+      'التحليلات دي بتتحسب محليًا من جلسات تركيزك المسجلة.\n• خط المتوسط المتحرك بيسهّل رؤية الاتجاه العام وسط تغيّرات الأيام.\n• الفترات اللي فيها أقل من 5 جلسات بتظهر باهتة لإن العيّنة لسه صغيرة.\n• بنحتاج 20 جلسة على الأقل قبل عرض أنماط موثوقة.',
+      name: 'analyticsMethodBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `معاينة: 42 جلسة`
+  String get analyticsDemoUnlocked {
+    return Intl.message(
+      'معاينة: 42 جلسة',
+      name: 'analyticsDemoUnlocked',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `معاينة: 14 جلسة`
+  String get analyticsDemoLocked {
+    return Intl.message(
+      'معاينة: 14 جلسة',
+      name: 'analyticsDemoLocked',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بيانات غير كافية`
+  String get analyticsLockedBadge {
+    return Intl.message(
+      'بيانات غير كافية',
+      name: 'analyticsLockedBadge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{current} من {target} جلسة مسجّلة`
+  String analyticsLockedProgress(int current, int target) {
+    return Intl.message(
+      '$current من $target جلسة مسجّلة',
+      name: 'analyticsLockedProgress',
+      desc: '',
+      args: [current, target],
+    );
+  }
+
+  /// `سجّل شوية جلسات كمان بنفسك، ووقتها هنقدر نطلعلك أوقات تركيزك الذهبية وأنماطك الحقيقية من غير تخمين.`
+  String get analyticsLockedBody {
+    return Intl.message(
+      'سجّل شوية جلسات كمان بنفسك، ووقتها هنقدر نطلعلك أوقات تركيزك الذهبية وأنماطك الحقيقية من غير تخمين.',
+      name: 'analyticsLockedBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اللي هتحصل عليه`
+  String get analyticsLockedPreviewTitle {
+    return Intl.message(
+      'اللي هتحصل عليه',
+      name: 'analyticsLockedPreviewTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الاتجاه`
+  String get analyticsPreviewTrendTitle {
+    return Intl.message(
+      'الاتجاه',
+      name: 'analyticsPreviewTrendTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تطور تركيزك عبر آخر الجلسات مقارنة بالبداية`
+  String get analyticsPreviewTrendDesc {
+    return Intl.message(
+      'تطور تركيزك عبر آخر الجلسات مقارنة بالبداية',
+      name: 'analyticsPreviewTrendDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الوقت`
+  String get analyticsPreviewTimeTitle {
+    return Intl.message(
+      'الوقت',
+      name: 'analyticsPreviewTimeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أفضل وقت في اليوم بتحقق فيه تركيز وإنجاز`
+  String get analyticsPreviewTimeDesc {
+    return Intl.message(
+      'أفضل وقت في اليوم بتحقق فيه تركيز وإنجاز',
+      name: 'analyticsPreviewTimeDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المدة`
+  String get analyticsPreviewDurTitle {
+    return Intl.message(
+      'المدة',
+      name: 'analyticsPreviewDurTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المدة الأنسب ليك ونسبة الالتزام بالوقت المخطط`
+  String get analyticsPreviewDurDesc {
+    return Intl.message(
+      'المدة الأنسب ليك ونسبة الالتزام بالوقت المخطط',
+      name: 'analyticsPreviewDurDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التركيز والتشتت`
+  String get analyticsPreviewFacTitle {
+    return Intl.message(
+      'التركيز والتشتت',
+      name: 'analyticsPreviewFacTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تأثير الموبايل والطاقة والتوتر والكافيين على جلساتك`
+  String get analyticsPreviewFacDesc {
+    return Intl.message(
+      'تأثير الموبايل والطاقة والتوتر والكافيين على جلساتك',
+      name: 'analyticsPreviewFacDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بيانات كويسة`
+  String get analyticsDataGoodChip {
+    return Intl.message(
+      'بيانات كويسة',
+      name: 'analyticsDataGoodChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أنماط مبدئية`
+  String get analyticsDataStarterChip {
+    return Intl.message(
+      'أنماط مبدئية',
+      name: 'analyticsDataStarterChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} جلسة مسجّلة · من {since}`
+  String analyticsDataCountSubtitle(int count, String since) {
+    return Intl.message(
+      '$count جلسة مسجّلة · من $since',
+      name: 'analyticsDataCountSubtitle',
+      desc: '',
+      args: [count, since],
+    );
+  }
+
+  /// `كل ما زادت الجلسات ناحية 40 جلسة، بتبقى الأنماط أدق وأوضح.`
+  String get analyticsAccuracyNote {
+    return Intl.message(
+      'كل ما زادت الجلسات ناحية 40 جلسة، بتبقى الأنماط أدق وأوضح.',
+      name: 'analyticsAccuracyNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أهم ملاحظاتك`
+  String get analyticsTopInsightsTitle {
+    return Intl.message(
+      'أهم ملاحظاتك',
+      name: 'analyticsTopInsightsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الاتجاه`
+  String get analyticsTabTrend {
+    return Intl.message(
+      'الاتجاه',
+      name: 'analyticsTabTrend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الوقت`
+  String get analyticsTabTime {
+    return Intl.message('الوقت', name: 'analyticsTabTime', desc: '', args: []);
+  }
+
+  /// `المدة`
+  String get analyticsTabDuration {
+    return Intl.message(
+      'المدة',
+      name: 'analyticsTabDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التركيز`
+  String get analyticsTabFocus {
+    return Intl.message(
+      'التركيز',
+      name: 'analyticsTabFocus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `منحنى التركيز عبر الجلسات`
+  String get analyticsTrendChartTitle {
+    return Intl.message(
+      'منحنى التركيز عبر الجلسات',
+      name: 'analyticsTrendChartTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بيتحسّن`
+  String get analyticsTrendImprovingChip {
+    return Intl.message(
+      'بيتحسّن',
+      name: 'analyticsTrendImprovingChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جلسة`
+  String get analyticsLegendSession {
+    return Intl.message(
+      'جلسة',
+      name: 'analyticsLegendSession',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `متوسط متحرك`
+  String get analyticsLegendAvg {
+    return Intl.message(
+      'متوسط متحرك',
+      name: 'analyticsLegendAvg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مقارنة آخر 10 جلسات`
+  String get analyticsRecentComparisonTitle {
+    return Intl.message(
+      'مقارنة آخر 10 جلسات',
+      name: 'analyticsRecentComparisonTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `البداية ← آخر 10`
+  String get analyticsRecentSubtitle {
+    return Intl.message(
+      'البداية ← آخر 10',
+      name: 'analyticsRecentSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `التركيز`
+  String get analyticsCompFocus {
+    return Intl.message(
+      'التركيز',
+      name: 'analyticsCompFocus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الأهداف`
+  String get analyticsCompGoals {
+    return Intl.message(
+      'الأهداف',
+      name: 'analyticsCompGoals',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مدة الجلسة`
+  String get analyticsCompDuration {
+    return Intl.message(
+      'مدة الجلسة',
+      name: 'analyticsCompDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جلسات كل أسبوع`
+  String get analyticsWeeklySessionsTitle {
+    return Intl.message(
+      'جلسات كل أسبوع',
+      name: 'analyticsWeeklySessionsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أداءك حسب وقت اليوم`
+  String get analyticsTimeOfDayTitle {
+    return Intl.message(
+      'أداءك حسب وقت اليوم',
+      name: 'analyticsTimeOfDayTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الأعلى عندك`
+  String get analyticsBestPeriodChip {
+    return Intl.message(
+      'الأعلى عندك',
+      name: 'analyticsBestPeriodChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `< 5 جلسات`
+  String get analyticsLowSampleHint {
+    return Intl.message(
+      '< 5 جلسات',
+      name: 'analyticsLowSampleHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أهداف {pct}%`
+  String analyticsGoalLabel(int pct) {
+    return Intl.message(
+      'أهداف $pct%',
+      name: 'analyticsGoalLabel',
+      desc: '',
+      args: [pct],
+    );
+  }
+
+  /// `{count} جلسة`
+  String analyticsSessionsShort(int count) {
+    return Intl.message(
+      '$count جلسة',
+      name: 'analyticsSessionsShort',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `المدة المخططة مقابل الفعلية`
+  String get analyticsPlannedVsActualTitle {
+    return Intl.message(
+      'المدة المخططة مقابل الفعلية',
+      name: 'analyticsPlannedVsActualTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مخطط {mins} د`
+  String analyticsPlannedLabel(int mins) {
+    return Intl.message(
+      'مخطط $mins د',
+      name: 'analyticsPlannedLabel',
+      desc: '',
+      args: [mins],
+    );
+  }
+
+  /// `فعلي {mins} د`
+  String analyticsActualLabel(String mins) {
+    return Intl.message(
+      'فعلي $mins د',
+      name: 'analyticsActualLabel',
+      desc: '',
+      args: [mins],
+    );
+  }
+
+  /// `التركيز والإنجاز حسب المدة`
+  String get analyticsDurationBucketsTitle {
+    return Intl.message(
+      'التركيز والإنجاز حسب المدة',
+      name: 'analyticsDurationBucketsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إيه أكتر حاجة بتأثر في تركيزك؟`
+  String get analyticsFactorsTitle {
+    return Intl.message(
+      'إيه أكتر حاجة بتأثر في تركيزك؟',
+      name: 'analyticsFactorsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مقارنة ظروف الجلسة`
+  String get analyticsConditionsTitle {
+    return Intl.message(
+      'مقارنة ظروف الجلسة',
+      name: 'analyticsConditionsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `من التحليل للترشيحات`
+  String get analyticsToRecsTitle {
+    return Intl.message(
+      'من التحليل للترشيحات',
+      name: 'analyticsToRecsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `شوف الترشيحات`
+  String get analyticsSeeRecsButton {
+    return Intl.message(
+      'شوف الترشيحات',
+      name: 'analyticsSeeRecsButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ترشيحاتي`
+  String get recsTitle {
+    return Intl.message('ترشيحاتي', name: 'recsTitle', desc: '', args: []);
+  }
+
+  /// `اهتماماتي`
+  String get recsInterestsPill {
+    return Intl.message(
+      'اهتماماتي',
+      name: 'recsInterestsPill',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إزاي بنختار الترشيحات؟`
+  String get recsHowTitle {
+    return Intl.message(
+      'إزاي بنختار الترشيحات؟',
+      name: 'recsHowTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الترشيحات بتتطابق محليًا مع أنماط جلساتك، تقدير اليوم، واهتماماتك — من غير تتبع خارجي أو إشعارات مزعجة.\n• «إجراءات شخصية» لخطوة خفيفة تقلل التشتت.\n• «طرق مذاكرة» لتحسين التركيز.\n• «محتوى تعليمي» مرتبط باهتماماتك ومستواك.`
+  String get recsHowBody {
+    return Intl.message(
+      'الترشيحات بتتطابق محليًا مع أنماط جلساتك، تقدير اليوم، واهتماماتك — من غير تتبع خارجي أو إشعارات مزعجة.\n• «إجراءات شخصية» لخطوة خفيفة تقلل التشتت.\n• «طرق مذاكرة» لتحسين التركيز.\n• «محتوى تعليمي» مرتبط باهتماماتك ومستواك.',
+      name: 'recsHowBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بيانات كويسة`
+  String get recsDataGoodChip {
+    return Intl.message(
+      'بيانات كويسة',
+      name: 'recsDataGoodChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بداية`
+  String get recsDataStarterChip {
+    return Intl.message(
+      'بداية',
+      name: 'recsDataStarterChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `من غير جلسات`
+  String get recsDataNoSessionsChip {
+    return Intl.message(
+      'من غير جلسات',
+      name: 'recsDataNoSessionsChip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تقدير اليوم`
+  String get recsTodayEstimateLabel {
+    return Intl.message(
+      'تقدير اليوم',
+      name: 'recsTodayEstimateLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ابدأ الـ check-in`
+  String get recsStartCheckInCta {
+    return Intl.message(
+      'ابدأ الـ check-in',
+      name: 'recsStartCheckInCta',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تفاصيل ملفك`
+  String get recsDetailsToggle {
+    return Intl.message(
+      'تفاصيل ملفك',
+      name: 'recsDetailsToggle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أبرز اهتماماتك`
+  String get recsTopInterestsTitle {
+    return Intl.message(
+      'أبرز اهتماماتك',
+      name: 'recsTopInterestsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `احتياجاتك الحالية`
+  String get recsCurrentNeedsTitle {
+    return Intl.message(
+      'احتياجاتك الحالية',
+      name: 'recsCurrentNeedsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الكل`
+  String get recsFilterAll {
+    return Intl.message('الكل', name: 'recsFilterAll', desc: '', args: []);
+  }
+
+  /// `إجراءات شخصية`
+  String get recsFilterPersonalAction {
+    return Intl.message(
+      'إجراءات شخصية',
+      name: 'recsFilterPersonalAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `طرق مذاكرة`
+  String get recsFilterStudyMethod {
+    return Intl.message(
+      'طرق مذاكرة',
+      name: 'recsFilterStudyMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `محتوى تعليمي`
+  String get recsFilterEducational {
+    return Intl.message(
+      'محتوى تعليمي',
+      name: 'recsFilterEducational',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `من رحلتي`
+  String get recsFilterGrowth {
+    return Intl.message(
+      'من رحلتي',
+      name: 'recsFilterGrowth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `فيديو`
+  String get recsFormatVideo {
+    return Intl.message('فيديو', name: 'recsFormatVideo', desc: '', args: []);
+  }
+
+  /// `مقال`
+  String get recsFormatArticle {
+    return Intl.message('مقال', name: 'recsFormatArticle', desc: '', args: []);
+  }
+
+  /// `تمرين`
+  String get recsFormatExercise {
+    return Intl.message(
+      'تمرين',
+      name: 'recsFormatExercise',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `دليل`
+  String get recsFormatGuide {
+    return Intl.message('دليل', name: 'recsFormatGuide', desc: '', args: []);
+  }
+
+  /// `كورس`
+  String get recsFormatCourse {
+    return Intl.message('كورس', name: 'recsFormatCourse', desc: '', args: []);
+  }
+
+  /// `مبتدئ`
+  String get recsLevelBeginner {
+    return Intl.message('مبتدئ', name: 'recsLevelBeginner', desc: '', args: []);
+  }
+
+  /// `متوسط`
+  String get recsLevelIntermediate {
+    return Intl.message(
+      'متوسط',
+      name: 'recsLevelIntermediate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `متقدم`
+  String get recsLevelAdvanced {
+    return Intl.message('متقدم', name: 'recsLevelAdvanced', desc: '', args: []);
+  }
+
+  /// `تطابق {pct}%`
+  String recsMatchBadge(int pct) {
+    return Intl.message(
+      'تطابق $pct%',
+      name: 'recsMatchBadge',
+      desc: '',
+      args: [pct],
+    );
+  }
+
+  /// `{mins} دقيقة`
+  String recsDurationMinuteLabel(int mins) {
+    return Intl.message(
+      '$mins دقيقة',
+      name: 'recsDurationMinuteLabel',
+      desc: '',
+      args: [mins],
+    );
+  }
+
+  /// `ليه اتقترح عليك؟`
+  String get recsWhyBoxTitle {
+    return Intl.message(
+      'ليه اتقترح عليك؟',
+      name: 'recsWhyBoxTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عجبني`
+  String get recsActionLike {
+    return Intl.message('عجبني', name: 'recsActionLike', desc: '', args: []);
+  }
+
+  /// `جرّبتها`
+  String get recsActionDone {
+    return Intl.message('جرّبتها', name: 'recsActionDone', desc: '', args: []);
+  }
+
+  /// `احفظ`
+  String get recsActionSave {
+    return Intl.message('احفظ', name: 'recsActionSave', desc: '', args: []);
+  }
+
+  /// `مش مهتم`
+  String get recsActionSkip {
+    return Intl.message('مش مهتم', name: 'recsActionSkip', desc: '', args: []);
+  }
+
+  /// `شوف أكتر ({count})`
+  String recsShowMoreButton(int count) {
+    return Intl.message(
+      'شوف أكتر ($count)',
+      name: 'recsShowMoreButton',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `اهتماماتي ومستواي`
+  String get recsInterestsSheetTitle {
+    return Intl.message(
+      'اهتماماتي ومستواي',
+      name: 'recsInterestsSheetTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اختار المواضيع اللي تهمك`
+  String get recsInterestsTopicsLabel {
+    return Intl.message(
+      'اختار المواضيع اللي تهمك',
+      name: 'recsInterestsTopicsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `المستوى العام (اختياري)`
+  String get recsInterestsLevelLabel {
+    return Intl.message(
+      'المستوى العام (اختياري)',
+      name: 'recsInterestsLevelLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تفاعلك مع الترشيحات ({count})`
+  String recsInteractedPill(int count) {
+    return Intl.message(
+      'تفاعلك مع الترشيحات ($count)',
+      name: 'recsInteractedPill',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `سجل تفاعلاتك`
+  String get recsInteractedSheetTitle {
+    return Intl.message(
+      'سجل تفاعلاتك',
+      name: 'recsInteractedSheetTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ابدأ من الأول`
+  String get recsResetAllButton {
+    return Intl.message(
+      'ابدأ من الأول',
+      name: 'recsResetAllButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `جرّبت أو حفظت كل اللي في الفئة دي.`
+  String get recsEmptyTitle {
+    return Intl.message(
+      'جرّبت أو حفظت كل اللي في الفئة دي.',
+      name: 'recsEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تقدر تتراجع من سجل التفاعلات أو تختار فلتر تاني.`
+  String get recsEmptyResetHint {
+    return Intl.message(
+      'تقدر تتراجع من سجل التفاعلات أو تختار فلتر تاني.',
+      name: 'recsEmptyResetHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اتسجّل كـ عجبني`
+  String get recsReactionSnackbarLiked {
+    return Intl.message(
+      'اتسجّل كـ عجبني',
+      name: 'recsReactionSnackbarLiked',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `عاش! اتسجّلت كـ جرّبتها`
+  String get recsReactionSnackbarDone {
+    return Intl.message(
+      'عاش! اتسجّلت كـ جرّبتها',
+      name: 'recsReactionSnackbarDone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اتحفظ في مكتبتك`
+  String get recsReactionSnackbarSaved {
+    return Intl.message(
+      'اتحفظ في مكتبتك',
+      name: 'recsReactionSnackbarSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تمام، شلناه من الترشيحات`
+  String get recsReactionSnackbarSkipped {
+    return Intl.message(
+      'تمام، شلناه من الترشيحات',
+      name: 'recsReactionSnackbarSkipped',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تحليلاتي`
+  String get recsFooterAnalytics {
+    return Intl.message(
+      'تحليلاتي',
+      name: 'recsFooterAnalytics',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `رحلتي`
+  String get recsFooterGrowth {
+    return Intl.message('رحلتي', name: 'recsFooterGrowth', desc: '', args: []);
   }
 }
 

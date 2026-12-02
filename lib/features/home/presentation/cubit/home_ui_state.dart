@@ -6,6 +6,7 @@ class HomeUiState {
     this.mood = 3,
     this.energy = 5,
     this.mentalLoad,
+    this.focusLevel = 3,
     this.isMentalLoadExpanded = false,
     this.isStudySectionExpanded = false,
     this.streakDays = 3,
@@ -27,6 +28,7 @@ class HomeUiState {
   final int? mood;
   final int? energy;
   final int? mentalLoad;
+  final int focusLevel;
   final bool isMentalLoadExpanded;
   final bool isStudySectionExpanded;
   final int streakDays;
@@ -50,6 +52,7 @@ class HomeUiState {
     Object? mood = _sentinel,
     Object? energy = _sentinel,
     Object? mentalLoad = _sentinel,
+    int? focusLevel,
     bool? isMentalLoadExpanded,
     bool? isStudySectionExpanded,
     int? streakDays,
@@ -66,6 +69,7 @@ class HomeUiState {
       mentalLoad: identical(mentalLoad, _sentinel)
           ? this.mentalLoad
           : mentalLoad as int?,
+      focusLevel: focusLevel ?? this.focusLevel,
       isMentalLoadExpanded: isMentalLoadExpanded ?? this.isMentalLoadExpanded,
       isStudySectionExpanded:
           isStudySectionExpanded ?? this.isStudySectionExpanded,

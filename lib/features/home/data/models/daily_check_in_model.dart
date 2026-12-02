@@ -6,6 +6,7 @@ class DailyCheckInModel {
     required this.plannedStudyHours,
     required this.phoneHoursYesterday,
     required this.stressLevel,
+    this.focusLevel = 3,
     required this.score,
   });
 
@@ -13,5 +14,6 @@ class DailyCheckInModel {
   final double plannedStudyHours;
   final double phoneHoursYesterday;
   final int stressLevel;
+  final int focusLevel;
   final int score;
 }
