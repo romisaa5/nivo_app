@@ -1023,7 +1023,14 @@
   "recsReactionSnackbarSaved": "اتحفظ في مكتبتك",
   "recsReactionSnackbarSkipped": "تمام، شلناه من الترشيحات",
   "recsFooterAnalytics": "تحليلاتي",
-  "recsFooterGrowth": "رحلتي"
+  "recsFooterGrowth": "رحلتي",
+  "apiErrorTimeout": "انتهت مهلة الاتصال بالخادم، حاول تاني.",
+  "apiErrorNoInternet": "مفيش اتصال بالإنترنت، تأكد من الشبكة.",
+  "apiErrorUnauthorized": "مفتاح الخدمة غير مصرح به حاليًا.",
+  "apiErrorValidation": "القيم المدخلة مش مناسبة للتقدير.",
+  "apiErrorServer": "الخادم بيواجه مشكلة مؤقتة، جرب كمان شوية.",
+  "apiErrorUnknown": "حصل خطأ غير متوقع في الاتصال.",
+  "firestoreSyncError": "تعذر حفظ التغييرات سحابيًا، تأكد من الإنترنت."
 }
 
 

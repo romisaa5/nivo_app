@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nivo/features/analytics/data/models/analytics_models.dart';
 import 'package:nivo/features/analytics/presentation/cubit/analytics_state.dart';
 
-/// Interactive local cubit for [PersonalAnalyticsView] tab switching and
-/// Locked (<20 sessions) vs Unlocked (>=20 sessions) demo state preview.
+/// Cubit managing [PersonalAnalyticsView] tab state and real session-count
+/// sync (plus optional debug preview toggle).
 class AnalyticsCubit extends Cubit<AnalyticsState> {
   AnalyticsCubit() : super(const AnalyticsState());
 
@@ -12,8 +12,13 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
     emit(state.copyWith(activeTab: tab));
   }
 
+  void syncSessionCount(int count) {
+    if (state.sessionCount == count) return;
+    emit(state.copyWith(sessionCount: count));
+  }
+
   void togglePreviewLock() {
-    emit(state.copyWith(isUnlockedPreview: !state.isUnlockedPreview));
+    emit(state.copyWith(isUnlockedOverride: !state.isUnlockedOverride));
   }
 
   void resetDemo() {

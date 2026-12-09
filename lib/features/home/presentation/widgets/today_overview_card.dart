@@ -22,6 +22,7 @@ class TodayOverviewCard extends StatelessWidget {
     required this.onOpenPlanner,
     required this.onStartFocus,
     required this.onTalkToNevo,
+    this.priorityLabels,
   });
 
   final List<PlannerTaskModel> tasks;
@@ -31,6 +32,7 @@ class TodayOverviewCard extends StatelessWidget {
   final VoidCallback onOpenPlanner;
   final VoidCallback onStartFocus;
   final VoidCallback onTalkToNevo;
+  final List<String>? priorityLabels;
 
   @override
   Widget build(BuildContext context) {
@@ -81,21 +83,31 @@ class TodayOverviewCard extends StatelessWidget {
             ],
           ),
           12.h.ph,
-          Wrap(
-            spacing: 8.w,
-            runSpacing: 8.h,
-            children: [
-              NvioChip(
-                label: s.homePriorityLearning,
-                variant: NvioChipVariant.ok,
-              ),
-              NvioChip(
-                label: s.homePriorityMentalHealth,
-                variant: NvioChipVariant.ok,
-              ),
-            ],
-          ),
-          14.h.ph,
+          if (priorityLabels == null || priorityLabels!.isNotEmpty) ...[
+            Wrap(
+              spacing: 8.w,
+              runSpacing: 8.h,
+              children: priorityLabels != null
+                  ? [
+                      for (final label in priorityLabels!)
+                        NvioChip(
+                          label: label,
+                          variant: NvioChipVariant.ok,
+                        ),
+                    ]
+                  : [
+                      NvioChip(
+                        label: s.homePriorityLearning,
+                        variant: NvioChipVariant.ok,
+                      ),
+                      NvioChip(
+                        label: s.homePriorityMentalHealth,
+                        variant: NvioChipVariant.ok,
+                      ),
+                    ],
+            ),
+            14.h.ph,
+          ],
           if (visibleTasks.isEmpty)
             Text(
               s.homeNoTasksCalm,
@@ -146,29 +158,31 @@ class TodayOverviewCard extends StatelessWidget {
               ),
             ],
           ),
-          6.h.ph,
-          Row(
-            children: [
-              Icon(
-                Icons.event_outlined,
-                size: 15.sp,
-                color: palette.warningColor,
-              ),
-              6.w.pw,
-              Expanded(
-                child: Text(
-                  s.homeNearestDeadline(
-                    nearestDeadlineTitle,
-                    nearestDeadlineDaysLeft,
-                  ),
-                  style: AppTextStyles.font12Regular.copyWith(
-                    color: palette.mutedColor,
-                    letterSpacing: isRtl ? 0 : null,
+          if (nearestDeadlineTitle.trim().isNotEmpty) ...[
+            6.h.ph,
+            Row(
+              children: [
+                Icon(
+                  Icons.event_outlined,
+                  size: 15.sp,
+                  color: palette.warningColor,
+                ),
+                6.w.pw,
+                Expanded(
+                  child: Text(
+                    s.homeNearestDeadline(
+                      nearestDeadlineTitle,
+                      nearestDeadlineDaysLeft,
+                    ),
+                    style: AppTextStyles.font12Regular.copyWith(
+                      color: palette.mutedColor,
+                      letterSpacing: isRtl ? 0 : null,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
+          ],
           16.h.ph,
           Wrap(
             spacing: 10.w,

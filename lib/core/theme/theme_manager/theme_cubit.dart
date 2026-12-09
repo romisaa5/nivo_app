@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nivo/core/di/service_locator.dart';
+import 'package:nivo/features/profile_settings/data/repos/profile_repo.dart';
 import '../../helpers/shared_pref_helper.dart';
 
 class ThemeCubit extends Cubit<ThemeMode> {
   static const String _themeKey = 'app_theme_mode';
 
-  ThemeCubit() : super(ThemeMode.dark) {
+  ThemeCubit({ProfileRepo? profileRepo})
+      : _profileRepo = profileRepo,
+        super(ThemeMode.dark) {
     _loadSavedTheme();
   }
+
+  final ProfileRepo? _profileRepo;
+
+  ProfileRepo get _repo => _profileRepo ?? getIt<ProfileRepo>();
 
   // Load the saved theme from SharedPreferences, preserving Dark Mode as default.
   void _loadSavedTheme() {
@@ -19,10 +27,16 @@ class ThemeCubit extends Cubit<ThemeMode> {
     }
   }
 
-  // Update theme and save to SharedPreferences
+  Future<void> applyThemeLocalOnly(ThemeMode newMode) async {
+    await SharedPrefHelper.setData(key: _themeKey, value: newMode.index);
+    if (!isClosed) emit(newMode);
+  }
+
+  // Update theme and save to SharedPreferences + Cloud Firestore backup.
   Future<void> updateTheme(ThemeMode newMode) async {
     await SharedPrefHelper.setData(key: _themeKey, value: newMode.index);
     emit(newMode);
+    await _repo.updateThemeMode(newMode);
   }
 
   // Get current theme mode as string for display
@@ -34,18 +48,6 @@ class ThemeCubit extends Cubit<ThemeMode> {
         return 'Dark';
       case ThemeMode.system:
         return 'System';
-    }
-  }
-
-  // Get theme icon for current mode
-  IconData get currentThemeIcon {
-    switch (state) {
-      case ThemeMode.light:
-        return Icons.light_mode;
-      case ThemeMode.dark:
-        return Icons.dark_mode;
-      case ThemeMode.system:
-        return Icons.brightness_auto;
     }
   }
 }

@@ -8,7 +8,7 @@ import 'package:nivo/core/widgets/floating_mascot.dart';
 import 'package:nivo/core/widgets/nvio_card.dart';
 import 'package:nivo/core/widgets/nvio_chip.dart';
 import 'package:nivo/core/widgets/staggered_spring_entrance.dart';
-import 'package:nivo/features/analytics/data/mock_analytics_data.dart';
+import 'package:nivo/features/analytics/data/services/analytics_calculator.dart';
 import 'package:nivo/generated/l10n.dart';
 
 /// Locked state (< 20 sessions) displaying Nevo, progress toward unlocking,
@@ -29,7 +29,7 @@ class AnalyticsLockedView extends StatelessWidget {
     final s = S.of(context);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
-    const target = MockAnalyticsData.unlockThreshold;
+    const target = AnalyticsCalculator.unlockThreshold;
     final ratio = (currentSessions / target).clamp(0.0, 1.0);
 
     final previews = [

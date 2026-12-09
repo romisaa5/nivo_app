@@ -1,9 +1,9 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:nivo/core/widgets/nvio_chip.dart';
 import 'package:nivo/features/focus_sessions/data/models/focus_enums.dart';
 import 'package:nivo/generated/l10n.dart';
 
-/// Complete immutable record for a completed, abandoned, or mock focus
-/// session.
+/// Complete immutable record for a completed or abandoned focus session.
 class FocusSessionRecord {
   const FocusSessionRecord({
     required this.id,
@@ -77,5 +77,122 @@ class FocusSessionRecord {
     if (focus >= 4) return s.focusOutcomeMet;
     if (focus == 3) return s.focusOutcomePartial;
     return s.focusOutcomeMissed;
+  }
+
+  Map<String, dynamic> toFirestoreJson() {
+    final startTime = createdAt.subtract(Duration(seconds: actualSeconds));
+    return {
+      'title': title,
+      'goal': goal,
+      'task': taskType.name,
+      'startTime': startTime.toIso8601String(),
+      'plannedMinutes': (plannedSeconds / 60).round(),
+      'actualSeconds': actualSeconds,
+      'stress': stressLevel,
+      'energy': energyLevel,
+      'phone': phoneLocation.name,
+      'caffeine': caffeineStatus.name,
+      'hunger': hungerStatus.name,
+      'breaks': breaksBucket?.name,
+      'distractions': distractionsBucket?.name,
+      'outcome': goalOutcome?.name,
+      'focus': focusRating,
+      'difficulty': difficultyRating,
+      'abandoned': isAbandoned,
+      'estimatedScore': todayEstimateScore,
+      'createdAt': Timestamp.fromDate(createdAt),
+    };
+  }
+
+  static FocusSessionRecord fromFirestoreDoc(
+    String id,
+    Map<String, dynamic> data,
+  ) {
+    final createdAtRaw = data['createdAt'];
+    DateTime createdAt;
+    if (createdAtRaw is Timestamp) {
+      createdAt = createdAtRaw.toDate();
+    } else if (createdAtRaw is String) {
+      createdAt = DateTime.tryParse(createdAtRaw) ?? DateTime.now();
+    } else {
+      createdAt = DateTime.now();
+    }
+
+    final plannedMinutes = (data['plannedMinutes'] as num?)?.toInt() ?? 25;
+    final actualSeconds = (data['actualSeconds'] as num?)?.toInt() ?? 0;
+
+    return FocusSessionRecord(
+      id: id,
+      title: data['title']?.toString() ??
+          data['goal']?.toString() ??
+          data['task']?.toString() ??
+          'Focus',
+      goal: data['goal']?.toString(),
+      taskType: _enumByName(
+        FocusTaskType.values,
+        data['task']?.toString(),
+        FocusTaskType.problems,
+      ),
+      createdAt: createdAt,
+      plannedSeconds: (plannedMinutes * 60).clamp(60, 240 * 60),
+      actualSeconds: actualSeconds,
+      stressLevel: ((data['stress'] as num?)?.toInt() ?? 2).clamp(1, 5),
+      energyLevel: ((data['energy'] as num?)?.toInt() ?? 3).clamp(1, 5),
+      phoneLocation: _enumByName(
+        PhoneLocation.values,
+        data['phone']?.toString(),
+        PhoneLocation.away,
+      ),
+      caffeineStatus: _enumByName(
+        CaffeineStatus.values,
+        data['caffeine']?.toString(),
+        CaffeineStatus.none,
+      ),
+      hungerStatus: _enumByName(
+        HungerStatus.values,
+        data['hunger']?.toString(),
+        HungerStatus.full,
+      ),
+      todayEstimateScore: (data['estimatedScore'] as num?)?.toInt(),
+      breaksBucket: _nullableEnumByName(
+        BreaksBucket.values,
+        data['breaks']?.toString(),
+      ),
+      distractionsBucket: _nullableEnumByName(
+        DistractionsBucket.values,
+        data['distractions']?.toString(),
+      ),
+      goalOutcome: _nullableEnumByName(
+        GoalOutcome.values,
+        data['outcome']?.toString(),
+      ),
+      focusRating: (data['focus'] as num?)?.toInt(),
+      difficultyRating: (data['difficulty'] as num?)?.toInt(),
+      isAbandoned: data['abandoned'] == true,
+      isMock: false,
+    );
+  }
+
+  static T _enumByName<T extends Enum>(
+    List<T> values,
+    String? name,
+    T fallback,
+  ) {
+    if (name == null) return fallback;
+    for (final v in values) {
+      if (v.name == name) return v;
+    }
+    return fallback;
+  }
+
+  static T? _nullableEnumByName<T extends Enum>(
+    List<T> values,
+    String? name,
+  ) {
+    if (name == null) return null;
+    for (final v in values) {
+      if (v.name == name) return v;
+    }
+    return null;
   }
 }

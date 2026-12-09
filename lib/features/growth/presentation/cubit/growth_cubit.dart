@@ -1,25 +1,62 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nivo/core/di/service_locator.dart';
 import 'package:nivo/features/growth/data/mock_growth_data.dart';
 import 'package:nivo/features/growth/data/models/life_area_model.dart';
+import 'package:nivo/features/growth/data/models/mood_day_entry.dart';
 import 'package:nivo/features/growth/data/models/reflection_note_model.dart';
+import 'package:nivo/features/growth/data/repos/growth_repo.dart';
 import 'package:nivo/features/growth/presentation/cubit/growth_state.dart';
 
-/// Interactive local state cubit managing Growth ("رحلتي") areas, priorities,
-/// 7-day completions, area recommendations, mood history, and reflections.
+/// Interactive cubit managing Growth ("رحلتي") areas, priorities, 7-day
+/// completions, mood history, and reflections backed by Cloud Firestore.
 class GrowthCubit extends Cubit<GrowthState> {
-  GrowthCubit({bool isArabic = true}) : super(_initialState(isArabic));
+  GrowthCubit({
+    bool isArabic = true,
+    GrowthRepo? repo,
+  })  : _repo = repo ?? getIt<GrowthRepo>(),
+        super(_emptyInitialState()) {
+    loadGrowthData();
+  }
 
-  static GrowthState _initialState(bool isArabic) => GrowthState(
-        activeAreas: MockGrowthData.defaultActiveAreas,
-        priorityAreas: MockGrowthData.defaultPriorities,
-        completionsByArea: MockGrowthData.initialCompletions(),
-        moodHistory: MockGrowthData.initialMoodHistory(),
-        reflections: MockGrowthData.initialReflections(isArabic),
-      );
+  final GrowthRepo _repo;
+
+  static GrowthState _emptyInitialState() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    return GrowthState(
+      activeAreas: MockGrowthData.defaultActiveAreas,
+      priorityAreas: MockGrowthData.defaultPriorities,
+      completionsByArea: const {},
+      moodHistory: List.generate(
+        7,
+        (i) => MoodDayEntry(date: today.subtract(Duration(days: 6 - i))),
+      ),
+      reflections: const [],
+    );
+  }
+
+  Future<void> loadGrowthData() async {
+    final loaded = await _repo.loadAll();
+    if (isClosed) return;
+    emit(
+      state.copyWith(
+        activeAreas: loaded.activeAreas,
+        priorityAreas: loaded.priorities,
+        completionsByArea: loaded.completions,
+        moodHistory: loaded.moodHistory,
+        reflections: loaded.reflections,
+      ),
+    );
+  }
 
   void selectTab(GrowthTab tab) {
     if (state.activeTab == tab) return;
     emit(state.copyWith(activeTab: tab));
+    if (tab == GrowthTab.moodReflections) {
+      unawaited(loadGrowthData());
+    }
   }
 
   void toggleAreaActive(LifeAreaId id) {
@@ -39,6 +76,12 @@ class GrowthCubit extends Cubit<GrowthState> {
         priorityAreas: nextPriorities,
       ),
     );
+    unawaited(
+      _repo.saveAreaSettings(
+        activeAreas: nextActive,
+        priorities: nextPriorities,
+      ),
+    );
   }
 
   /// Toggles priority star for [id]. Returns `false` if already at the
@@ -48,6 +91,12 @@ class GrowthCubit extends Cubit<GrowthState> {
     if (nextPriorities.contains(id)) {
       nextPriorities.remove(id);
       emit(state.copyWith(priorityAreas: nextPriorities));
+      unawaited(
+        _repo.saveAreaSettings(
+          activeAreas: state.activeAreas,
+          priorities: nextPriorities,
+        ),
+      );
       return true;
     }
 
@@ -63,17 +112,59 @@ class GrowthCubit extends Cubit<GrowthState> {
         priorityAreas: nextPriorities,
       ),
     );
+    unawaited(
+      _repo.saveAreaSettings(
+        activeAreas: nextActive,
+        priorities: nextPriorities,
+      ),
+    );
     return true;
   }
 
+  /// Sets a priority area from Nevo Chat NLU (`parea`), optionally replacing
+  /// an existing priority when the 2-priority cap is reached.
+  void applyPriorityUpdate({
+    required LifeAreaId areaId,
+    LifeAreaId? replaceId,
+  }) {
+    final nextActive = Set<LifeAreaId>.from(state.activeAreas)..add(areaId);
+    final nextPriorities = List<LifeAreaId>.from(state.priorityAreas);
+
+    if (!nextPriorities.contains(areaId)) {
+      if (nextPriorities.length >= 2) {
+        if (replaceId != null && nextPriorities.contains(replaceId)) {
+          nextPriorities.remove(replaceId);
+        } else {
+          nextPriorities.removeLast();
+        }
+      }
+      nextPriorities.add(areaId);
+    }
+
+    emit(
+      state.copyWith(
+        activeAreas: nextActive,
+        priorityAreas: nextPriorities,
+      ),
+    );
+    unawaited(
+      _repo.saveAreaSettings(
+        activeAreas: nextActive,
+        priorities: nextPriorities,
+      ),
+    );
+  }
+
   void recordCompletion(LifeAreaId id) {
+    final now = DateTime.now();
     final nextMap = Map<LifeAreaId, List<DateTime>>.from(
       state.completionsByArea.map(
         (key, value) => MapEntry(key, List<DateTime>.from(value)),
       ),
     );
-    nextMap.putIfAbsent(id, () => []).add(DateTime.now());
+    nextMap.putIfAbsent(id, () => []).add(now);
     emit(state.copyWith(completionsByArea: nextMap));
+    unawaited(_repo.recordCompletion(id, now));
   }
 
   void toggleOtherAreasExpanded() {
@@ -104,14 +195,16 @@ class GrowthCubit extends Cubit<GrowthState> {
       createdAt: DateTime.now(),
     );
     emit(state.copyWith(reflections: [entry, ...state.reflections]));
+    unawaited(_repo.saveReflection(entry));
   }
 
   void deleteReflection(String id) {
     final next = state.reflections.where((r) => r.id != id).toList();
     emit(state.copyWith(reflections: next));
+    unawaited(_repo.deleteReflection(id));
   }
 
   void resetDemo(bool isArabic) {
-    emit(_initialState(isArabic));
+    unawaited(loadGrowthData());
   }
 }

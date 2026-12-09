@@ -240,6 +240,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "analyticsWeeklySessionsTitle": MessageLookupByLibrary.simpleMessage(
       "جلسات كل أسبوع",
     ),
+    "apiErrorNoInternet": MessageLookupByLibrary.simpleMessage(
+      "مفيش اتصال بالإنترنت، تأكد من الشبكة.",
+    ),
+    "apiErrorServer": MessageLookupByLibrary.simpleMessage(
+      "الخادم بيواجه مشكلة مؤقتة، جرب كمان شوية.",
+    ),
+    "apiErrorTimeout": MessageLookupByLibrary.simpleMessage(
+      "انتهت مهلة الاتصال بالخادم، حاول تاني.",
+    ),
+    "apiErrorUnauthorized": MessageLookupByLibrary.simpleMessage(
+      "مفتاح الخدمة غير مصرح به حاليًا.",
+    ),
+    "apiErrorUnknown": MessageLookupByLibrary.simpleMessage(
+      "حصل خطأ غير متوقع في الاتصال.",
+    ),
+    "apiErrorValidation": MessageLookupByLibrary.simpleMessage(
+      "القيم المدخلة مش مناسبة للتقدير.",
+    ),
     "areaFitDesc": MessageLookupByLibrary.simpleMessage(
       "اهتمام خفيف بجسمك وحركتك لدعم تركيزك.",
     ),
@@ -449,6 +467,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "checkInTitle": MessageLookupByLibrary.simpleMessage("Check-in اليومي"),
     "checkInUpdatedSnackbar": MessageLookupByLibrary.simpleMessage(
       "التقدير اتحدّث",
+    ),
+    "firestoreSyncError": MessageLookupByLibrary.simpleMessage(
+      "تعذر حفظ التغييرات سحابيًا، تأكد من الإنترنت.",
     ),
     "focusAbandonBubble": MessageLookupByLibrary.simpleMessage(
       "مفيش مشكلة خالص. أحيانًا الوقفة بتكون أذكى قرار.",

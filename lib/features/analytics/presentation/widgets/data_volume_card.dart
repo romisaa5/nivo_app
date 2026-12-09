@@ -5,7 +5,7 @@ import 'package:nivo/core/theme/app_texts/app_text_styles.dart';
 import 'package:nivo/core/theme/nvio_palette.dart';
 import 'package:nivo/core/widgets/nvio_card.dart';
 import 'package:nivo/core/widgets/nvio_chip.dart';
-import 'package:nivo/features/analytics/data/mock_analytics_data.dart';
+import 'package:nivo/features/analytics/data/services/analytics_calculator.dart';
 import 'package:nivo/generated/l10n.dart';
 
 /// Unlocked hero card summarizing sample size, confidence badge, and progress
@@ -14,9 +14,13 @@ class DataVolumeCard extends StatelessWidget {
   const DataVolumeCard({
     super.key,
     required this.sessionCount,
+    this.startDateLabel,
+    this.showMockChip = false,
   });
 
   final int sessionCount;
+  final String? startDateLabel;
+  final bool showMockChip;
 
   @override
   Widget build(BuildContext context) {
@@ -25,9 +29,11 @@ class DataVolumeCard extends StatelessWidget {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final isAr = Localizations.localeOf(context).languageCode == 'ar';
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
-    final isGood = sessionCount >= MockAnalyticsData.highConfidenceTarget;
+    final isGood = sessionCount >= AnalyticsCalculator.highConfidenceTarget;
     final progress =
-        (sessionCount / MockAnalyticsData.highConfidenceTarget).clamp(0.0, 1.0);
+        (sessionCount / AnalyticsCalculator.highConfidenceTarget).clamp(0.0, 1.0);
+    final effectiveDateLabel =
+        startDateLabel ?? (isAr ? 'اليوم' : 'Today');
 
     return NvioCard(
       style: NvioCardStyle.heroGradient,
@@ -45,17 +51,18 @@ class DataVolumeCard extends StatelessWidget {
                 variant:
                     isGood ? NvioChipVariant.ok : NvioChipVariant.experimental,
               ),
-              NvioChip(
-                label: s.homeSessionMockChip,
-                variant: NvioChipVariant.neutral,
-              ),
+              if (showMockChip)
+                NvioChip(
+                  label: s.homeSessionMockChip,
+                  variant: NvioChipVariant.neutral,
+                ),
             ],
           ),
           12.h.ph,
           Text(
             s.analyticsDataCountSubtitle(
               sessionCount,
-              MockAnalyticsData.startDateLabel(isAr),
+              effectiveDateLabel,
             ),
             style: AppTextStyles.font18Bold.copyWith(
               color: palette.titleColor,

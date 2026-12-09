@@ -251,6 +251,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "analyticsWeeklySessionsTitle": MessageLookupByLibrary.simpleMessage(
       "Weekly Sessions",
     ),
+    "apiErrorNoInternet": MessageLookupByLibrary.simpleMessage(
+      "No internet connection. Please check your network.",
+    ),
+    "apiErrorServer": MessageLookupByLibrary.simpleMessage(
+      "Server encountered a temporary issue. Please try again.",
+    ),
+    "apiErrorTimeout": MessageLookupByLibrary.simpleMessage(
+      "Server took too long to respond. Please try again.",
+    ),
+    "apiErrorUnauthorized": MessageLookupByLibrary.simpleMessage(
+      "API authorization failed.",
+    ),
+    "apiErrorUnknown": MessageLookupByLibrary.simpleMessage(
+      "Unexpected network error occurred.",
+    ),
+    "apiErrorValidation": MessageLookupByLibrary.simpleMessage(
+      "Input values could not be validated.",
+    ),
     "areaFitDesc": MessageLookupByLibrary.simpleMessage(
       "Gentle care for your body and movement to support focus.",
     ),
@@ -464,6 +482,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "checkInTitle": MessageLookupByLibrary.simpleMessage("Daily Check-in"),
     "checkInUpdatedSnackbar": MessageLookupByLibrary.simpleMessage(
       "Estimate updated",
+    ),
+    "firestoreSyncError": MessageLookupByLibrary.simpleMessage(
+      "Could not sync changes to cloud. Check your connection.",
     ),
     "focusAbandonBubble": MessageLookupByLibrary.simpleMessage(
       "Totally okay. Sometimes pausing early is the smartest move.",

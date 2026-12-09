@@ -10,6 +10,7 @@ import 'package:nivo/core/widgets/nevo_mascot_bubble.dart';
 import 'package:nivo/core/widgets/nvio_card.dart';
 import 'package:nivo/core/widgets/nvio_segmented_selector.dart';
 import 'package:nivo/features/home/presentation/cubit/home_ui_cubit.dart';
+import 'package:nivo/features/home/presentation/cubit/home_ui_state.dart';
 import 'package:nivo/features/home/presentation/widgets/focus_level_selector_section.dart';
 import 'package:nivo/features/home/presentation/widgets/labeled_range_slider.dart';
 import 'package:nivo/generated/l10n.dart';
@@ -60,17 +61,25 @@ class _DailyCheckInViewState extends State<DailyCheckInView> {
   String _formatHours(double value) =>
       value == value.roundToDouble() ? '${value.toInt()}' : value.toStringAsFixed(1);
 
-  void _submit() {
-    context.read<HomeUiCubit>().submitDailyCheckIn(
+  Future<void> _submit() async {
+    final result = await context.read<HomeUiCubit>().submitDailyCheckIn(
           sleepHours: _sleepHours,
           plannedStudyHours: _plannedStudyHours,
           phoneHoursYesterday: _phoneHours,
           stressLevel: _stressLevel,
           focusLevel: _focusLevel,
         );
-    final message = S.of(context).checkInUpdatedSnackbar;
-    Navigator.of(context).pop();
-    AppSnackBar.showSuccess(context, message);
+    if (!mounted) return;
+    final s = S.of(context);
+    result.when(
+      success: (_) {
+        Navigator.of(context).pop();
+        AppSnackBar.showSuccess(context, s.checkInUpdatedSnackbar);
+      },
+      failure: (err) {
+        AppSnackBar.showError(context, err.message);
+      },
+    );
   }
 
   @override
@@ -161,23 +170,41 @@ class _DailyCheckInViewState extends State<DailyCheckInView> {
                       }),
                     ),
                     22.h.ph,
-                    BouncyTap(
-                      onTap: _submit,
-                      child: Container(
-                        height: 48.h,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: palette.accentPrimary,
-                          borderRadius: BorderRadius.circular(100.r),
-                        ),
-                        child: Text(
-                          s.checkInCalculateButton,
-                          style: AppTextStyles.font14Bold.copyWith(
-                            color: palette.onAccent,
-                            letterSpacing: isRtl ? 0 : null,
+                    BlocBuilder<HomeUiCubit, HomeUiState>(
+                      buildWhen: (prev, curr) =>
+                          prev.isSubmittingCheckIn != curr.isSubmittingCheckIn,
+                      builder: (context, cubitState) {
+                        final isLoading = cubitState.isSubmittingCheckIn;
+                        return BouncyTap(
+                          onTap: isLoading ? null : _submit,
+                          child: Container(
+                            height: 48.h,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: isLoading
+                                  ? palette.accentPrimary.withValues(alpha: 0.7)
+                                  : palette.accentPrimary,
+                              borderRadius: BorderRadius.circular(100.r),
+                            ),
+                            child: isLoading
+                                ? SizedBox(
+                                    width: 22.w,
+                                    height: 22.w,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.4.w,
+                                      color: palette.onAccent,
+                                    ),
+                                  )
+                                : Text(
+                                    s.checkInCalculateButton,
+                                    style: AppTextStyles.font14Bold.copyWith(
+                                      color: palette.onAccent,
+                                      letterSpacing: isRtl ? 0 : null,
+                                    ),
+                                  ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
                     10.h.ph,
                     BouncyTap(

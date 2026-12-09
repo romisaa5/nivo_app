@@ -6,6 +6,7 @@ import 'package:nivo/core/helpers/app_snackbar.dart';
 import 'package:nivo/core/routing/nvio_sub_routes.dart';
 import 'package:nivo/core/routing/routes.dart';
 import 'package:nivo/core/theme/nvio_palette.dart';
+import 'package:nivo/core/theme/theme_manager/theme_cubit.dart';
 import 'package:nivo/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nivo/features/analytics/presentation/cubit/analytics_cubit.dart';
 import 'package:nivo/features/authentication/manager/cubit/auth_cubit.dart';
@@ -22,13 +23,13 @@ import 'package:nivo/features/library/presentation/cubit/library_state.dart';
 import 'package:nivo/features/library/presentation/views/library_view.dart';
 import 'package:nivo/features/main_shell/presentation/cubit/main_shell_cubit.dart';
 import 'package:nivo/features/main_shell/presentation/widgets/custom_confirm_sheet.dart';
-import 'package:nivo/features/main_shell/presentation/widgets/nvio_app_bar.dart';
 import 'package:nivo/features/main_shell/presentation/widgets/nvio_bottom_nav_bar.dart';
 import 'package:nivo/features/nevo_chat/presentation/cubit/nevo_chat_cubit.dart';
 import 'package:nivo/features/nevo_chat/presentation/views/nevo_chat_view.dart';
 import 'package:nivo/features/planner/data/models/planner_completed_session.dart';
 import 'package:nivo/features/planner/presentation/cubit/planner_cubit.dart';
 import 'package:nivo/features/planner/presentation/views/planner_view.dart';
+import 'package:nivo/features/profile_settings/presentation/cubit/profile_settings_cubit.dart';
 import 'package:nivo/features/profile_settings/presentation/views/profile_settings_view.dart';
 import 'package:nivo/features/recommendations/presentation/cubit/recommendations_cubit.dart';
 import 'package:nivo/generated/l10n.dart';
@@ -69,6 +70,7 @@ class MainShellView extends StatelessWidget {
       isDestructive: true,
     );
     if (!confirmed || !context.mounted) return;
+    context.read<ProfileSettingsCubit>().clearUserScopedProfile();
     await context.read<AuthCubit>().signOut();
     if (!context.mounted) return;
     context.go(Routes.login);
@@ -78,7 +80,8 @@ class MainShellView extends StatelessWidget {
   Widget build(BuildContext context) {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
-    return MultiBlocProvider(
+    return _ShellCloudSyncGate(
+      child: MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => MainShellCubit()),
         BlocProvider(create: (_) => HomeUiCubit()),
@@ -217,31 +220,29 @@ class MainShellView extends StatelessWidget {
 
                 return Scaffold(
                   backgroundColor: palette.scaffoldBackground,
-                  extendBodyBehindAppBar: false,
-                  appBar: NvioAppBar(
-                    onResetDemoTap: () => _handleResetDemo(context),
-                    onLogoutTap: () => _handleLogout(context),
-                  ),
-                  body: AnimatedSwitcher(
-                    duration: disableAnimations
-                        ? Duration.zero
-                        : const Duration(milliseconds: 260),
-                    switchInCurve: Curves.easeOutCubic,
-                    switchOutCurve: Curves.easeInCubic,
-                    transitionBuilder: (child, animation) {
-                      final dx = isRtl ? -0.04 : 0.04;
-                      return FadeTransition(
-                        opacity: animation,
-                        child: SlideTransition(
-                          position: Tween<Offset>(
-                            begin: Offset(dx, 0),
-                            end: Offset.zero,
-                          ).animate(animation),
-                          child: child,
-                        ),
-                      );
-                    },
-                    child: tabBody,
+                  body: SafeArea(
+                    bottom: false,
+                    child: AnimatedSwitcher(
+                      duration: disableAnimations
+                          ? Duration.zero
+                          : const Duration(milliseconds: 260),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
+                      transitionBuilder: (child, animation) {
+                        final dx = isRtl ? -0.04 : 0.04;
+                        return FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: Tween<Offset>(
+                              begin: Offset(dx, 0),
+                              end: Offset.zero,
+                            ).animate(animation),
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: tabBody,
+                    ),
                   ),
                   bottomNavigationBar: NvioBottomNavBar(
                     currentIndex: currentIndex,
@@ -254,6 +255,32 @@ class MainShellView extends StatelessWidget {
           );
         },
       ),
+      ),
     );
   }
+}
+
+class _ShellCloudSyncGate extends StatefulWidget {
+  const _ShellCloudSyncGate({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ShellCloudSyncGate> createState() => _ShellCloudSyncGateState();
+}
+
+class _ShellCloudSyncGateState extends State<_ShellCloudSyncGate> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<ProfileSettingsCubit>().syncFromCloud(
+            context.read<ThemeCubit>(),
+          );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

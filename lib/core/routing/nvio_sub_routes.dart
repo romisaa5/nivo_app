@@ -108,10 +108,13 @@ class NvioSubRoutes {
         builder: (routeContext) {
           final isAr = Localizations.localeOf(routeContext).languageCode == 'ar';
           final homeState = routeContext.watch<HomeUiCubit>().state;
-          final analyticsState = routeContext.watch<AnalyticsCubit>().state;
+          final focusHistory =
+              routeContext.watch<FocusSessionCubit>().state.history;
+          final completedSessionsCount =
+              focusHistory.where((r) => !r.isAbandoned).length;
 
           return RecommendationsView(
-            sessionCount: analyticsState.sessionCount,
+            sessionCount: completedSessionsCount,
             todayScore: homeState.checkIn?.score,
             onStartCheckIn: () {
               Navigator.of(routeContext).push(

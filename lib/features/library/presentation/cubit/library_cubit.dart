@@ -1,16 +1,33 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nivo/core/di/service_locator.dart';
 import 'package:nivo/features/growth/data/models/growth_recommendation_model.dart';
 import 'package:nivo/features/growth/data/models/life_area_model.dart';
-import 'package:nivo/features/library/data/mock_library_data.dart';
 import 'package:nivo/features/library/data/models/library_enums.dart';
 import 'package:nivo/features/library/data/models/library_resource_model.dart';
+import 'package:nivo/features/library/data/repos/library_repo.dart';
 import 'package:nivo/features/library/presentation/cubit/library_state.dart';
 
-/// Local interactive cubit for Personal Library ("مكتبتي") filtering,
-/// status cycling, adding resources, and undoable deletion.
+/// Interactive cubit for Personal Library ("مكتبتي") filtering,
+/// status cycling, adding resources, and undoable deletion backed by
+/// Cloud Firestore under `users/{uid}/library`.
 class LibraryCubit extends Cubit<LibraryState> {
-  LibraryCubit({bool isArabic = true})
-      : super(LibraryState(items: MockLibraryData.initialItems(isArabic)));
+  LibraryCubit({
+    bool isArabic = true,
+    LibraryRepo? repo,
+  })  : _repo = repo ?? getIt<LibraryRepo>(),
+        super(const LibraryState(items: [])) {
+    loadLibrary();
+  }
+
+  final LibraryRepo _repo;
+
+  Future<void> loadLibrary() async {
+    final items = await _repo.fetchAll();
+    if (isClosed) return;
+    emit(state.copyWith(items: items));
+  }
 
   void selectStatusFilter(ResourceStatusFilter filter) {
     emit(state.copyWith(statusFilter: filter));
@@ -40,11 +57,21 @@ class LibraryCubit extends Cubit<LibraryState> {
   }
 
   void cycleStatus(String id) {
+    ResourceStatus? nextStatus;
     final nextItems = [
       for (final item in state.items)
-        if (item.id == id) item.copyWith(status: item.status.next) else item,
+        if (item.id == id)
+          () {
+            nextStatus = item.status.next;
+            return item.copyWith(status: nextStatus);
+          }()
+        else
+          item,
     ];
     emit(state.copyWith(items: nextItems));
+    if (nextStatus != null) {
+      unawaited(_repo.updateStatus(id, nextStatus!));
+    }
   }
 
   static String? normalizeUrl(String? raw) {
@@ -93,6 +120,7 @@ class LibraryCubit extends Cubit<LibraryState> {
       url: normalizeUrl(url),
     );
     emit(state.copyWith(items: [item, ...state.items]));
+    unawaited(_repo.saveItem(item));
   }
 
   /// Saves a recommendation from Growth without creating duplicates.
@@ -119,6 +147,7 @@ class LibraryCubit extends Cubit<LibraryState> {
       note: rec.localizedHow(isArabic),
     );
     emit(state.copyWith(items: [item, ...state.items]));
+    unawaited(_repo.saveItem(item));
     return true;
   }
 
@@ -129,6 +158,7 @@ class LibraryCubit extends Cubit<LibraryState> {
     final nextItems = List<LibraryResourceModel>.from(state.items)
       ..removeAt(index);
     emit(state.copyWith(items: nextItems));
+    unawaited(_repo.deleteItem(id));
     return (item: removed, index: index);
   }
 
@@ -137,9 +167,12 @@ class LibraryCubit extends Cubit<LibraryState> {
     final safeIndex = index.clamp(0, nextItems.length);
     nextItems.insert(safeIndex, item);
     emit(state.copyWith(items: nextItems));
+    unawaited(_repo.saveItem(item));
   }
 
   void resetDemo(bool isArabic) {
-    emit(LibraryState(items: MockLibraryData.initialItems(isArabic)));
+    final ids = state.items.map((e) => e.id).toList();
+    emit(const LibraryState(items: []));
+    unawaited(_repo.deleteItems(ids));
   }
 }

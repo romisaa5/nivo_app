@@ -1,4 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:nivo/core/firebase/firestore_service.dart';
 import 'package:nivo/core/helpers/secure_storage_helper.dart';
 import 'package:nivo/core/helpers/shared_pref_helper.dart';
 import 'package:nivo/core/utils/shared_pref_keys.dart';
@@ -6,20 +8,21 @@ import 'package:nivo/features/authentication/data/models/auth_user_model.dart';
 import 'package:nivo/features/authentication/data/repositories/auth_repository.dart';
 import 'package:nivo/features/authentication/data/services/firebase_auth_service.dart';
 
-/// Repository coordinating Firebase Authentication and local session metadata.
+/// Repository coordinating Firebase Authentication, local session metadata,
+/// and user-scoped Cloud Firestore `users/{uid}` bootstrap.
 ///
 /// Firebase Authentication remains the source of truth for the active session.
-/// Non-sensitive metadata (`uid`, `email`, `displayName`) is cached via
-/// [SharedPrefHelper], and the refreshable ID token is stored in
-/// [SecureStorageHelper]. Passwords are never persisted.
+/// Passwords are never persisted anywhere.
 class AuthRepositoryImpl implements AuthRepository {
   const AuthRepositoryImpl(
     this._authService,
     this._secureStorageHelper,
+    this._firestoreService,
   );
 
   final FirebaseAuthService _authService;
   final SecureStorageHelper _secureStorageHelper;
+  final FirestoreService _firestoreService;
 
   @override
   Stream<AuthUserModel?> get authStateChanges {
@@ -51,6 +54,7 @@ class AuthRepositoryImpl implements AuthRepository {
     );
     final model = AuthUserModel.fromFirebaseUser(user);
     await _persistSession(user, model);
+    await _ensureUserFirestoreDoc(model, isNewRegistration: false);
     return model;
   }
 
@@ -67,6 +71,11 @@ class AuthRepositoryImpl implements AuthRepository {
     );
     final model = AuthUserModel.fromFirebaseUser(user);
     await _persistSession(user, model);
+    await _ensureUserFirestoreDoc(
+      model,
+      isNewRegistration: true,
+      explicitName: fullName.trim(),
+    );
     return model;
   }
 
@@ -79,6 +88,7 @@ class AuthRepositoryImpl implements AuthRepository {
     }
     final model = AuthUserModel.fromFirebaseUser(user);
     await _persistSession(user, model);
+    await _ensureUserFirestoreDoc(model, isNewRegistration: false);
     return model;
   }
 
@@ -95,6 +105,60 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> signOut() async {
     await _authService.signOut();
     await _clearLocalSession();
+  }
+
+  Future<void> _ensureUserFirestoreDoc(
+    AuthUserModel model, {
+    required bool isNewRegistration,
+    String? explicitName,
+  }) async {
+    try {
+      final existing = await _firestoreService.getUserDoc(model.uid);
+      final resolvedName = (explicitName != null && explicitName.isNotEmpty)
+          ? explicitName
+          : (model.displayName ?? '');
+
+      if (existing == null || isNewRegistration) {
+        await _firestoreService.setUserDoc(
+          {
+            'uid': model.uid,
+            if (resolvedName.isNotEmpty) 'name': resolvedName,
+            'email': model.email,
+            if (existing == null) 'createdAt': FieldValue.serverTimestamp(),
+            'lastLoginAt': FieldValue.serverTimestamp(),
+            if (existing == null || !existing.containsKey('themeMode'))
+              'themeMode': 'dark',
+            if (existing == null || !existing.containsKey('locale'))
+              'locale': 'ar',
+            if (existing == null || !existing.containsKey('availableHours'))
+              'availableHours': 2,
+            if (existing == null || !existing.containsKey('activeAreas'))
+              'activeAreas': const ['learn', 'well', 'hab', 'fit'],
+            if (existing == null || !existing.containsKey('priorities'))
+              'priorities': const ['learn', 'well'],
+            if (existing == null || !existing.containsKey('recPreferences'))
+              'recPreferences': {
+                'interests': const ['math', 'stats', 'os'],
+                'level': null,
+                'feedbackMap': <String, String>{},
+              },
+          },
+          uidOverride: model.uid,
+        );
+      } else {
+        final patch = <String, dynamic>{
+          'email': model.email,
+          'lastLoginAt': FieldValue.serverTimestamp(),
+        };
+        if ((existing['name'] as String?)?.trim().isNotEmpty != true &&
+            resolvedName.isNotEmpty) {
+          patch['name'] = resolvedName;
+        }
+        await _firestoreService.setUserDoc(patch, uidOverride: model.uid);
+      }
+    } catch (_) {
+      // Do not block sign-in if offline; Profile/Features sync again once online.
+    }
   }
 
   Future<void> _persistSession(User user, AuthUserModel model) async {
@@ -130,6 +194,7 @@ class AuthRepositoryImpl implements AuthRepository {
     await SharedPrefHelper.removeData(key: SharedPrefKeys.firebaseUid);
     await SharedPrefHelper.removeData(key: SharedPrefKeys.userEmail);
     await SharedPrefHelper.removeData(key: SharedPrefKeys.userDisplayName);
+    await SharedPrefHelper.removeData(key: SharedPrefKeys.profileDisplayName);
     await _secureStorageHelper.deleteToken();
   }
 }

@@ -1,29 +1,31 @@
-import 'package:nivo/features/analytics/data/mock_analytics_data.dart';
 import 'package:nivo/features/analytics/data/models/analytics_models.dart';
+import 'package:nivo/features/analytics/data/services/analytics_calculator.dart';
 
 /// Immutable UI state for [PersonalAnalyticsView].
 class AnalyticsState {
   const AnalyticsState({
     this.activeTab = AnalyticsTab.trend,
-    this.isUnlockedPreview = true,
+    this.sessionCount = 0,
+    this.isUnlockedOverride = false,
   });
 
   final AnalyticsTab activeTab;
-  final bool isUnlockedPreview;
+  final int sessionCount;
+  final bool isUnlockedOverride;
 
-  int get sessionCount => isUnlockedPreview
-      ? MockAnalyticsData.unlockedSessions
-      : MockAnalyticsData.lockedSessions;
-
-  bool get isUnlocked => sessionCount >= MockAnalyticsData.unlockThreshold;
+  bool get isUnlocked =>
+      sessionCount >= AnalyticsCalculator.unlockThreshold ||
+      isUnlockedOverride;
 
   AnalyticsState copyWith({
     AnalyticsTab? activeTab,
-    bool? isUnlockedPreview,
+    int? sessionCount,
+    bool? isUnlockedOverride,
   }) {
     return AnalyticsState(
       activeTab: activeTab ?? this.activeTab,
-      isUnlockedPreview: isUnlockedPreview ?? this.isUnlockedPreview,
+      sessionCount: sessionCount ?? this.sessionCount,
+      isUnlockedOverride: isUnlockedOverride ?? this.isUnlockedOverride,
     );
   }
 }

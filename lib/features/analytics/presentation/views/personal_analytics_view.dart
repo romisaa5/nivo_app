@@ -1,10 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nivo/core/helpers/extensions.dart';
 import 'package:nivo/core/theme/nvio_palette.dart';
-import 'package:nivo/features/analytics/data/mock_analytics_data.dart';
 import 'package:nivo/features/analytics/data/models/analytics_models.dart';
+import 'package:nivo/features/analytics/data/services/analytics_calculator.dart';
 import 'package:nivo/features/analytics/presentation/cubit/analytics_cubit.dart';
 import 'package:nivo/features/analytics/presentation/cubit/analytics_state.dart';
 import 'package:nivo/features/analytics/presentation/widgets/analytics_app_bar.dart';
@@ -18,9 +19,10 @@ import 'package:nivo/features/analytics/presentation/widgets/analytics_to_recs_c
 import 'package:nivo/features/analytics/presentation/widgets/analytics_trend_tab.dart';
 import 'package:nivo/features/analytics/presentation/widgets/data_volume_card.dart';
 import 'package:nivo/features/analytics/presentation/widgets/top_insights_card.dart';
+import 'package:nivo/features/focus_sessions/presentation/cubit/focus_session_cubit.dart';
 
-/// Standalone Personal Analytics ("تحليلاتي") screen supporting Locked vs
-/// Unlocked preview, animated custom charts, and deep-dive insights.
+/// Standalone Personal Analytics ("تحليلاتي") screen backed by real
+/// Cloud Firestore [FocusSessionRecord] computations.
 class PersonalAnalyticsView extends StatelessWidget {
   const PersonalAnalyticsView({
     super.key,
@@ -36,24 +38,40 @@ class PersonalAnalyticsView extends StatelessWidget {
     final palette = NvioPalette.of(context);
     final disableAnim = MediaQuery.disableAnimationsOf(context);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
+    final sessions = context.watch<FocusSessionCubit>().state.history;
+    final data = AnalyticsCalculator.compute(sessions);
 
     return BlocBuilder<AnalyticsCubit, AnalyticsState>(
       builder: (context, state) {
         final cubit = context.read<AnalyticsCubit>();
+        final isUnlocked = data.sessionCount >= AnalyticsCalculator.unlockThreshold ||
+            state.isUnlockedOverride;
 
         final activeTabView = switch (state.activeTab) {
-          AnalyticsTab.trend => const AnalyticsTrendTab(key: ValueKey('at_tr')),
-          AnalyticsTab.time => const AnalyticsTimeTab(key: ValueKey('at_tm')),
-          AnalyticsTab.dur =>
-            const AnalyticsDurationTab(key: ValueKey('at_du')),
-          AnalyticsTab.fac => const AnalyticsFocusTab(key: ValueKey('at_fa')),
+          AnalyticsTab.trend => AnalyticsTrendTab(
+              key: const ValueKey('at_tr'),
+              data: data,
+            ),
+          AnalyticsTab.time => AnalyticsTimeTab(
+              key: const ValueKey('at_tm'),
+              data: data,
+            ),
+          AnalyticsTab.dur => AnalyticsDurationTab(
+              key: const ValueKey('at_du'),
+              data: data,
+            ),
+          AnalyticsTab.fac => AnalyticsFocusTab(
+              key: const ValueKey('at_fa'),
+              data: data,
+            ),
         };
 
         return Scaffold(
           backgroundColor: palette.scaffoldBackground,
           appBar: AnalyticsAppBar(
-            isUnlockedPreview: state.isUnlockedPreview,
-            onTogglePreview: cubit.togglePreviewLock,
+            isUnlockedPreview: isUnlocked,
+            onTogglePreview: kDebugMode ? cubit.togglePreviewLock : null,
             onInfoTap: () => AnalyticsMethodologySheet.show(context),
           ),
           body: SafeArea(
@@ -64,15 +82,19 @@ class PersonalAnalyticsView extends StatelessWidget {
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 640),
-                  child: state.isUnlocked
+                  child: isUnlocked
                       ? Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            DataVolumeCard(sessionCount: state.sessionCount),
-                            14.h.ph,
-                            TopInsightsCard(
-                              insights: MockAnalyticsData.topInsights(),
+                            DataVolumeCard(
+                              sessionCount: data.sessionCount,
+                              startDateLabel: data.startDateLabel(isAr),
+                              showMockChip: false,
                             ),
+                            if (data.topInsights.isNotEmpty) ...[
+                              14.h.ph,
+                              TopInsightsCard(insights: data.topInsights),
+                            ],
                             16.h.ph,
                             AnalyticsTabSwitcher(
                               activeTab: state.activeTab,
@@ -99,13 +121,13 @@ class PersonalAnalyticsView extends StatelessWidget {
                             ),
                             14.h.ph,
                             AnalyticsToRecsCard(
-                              patterns: MockAnalyticsData.detectedPatterns(),
+                              patterns: data.detectedPatterns,
                               onSeeRecommendations: onSeeRecommendations,
                             ),
                           ],
                         )
                       : AnalyticsLockedView(
-                          currentSessions: state.sessionCount,
+                          currentSessions: data.sessionCount,
                           onStartSession: onStartSession,
                         ),
                 ),

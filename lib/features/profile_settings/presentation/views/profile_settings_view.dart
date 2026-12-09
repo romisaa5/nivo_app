@@ -10,6 +10,7 @@ import 'package:nivo/core/theme/theme_manager/theme_extensions.dart';
 import 'package:nivo/core/widgets/staggered_spring_entrance.dart';
 import 'package:nivo/features/authentication/manager/cubit/auth_cubit.dart';
 import 'package:nivo/features/focus_sessions/presentation/cubit/focus_session_cubit.dart';
+import 'package:nivo/features/growth/presentation/cubit/growth_cubit.dart';
 import 'package:nivo/features/home/presentation/cubit/home_ui_cubit.dart';
 import 'package:nivo/features/main_shell/presentation/cubit/main_shell_cubit.dart';
 import 'package:nivo/features/profile_settings/presentation/cubit/profile_settings_cubit.dart';
@@ -60,6 +61,8 @@ class ProfileSettingsView extends StatelessWidget {
     final authUser = context.read<AuthCubit>().currentUser;
     final streakDays = context.watch<HomeUiCubit>().state.streakDays;
     final totalSessions = context.watch<FocusSessionCubit>().state.history.length;
+    final activePrioritiesCount =
+        context.watch<GrowthCubit>().state.priorityAreas.length;
 
     return BlocBuilder<ProfileSettingsCubit, ProfileSettingsState>(
       builder: (context, settings) {
@@ -96,7 +99,7 @@ class ProfileSettingsView extends StatelessWidget {
                       email: email,
                       totalSessions: totalSessions,
                       streakDays: streakDays,
-                      activePriorities: 2,
+                      activePriorities: activePrioritiesCount,
                       onEditTap: () => _editName(context, displayName),
                     ),
                   ),

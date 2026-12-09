@@ -5933,6 +5933,76 @@ class S {
   String get recsFooterGrowth {
     return Intl.message('رحلتي', name: 'recsFooterGrowth', desc: '', args: []);
   }
+
+  /// `انتهت مهلة الاتصال بالخادم، حاول تاني.`
+  String get apiErrorTimeout {
+    return Intl.message(
+      'انتهت مهلة الاتصال بالخادم، حاول تاني.',
+      name: 'apiErrorTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مفيش اتصال بالإنترنت، تأكد من الشبكة.`
+  String get apiErrorNoInternet {
+    return Intl.message(
+      'مفيش اتصال بالإنترنت، تأكد من الشبكة.',
+      name: 'apiErrorNoInternet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `مفتاح الخدمة غير مصرح به حاليًا.`
+  String get apiErrorUnauthorized {
+    return Intl.message(
+      'مفتاح الخدمة غير مصرح به حاليًا.',
+      name: 'apiErrorUnauthorized',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `القيم المدخلة مش مناسبة للتقدير.`
+  String get apiErrorValidation {
+    return Intl.message(
+      'القيم المدخلة مش مناسبة للتقدير.',
+      name: 'apiErrorValidation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الخادم بيواجه مشكلة مؤقتة، جرب كمان شوية.`
+  String get apiErrorServer {
+    return Intl.message(
+      'الخادم بيواجه مشكلة مؤقتة، جرب كمان شوية.',
+      name: 'apiErrorServer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `حصل خطأ غير متوقع في الاتصال.`
+  String get apiErrorUnknown {
+    return Intl.message(
+      'حصل خطأ غير متوقع في الاتصال.',
+      name: 'apiErrorUnknown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `تعذر حفظ التغييرات سحابيًا، تأكد من الإنترنت.`
+  String get firestoreSyncError {
+    return Intl.message(
+      'تعذر حفظ التغييرات سحابيًا، تأكد من الإنترنت.',
+      name: 'firestoreSyncError',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

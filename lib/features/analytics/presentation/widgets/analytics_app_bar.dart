@@ -13,12 +13,12 @@ class AnalyticsAppBar extends StatelessWidget implements PreferredSizeWidget {
   const AnalyticsAppBar({
     super.key,
     required this.isUnlockedPreview,
-    required this.onTogglePreview,
+    this.onTogglePreview,
     required this.onInfoTap,
   });
 
   final bool isUnlockedPreview;
-  final VoidCallback onTogglePreview;
+  final VoidCallback? onTogglePreview;
   final VoidCallback onInfoTap;
 
   @override
@@ -75,40 +75,42 @@ class AnalyticsAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ),
             8.w.pw,
-            BouncyTap(
-              onTap: () {
-                HapticFeedback.selectionClick();
-                onTogglePreview();
-              },
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-                decoration: BoxDecoration(
-                  color: isUnlockedPreview
-                      ? palette.accentSoftFill
-                      : palette.warningSoftFill,
-                  borderRadius: BorderRadius.circular(100.r),
-                  border: Border.all(
+            if (onTogglePreview != null) ...[
+              BouncyTap(
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  onTogglePreview!();
+                },
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                  decoration: BoxDecoration(
                     color: isUnlockedPreview
-                        ? palette.accentBorder
-                        : palette.warningColor.withValues(alpha: 0.45),
-                    width: 1.w,
+                        ? palette.accentSoftFill
+                        : palette.warningSoftFill,
+                    borderRadius: BorderRadius.circular(100.r),
+                    border: Border.all(
+                      color: isUnlockedPreview
+                          ? palette.accentBorder
+                          : palette.warningColor.withValues(alpha: 0.45),
+                      width: 1.w,
+                    ),
                   ),
-                ),
-                child: Text(
-                  isUnlockedPreview
-                      ? s.analyticsDemoUnlocked
-                      : s.analyticsDemoLocked,
-                  style: AppTextStyles.font12SemiBold.copyWith(
-                    fontSize: 11.sp,
-                    color: isUnlockedPreview
-                        ? palette.accentLight
-                        : palette.warningColor,
-                    letterSpacing: isRtl ? 0 : null,
+                  child: Text(
+                    isUnlockedPreview
+                        ? s.analyticsDemoUnlocked
+                        : s.analyticsDemoLocked,
+                    style: AppTextStyles.font12SemiBold.copyWith(
+                      fontSize: 11.sp,
+                      color: isUnlockedPreview
+                          ? palette.accentLight
+                          : palette.warningColor,
+                      letterSpacing: isRtl ? 0 : null,
+                    ),
                   ),
                 ),
               ),
-            ),
-            6.w.pw,
+              6.w.pw,
+            ],
             Tooltip(
               message: s.analyticsInfoTooltip,
               child: BouncyTap(

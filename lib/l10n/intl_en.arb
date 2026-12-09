@@ -1023,7 +1023,14 @@
   "recsReactionSnackbarSaved": "Saved to your library",
   "recsReactionSnackbarSkipped": "Removed from suggestions",
   "recsFooterAnalytics": "Personal Analytics",
-  "recsFooterGrowth": "My Growth"
+  "recsFooterGrowth": "My Growth",
+  "apiErrorTimeout": "Server took too long to respond. Please try again.",
+  "apiErrorNoInternet": "No internet connection. Please check your network.",
+  "apiErrorUnauthorized": "API authorization failed.",
+  "apiErrorValidation": "Input values could not be validated.",
+  "apiErrorServer": "Server encountered a temporary issue. Please try again.",
+  "apiErrorUnknown": "Unexpected network error occurred.",
+  "firestoreSyncError": "Could not sync changes to cloud. Check your connection."
 }
 
 

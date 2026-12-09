@@ -3,6 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nivo/core/helpers/app_snackbar.dart';
 import 'package:nivo/core/helpers/extensions.dart';
+import 'package:nivo/features/growth/data/models/life_area_model.dart';
+import 'package:nivo/features/growth/presentation/cubit/growth_cubit.dart';
+import 'package:nivo/features/library/data/models/library_enums.dart';
+import 'package:nivo/features/library/presentation/cubit/library_cubit.dart';
 import 'package:nivo/features/main_shell/presentation/cubit/main_shell_cubit.dart';
 import 'package:nivo/features/nevo_chat/data/models/nevo_chat_message.dart';
 import 'package:nivo/features/nevo_chat/presentation/cubit/nevo_chat_cubit.dart';
@@ -12,6 +16,7 @@ import 'package:nivo/features/nevo_chat/presentation/widgets/nevo_chat_input_bar
 import 'package:nivo/features/nevo_chat/presentation/widgets/nevo_info_sheet.dart';
 import 'package:nivo/features/nevo_chat/presentation/widgets/nevo_messages_list.dart';
 import 'package:nivo/features/nevo_chat/presentation/widgets/nevo_mode_sheet.dart';
+import 'package:nivo/features/planner/presentation/cubit/planner_cubit.dart';
 import 'package:nivo/generated/l10n.dart';
 
 /// Nevo Companion Chat tab with a minimal top header, spacious open-canvas
@@ -48,8 +53,21 @@ class _NevoChatViewState extends State<NevoChatView> {
   }
 
   void _sendPrompt(String text) {
+    final s = S.of(context);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    context.read<NevoChatCubit>().sendMessage(text, isArabic: isArabic);
+    final todayTasks = context.read<PlannerCubit>().state.todayTasks;
+    final priorities = context
+        .read<GrowthCubit>()
+        .state
+        .priorityAreas
+        .map((id) => id.title(s))
+        .toList();
+    context.read<NevoChatCubit>().sendMessage(
+      text,
+      isArabic: isArabic,
+      todayTasks: todayTasks,
+      currentPriorityTitles: priorities,
+    );
   }
 
   void _sendInput() {
@@ -66,6 +84,18 @@ class _NevoChatViewState extends State<NevoChatView> {
       case NevoMessageActionType.choosePriorities:
         widget.onOpenTab(MainShellCubit.growthIndex);
       case NevoMessageActionType.saveLibrary:
+        final libCubit = context.read<LibraryCubit>();
+        final alreadySaved = libCubit.state.items.any(
+          (i) => i.title.toLowerCase().contains('atomic habits'),
+        );
+        if (!alreadySaved) {
+          libCubit.addResource(
+            title: 'Atomic Habits',
+            type: ResourceType.book,
+            areaId: LifeAreaId.hab,
+            note: s.libraryTypeBook,
+          );
+        }
         AppSnackBar.showSuccess(context, s.nevoSavedLibrarySnackbar);
     }
   }
@@ -73,7 +103,12 @@ class _NevoChatViewState extends State<NevoChatView> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final priorities = [s.homePriorityLearning, s.homePriorityMentalHealth];
+    final priorities = context
+        .watch<GrowthCubit>()
+        .state
+        .priorityAreas
+        .map((id) => id.title(s))
+        .toList();
 
     return BlocConsumer<NevoChatCubit, NevoChatState>(
       listenWhen: (prev, curr) =>

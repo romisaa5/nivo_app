@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:intl/intl.dart';
 import 'package:nivo/core/widgets/nvio_chip.dart';
 import 'package:nivo/generated/l10n.dart';
 
@@ -32,5 +34,26 @@ class PlannerDeadlineModel {
     if (days <= 0) return NvioChipVariant.error;
     if (days == 1) return NvioChipVariant.warning;
     return NvioChipVariant.experimental;
+  }
+
+  Map<String, dynamic> toFirestoreJson() {
+    return {
+      'title': title,
+      'date': DateFormat('yyyy-MM-dd', 'en').format(dueDate),
+      'createdAt': FieldValue.serverTimestamp(),
+    };
+  }
+
+  static PlannerDeadlineModel fromFirestoreDoc(
+    String id,
+    Map<String, dynamic> data,
+  ) {
+    final parsedDate = DateTime.tryParse(data['date']?.toString() ?? '') ??
+        DateTime.now();
+    return PlannerDeadlineModel(
+      id: id,
+      title: data['title']?.toString() ?? '',
+      dueDate: DateTime(parsedDate.year, parsedDate.month, parsedDate.day),
+    );
   }
 }
