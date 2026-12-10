@@ -27,6 +27,7 @@ class FocusSessionState {
     this.focusRating,
     this.difficultyRating,
     this.isSaving = false,
+    this.isLoadingHistory = false,
     this.activeRecord,
     this.history = const [],
   });
@@ -58,6 +59,7 @@ class FocusSessionState {
   final int? focusRating;
   final int? difficultyRating;
   final bool isSaving;
+  final bool isLoadingHistory;
 
   // Summary & history
   final FocusSessionRecord? activeRecord;
@@ -95,6 +97,7 @@ class FocusSessionState {
     Object? focusRating = _sentinel,
     Object? difficultyRating = _sentinel,
     bool? isSaving,
+    bool? isLoadingHistory,
     Object? activeRecord = _sentinel,
     List<FocusSessionRecord>? history,
   }) {
@@ -129,6 +132,7 @@ class FocusSessionState {
           ? this.difficultyRating
           : difficultyRating as int?,
       isSaving: isSaving ?? this.isSaving,
+      isLoadingHistory: isLoadingHistory ?? this.isLoadingHistory,
       activeRecord: identical(activeRecord, _sentinel)
           ? this.activeRecord
           : activeRecord as FocusSessionRecord?,

@@ -5,6 +5,7 @@ import 'package:nivo/features/nevo_chat/data/models/nevo_chat_message.dart';
 import 'package:nivo/features/nevo_chat/data/models/nevo_chat_mode.dart';
 import 'package:nivo/features/nevo_chat/data/models/nlu_proposal_model.dart';
 import 'package:nivo/features/nevo_chat/presentation/cubit/nevo_chat_state.dart';
+import 'package:nivo/features/planner/data/models/planner_item_model.dart';
 
 /// Cubit managing Nevo Companion Chat messages, mode switching, simulated
 /// typing indicator, and inline NLU proposal updates/execution.
@@ -19,7 +20,12 @@ class NevoChatCubit extends Cubit<NevoChatState> {
     emit(state.copyWith(mode: mode, isModeExpanded: false));
   }
 
-  Future<void> sendMessage(String rawText, {required bool isArabic}) async {
+  Future<void> sendMessage(
+    String rawText, {
+    required bool isArabic,
+    List<PlannerItemModel> todayTasks = const [],
+    List<String> currentPriorityTitles = const [],
+  }) async {
     final trimmed = rawText.trim();
     if (trimmed.isEmpty || state.isTyping) return;
 
@@ -43,6 +49,8 @@ class NevoChatCubit extends Cubit<NevoChatState> {
       input: trimmed,
       mode: state.mode,
       isArabic: isArabic,
+      todayTasks: todayTasks,
+      currentPriorityTitles: currentPriorityTitles,
     );
 
     emit(

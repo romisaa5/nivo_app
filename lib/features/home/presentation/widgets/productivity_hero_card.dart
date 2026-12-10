@@ -184,6 +184,7 @@ class ProductivityHeroCard extends StatelessWidget {
                     s.homeMetricPhone(_formatHours(data.phoneHoursYesterday)),
               ),
               NvioChip(label: s.homeMetricStress(data.stressLevel)),
+              NvioChip(label: s.homeMetricFocus(data.focusLevel)),
             ],
           ),
           10.h.ph,

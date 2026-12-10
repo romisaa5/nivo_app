@@ -10,7 +10,8 @@ import 'package:nivo/features/focus_sessions/presentation/navigation/focus_route
 import 'package:nivo/features/focus_sessions/presentation/views/session_history_view.dart';
 import 'package:nivo/features/focus_sessions/presentation/views/session_setup_view.dart';
 import 'package:nivo/features/focus_sessions/presentation/views/session_summary_view.dart';
-import 'package:nivo/features/home/data/mock_home_data.dart';
+import 'package:nivo/features/growth/presentation/cubit/growth_cubit.dart';
+import 'package:nivo/features/home/data/models/home_dashboard_metrics.dart';
 import 'package:nivo/features/home/presentation/cubit/home_ui_cubit.dart';
 import 'package:nivo/features/home/presentation/cubit/home_ui_state.dart';
 import 'package:nivo/features/home/presentation/views/daily_check_in_view.dart';
@@ -19,15 +20,25 @@ import 'package:nivo/features/home/presentation/widgets/featured_rec_card.dart';
 import 'package:nivo/features/home/presentation/widgets/home_greeting_banner.dart';
 import 'package:nivo/features/home/presentation/widgets/study_productivity_toggle_card.dart';
 import 'package:nivo/features/home/presentation/widgets/today_overview_card.dart';
+import 'package:nivo/features/library/data/models/library_enums.dart';
+import 'package:nivo/features/library/presentation/cubit/library_cubit.dart';
 import 'package:nivo/features/main_shell/presentation/cubit/main_shell_cubit.dart';
+import 'package:nivo/features/planner/presentation/cubit/planner_cubit.dart';
 import 'package:nivo/features/profile_settings/presentation/cubit/profile_settings_cubit.dart';
 import 'package:nivo/generated/l10n.dart';
 
 /// Concise NVIO Home Dashboard composing modular cards with staggered entrances.
 class HomeView extends StatelessWidget {
-  const HomeView({super.key, required this.onOpenTab});
+  const HomeView({
+    super.key,
+    required this.onOpenTab,
+    this.onOpenAnalytics,
+    this.onOpenRecommendations,
+  });
 
   final ValueChanged<int> onOpenTab;
+  final VoidCallback? onOpenAnalytics;
+  final VoidCallback? onOpenRecommendations;
 
   void _openFocusSetup(BuildContext context, int? estimateScore) {
     final focusCubit = context.read<FocusSessionCubit>()
@@ -53,11 +64,15 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  void _openSessionDetails(BuildContext context, int index) {
+  void _openSessionDetailsById(BuildContext context, String sessionId) {
     final focusCubit = context.read<FocusSessionCubit>();
     final records = focusCubit.state.history;
     if (records.isEmpty) return;
-    focusCubit.viewRecordSummary(records[index.clamp(0, records.length - 1)]);
+    final match = records.firstWhere(
+      (r) => r.id == sessionId,
+      orElse: () => records.first,
+    );
+    focusCubit.viewRecordSummary(match);
     Navigator.of(context).push(
       buildFocusRoute(
         context: context,
@@ -114,10 +129,17 @@ class HomeView extends StatelessWidget {
         : ((authName != null && authName.isNotEmpty)
             ? authName
             : s.homeDefaultUserName);
-    final tasks = MockHomeData.todayTasks(isArabic);
-    final recs = MockHomeData.recommendations(isArabic);
-    final weeklyDays = MockHomeData.weeklyStudyDays(isArabic);
-    final sessions = MockHomeData.recentSessions(isArabic);
+    final sessionsHistory = context.watch<FocusSessionCubit>().state.history;
+    final plannerState = context.watch<PlannerCubit>().state;
+    final priorityAreas = context.watch<GrowthCubit>().state.priorityAreas;
+    final metrics = HomeDashboardMetrics.compute(
+      sessions: sessionsHistory,
+      planner: plannerState,
+      priorityAreas: priorityAreas,
+      s: s,
+      isArabic: isArabic,
+    );
+    final recs = metrics.recommendations;
 
     return BlocBuilder<HomeUiCubit, HomeUiState>(
       builder: (context, state) {
@@ -158,10 +180,11 @@ class HomeView extends StatelessWidget {
                   StaggeredSpringEntrance(
                     index: 2,
                     child: TodayOverviewCard(
-                      tasks: tasks,
-                      completedSessionsToday: state.completedSessionsToday,
-                      nearestDeadlineTitle: tasks.first.title,
-                      nearestDeadlineDaysLeft: state.nearestDeadlineDaysLeft,
+                      tasks: metrics.todayTasks,
+                      priorityLabels: metrics.priorityLabels,
+                      completedSessionsToday: metrics.completedSessionsToday,
+                      nearestDeadlineTitle: metrics.nearestDeadlineTitle,
+                      nearestDeadlineDaysLeft: metrics.nearestDeadlineDaysLeft,
                       onOpenPlanner: () =>
                           onOpenTab(MainShellCubit.plannerIndex),
                       onStartFocus: () =>
@@ -178,6 +201,19 @@ class HomeView extends StatelessWidget {
                       isHelpful: state.helpfulRecIds.contains(featuredRec.id),
                       onSave: () {
                         cubit.saveRecommendationToLibrary(featuredRec.id);
+                        final libCubit = context.read<LibraryCubit>();
+                        final exists = libCubit.state.items
+                            .any((i) => i.title == featuredRec.title);
+                        if (!exists) {
+                          libCubit.addResource(
+                            title: featuredRec.title,
+                            note: featuredRec.howText,
+                            type: ResourceType.note,
+                            areaId: priorityAreas.isNotEmpty
+                                ? priorityAreas.first
+                                : null,
+                          );
+                        }
                         AppSnackBar.showSuccess(
                           context,
                           s.homeRecSavedFeedback,
@@ -205,23 +241,21 @@ class HomeView extends StatelessWidget {
                     index: 4,
                     child: StudyProductivityToggleCard(
                       state: state,
-                      recommendations: recs,
-                      weeklyDays: weeklyDays,
-                      recentSessions: sessions,
+                      metrics: metrics,
                       onToggle: cubit.toggleStudySectionExpanded,
                       onOpenCheckIn: () => _openDailyCheckIn(context),
                       onStartSession: () =>
                           _openFocusSetup(context, state.checkIn?.score),
-                      onRecTap: (_) => onOpenTab(MainShellCubit.libraryIndex),
-                      onAllRecsTap: () =>
-                          onOpenTab(MainShellCubit.libraryIndex),
-                      onAnalyticsTap: () =>
-                          onOpenTab(MainShellCubit.growthIndex),
+                      onRecTap: (_) => onOpenRecommendations != null
+                          ? onOpenRecommendations!()
+                          : onOpenTab(MainShellCubit.libraryIndex),
+                      onAllRecsTap: onOpenRecommendations ??
+                          () => onOpenTab(MainShellCubit.libraryIndex),
+                      onAnalyticsTap: onOpenAnalytics ??
+                          () => onOpenTab(MainShellCubit.growthIndex),
                       onHistoryTap: () => _openSessionHistory(context),
-                      onSessionDetailsTap: (session) {
-                        final idx = sessions.indexOf(session);
-                        _openSessionDetails(context, idx < 0 ? 0 : idx);
-                      },
+                      onSessionDetailsTap: (session) =>
+                          _openSessionDetailsById(context, session.id),
                     ),
                   ),
                 ],

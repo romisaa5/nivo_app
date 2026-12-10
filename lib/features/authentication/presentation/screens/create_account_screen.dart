@@ -15,12 +15,18 @@ import 'package:nivo/features/authentication/presentation/widgets/auth_card_cont
 import 'package:nivo/features/authentication/presentation/widgets/auth_footer_link.dart';
 import 'package:nivo/features/authentication/presentation/widgets/auth_header.dart';
 import 'package:nivo/features/authentication/presentation/widgets/create_account_form.dart';
+import 'package:nivo/features/onboarding/data/models/onboarding_selections.dart';
 import 'package:nivo/generated/l10n.dart';
 
 /// Create Account screen assembling Nivo's branded header, registration form
 /// card, and sign-in link.
 class CreateAccountScreen extends StatelessWidget {
-  const CreateAccountScreen({super.key});
+  const CreateAccountScreen({
+    super.key,
+    this.initialSelections,
+  });
+
+  final OnboardingSelections? initialSelections;
 
   double _resolveMaxWidth(double viewportWidth) {
     if (viewportWidth >= 1024) return 480;
@@ -90,6 +96,10 @@ class CreateAccountScreen extends StatelessWidget {
                                           fullName: fullName,
                                           email: email,
                                           password: password,
+                                          activeAreas:
+                                              initialSelections?.activeAreas,
+                                          priorities:
+                                              initialSelections?.priorities,
                                         );
                                   },
                                   onGoogleTap: () {

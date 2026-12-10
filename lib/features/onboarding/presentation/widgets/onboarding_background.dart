@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:nivo/features/onboarding/presentation/theme/onboarding_palette.dart';
+import 'package:nivo/core/theme/nvio_palette.dart';
 
-/// Ambient themed background canvas for the onboarding flow.
+/// Ambient themed background canvas for the Onboarding flow using [NvioPalette].
 class OnboardingBackground extends StatelessWidget {
   const OnboardingBackground({
     super.key,
@@ -13,16 +13,16 @@ class OnboardingBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = OnboardingPalette.of(context);
+    final palette = NvioPalette.of(context);
 
     return ColoredBox(
       color: palette.scaffoldBackground,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Positioned(
+          PositionedDirectional(
             top: -120.h,
-            left: -80.w,
+            start: -80.w,
             child: IgnorePointer(
               child: Container(
                 width: 300.w,
@@ -31,17 +31,17 @@ class OnboardingBackground extends StatelessWidget {
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      palette.ambientGlowTop,
-                      palette.ambientGlowTop.withValues(alpha: 0),
+                      palette.accentSoftFill,
+                      palette.accentSoftFill.withValues(alpha: 0),
                     ],
                   ),
                 ),
               ),
             ),
           ),
-          Positioned(
+          PositionedDirectional(
             bottom: -140.h,
-            right: -90.w,
+            end: -90.w,
             child: IgnorePointer(
               child: Container(
                 width: 320.w,
@@ -50,8 +50,8 @@ class OnboardingBackground extends StatelessWidget {
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      palette.ambientGlowBottom,
-                      palette.ambientGlowBottom.withValues(alpha: 0),
+                      palette.mascotGlow,
+                      palette.mascotGlow.withValues(alpha: 0),
                     ],
                   ),
                 ),

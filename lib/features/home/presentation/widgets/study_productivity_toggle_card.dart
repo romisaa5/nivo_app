@@ -5,9 +5,9 @@ import 'package:nivo/core/theme/app_texts/app_text_styles.dart';
 import 'package:nivo/core/theme/nvio_palette.dart';
 import 'package:nivo/core/widgets/bouncy_tap.dart';
 import 'package:nivo/core/widgets/nvio_card.dart';
+import 'package:nivo/features/home/data/models/home_dashboard_metrics.dart';
 import 'package:nivo/features/home/data/models/recommendation_model.dart';
 import 'package:nivo/features/home/data/models/study_session_model.dart';
-import 'package:nivo/features/home/data/models/weekly_study_day_model.dart';
 import 'package:nivo/features/home/presentation/cubit/home_ui_state.dart';
 import 'package:nivo/features/home/presentation/widgets/analytics_teaser_card.dart';
 import 'package:nivo/features/home/presentation/widgets/productivity_hero_card.dart';
@@ -24,9 +24,7 @@ class StudyProductivityToggleCard extends StatelessWidget {
   const StudyProductivityToggleCard({
     super.key,
     required this.state,
-    required this.recommendations,
-    required this.weeklyDays,
-    required this.recentSessions,
+    required this.metrics,
     required this.onToggle,
     required this.onOpenCheckIn,
     required this.onStartSession,
@@ -38,9 +36,7 @@ class StudyProductivityToggleCard extends StatelessWidget {
   });
 
   final HomeUiState state;
-  final List<RecommendationModel> recommendations;
-  final List<WeeklyStudyDayModel> weeklyDays;
-  final List<StudySessionModel> recentSessions;
+  final HomeDashboardMetrics metrics;
   final VoidCallback onToggle;
   final VoidCallback onOpenCheckIn;
   final VoidCallback onStartSession;
@@ -156,29 +152,30 @@ class StudyProductivityToggleCard extends StatelessWidget {
                       ReadyToStudyCard(onStartSession: onStartSession),
                       14.h.ph,
                       TodayRecsTeaserCard(
-                        recommendations: recommendations,
+                        recommendations: metrics.recommendations,
                         onItemTap: onRecTap,
                         onAllRecsTap: onAllRecsTap,
                       ),
                       14.h.ph,
                       WeeklyStatsGrid(
-                        weeklySessionsCount: state.weeklySessionsCount,
-                        weeklyStudyTotalMinutes: state.weeklyStudyTotalMinutes,
-                        goalsAchieved: state.goalsAchieved,
-                        goalsTotal: state.goalsTotal,
-                        avgFocus: state.avgFocus,
+                        weeklySessionsCount: metrics.weeklySessionsCount,
+                        weeklyStudyTotalMinutes: metrics.weeklyStudyTotalMinutes,
+                        goalsAchieved: metrics.goalsAchieved,
+                        goalsTotal: metrics.goalsTotal,
+                        avgFocus: metrics.avgFocus,
                       ),
                       14.h.ph,
-                      WeeklyStudyChartCard(days: weeklyDays),
+                      WeeklyStudyChartCard(days: metrics.weeklyDays),
                       14.h.ph,
                       AnalyticsTeaserCard(
-                        completedSessions: state.completedTotalSessions,
-                        unlockTarget: state.unlockTargetSessions,
+                        completedSessions: metrics.completedTotalSessions,
+                        unlockTarget: metrics.unlockTargetSessions,
+                        unlockedInsight: metrics.unlockedInsight,
                         onActionTap: onAnalyticsTap,
                       ),
                       14.h.ph,
                       RecentSessionsCard(
-                        sessions: recentSessions,
+                        sessions: metrics.recentSessions,
                         onAllHistoryTap: onHistoryTap,
                         onSessionDetailsTap: onSessionDetailsTap,
                       ),

@@ -1,25 +1,33 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:nivo/features/focus_sessions/data/mock_focus_sessions_data.dart';
+import 'package:nivo/core/di/service_locator.dart';
 import 'package:nivo/features/focus_sessions/data/models/focus_enums.dart';
 import 'package:nivo/features/focus_sessions/data/models/focus_session_record.dart';
+import 'package:nivo/features/focus_sessions/data/repos/focus_sessions_repo.dart';
 import 'package:nivo/features/focus_sessions/presentation/cubit/focus_session_state.dart';
 
 /// Cubit managing Setup, Live Timer (1x / 60x demo speed), Reflection, Summary,
-/// and local mock Session History.
+/// and Cloud Firestore Session History under `users/{uid}/sessions`.
 class FocusSessionCubit extends Cubit<FocusSessionState> {
   FocusSessionCubit({
     required bool isArabic,
     int? todayEstimateScore,
-  }) : super(
-          FocusSessionState(
-            todayEstimateScore: todayEstimateScore,
-            history: MockFocusSessionsData.initialHistory(isArabic),
-          ),
-        );
+    FocusSessionsRepo? repo,
+  })  : _repo = repo ?? getIt<FocusSessionsRepo>(),
+        super(FocusSessionState(todayEstimateScore: todayEstimateScore)) {
+    loadHistory();
+  }
 
+  final FocusSessionsRepo _repo;
   Timer? _timer;
+
+  Future<void> loadHistory() async {
+    emit(state.copyWith(isLoadingHistory: true));
+    final items = await _repo.fetchSessions();
+    if (isClosed) return;
+    emit(state.copyWith(isLoadingHistory: false, history: items));
+  }
 
   void updateGoal(String value) => emit(state.copyWith(goal: value));
 
@@ -157,8 +165,6 @@ class FocusSessionCubit extends Cubit<FocusSessionState> {
   Future<FocusSessionRecord?> saveCompletedSession(String fallbackTitle) async {
     if (!state.canSaveReflection || state.isSaving) return null;
     emit(state.copyWith(isSaving: true));
-    await Future<void>.delayed(const Duration(milliseconds: 280));
-    if (isClosed) return null;
 
     final trimmedGoal = state.goal.trim();
     final record = FocusSessionRecord(
@@ -183,6 +189,13 @@ class FocusSessionCubit extends Cubit<FocusSessionState> {
       isAbandoned: false,
       isMock: false,
     );
+
+    try {
+      await _repo.saveSession(record);
+    } catch (_) {
+      // Keep local summary responsive even when offline.
+    }
+    if (isClosed) return null;
 
     emit(
       state.copyWith(
@@ -213,6 +226,7 @@ class FocusSessionCubit extends Cubit<FocusSessionState> {
       isAbandoned: true,
       isMock: false,
     );
+    unawaited(_repo.saveSession(record).catchError((_) {}));
     emit(
       state.copyWith(
         activeRecord: record,
