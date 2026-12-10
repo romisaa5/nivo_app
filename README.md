@@ -147,32 +147,56 @@ lib/
 
 ## 📱 Screenshots Showcase
 
-Drop your screenshots into `docs/screenshots/` using the filenames below to light up the gallery automatically:
+Real screenshots captured from the NVIO Flutter application across **Arabic (RTL) Dark Mode**, **English (LTR) Light Mode**, **Onboarding**, **Firebase Auth**, **FastAPI Check-in**, **Focus Sessions**, **Nevo NLU Chat**, **Growth**, **Analytics**, **Planner**, and **Library**:
 
 <table>
   <tr>
-    <th align="center">3-Step Onboarding</th>
-    <th align="center">Login &amp; Create Account</th>
-    <th align="center">Home &amp; Daily Check-in</th>
-    <th align="center">Focus Timer &amp; Summary</th>
+    <th align="center">Onboarding · Welcome</th>
+    <th align="center">Onboarding · Areas &amp; Priorities</th>
+    <th align="center">Sign In</th>
+    <th align="center">Create Account</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/01_onboarding.png" alt="Onboarding" width="210" /></td>
-    <td align="center"><img src="docs/screenshots/02_auth.png" alt="Authentication" width="210" /></td>
-    <td align="center"><img src="docs/screenshots/03_home_checkin.png" alt="Home & Check-in" width="210" /></td>
-    <td align="center"><img src="docs/screenshots/04_focus_timer.png" alt="Focus Timer" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/01_onboarding.png" alt="NVIO Onboarding Welcome" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/01c_onboarding_areas.png" alt="NVIO Onboarding Life Areas & Priorities" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/02b_login.png" alt="NVIO Login Screen" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/02_auth.png" alt="NVIO Create Account Screen" width="210" /></td>
   </tr>
   <tr>
-    <th align="center">Nevo Chat &amp; NLU Proposals</th>
-    <th align="center">Growth &amp; Analytics</th>
-    <th align="center">Planner &amp; Library</th>
-    <th align="center">Light Mode / English LTR</th>
+    <th align="center">Home Dashboard (AR · Dark)</th>
+    <th align="center">Daily Check-in (Sleep, Stress &amp; Focus)</th>
+    <th align="center">Active Focus Timer (60x Demo)</th>
+    <th align="center">Nevo Chat &amp; NLU Proposal</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/05_nevo_chat.png" alt="Nevo Chat" width="210" /></td>
-    <td align="center"><img src="docs/screenshots/06_growth_analytics.png" alt="Growth & Analytics" width="210" /></td>
-    <td align="center"><img src="docs/screenshots/07_planner_library.png" alt="Planner & Library" width="210" /></td>
-    <td align="center"><img src="docs/screenshots/08_light_ltr_theme.png" alt="Light Theme LTR" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/03_home.png" alt="NVIO Home Dashboard" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/03_home_checkin.png" alt="NVIO Daily Check-in" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/04_focus_timer.png" alt="NVIO Active Focus Timer" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/05_nevo_chat.png" alt="NVIO Nevo NLU Chat" width="210" /></td>
+  </tr>
+  <tr>
+    <th align="center">My Growth (رحلتي)</th>
+    <th align="center">Personal Analytics (24 Sessions)</th>
+    <th align="center">Tailored Recommendations</th>
+    <th align="center">Calm Planner (المخطط)</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/06_growth.png" alt="NVIO My Growth" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/06_analytics.png" alt="NVIO Personal Analytics" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/06b_recommendations.png" alt="NVIO Recommendations" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/07_planner.png" alt="NVIO Planner" width="210" /></td>
+  </tr>
+  <tr>
+    <th align="center">Onboarding · How We Work</th>
+    <th align="center">Nevo Minimal Starter Prompts</th>
+    <th align="center">My Library (مكتبتي)</th>
+    <th align="center">Light Theme · English (LTR)</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/01b_onboarding_story.png" alt="NVIO Onboarding Story" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/05_nevo_empty.png" alt="NVIO Minimal Nevo Empty State" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/07_library.png" alt="NVIO My Library" width="210" /></td>
+    <td align="center"><img src="docs/screenshots/08_light_ltr_theme.png" alt="NVIO Light Mode English LTR" width="210" /></td>
   </tr>
 </table>
 
@@ -188,8 +212,8 @@ Drop your screenshots into `docs/screenshots/` using the filenames below to ligh
 ### 1. Clone & Install Dependencies
 
 ```bash
-git clone https://github.com/<your-username>/nvio.git
-cd nvio
+git clone https://github.com/romisaa5/nivo_app.git
+cd nivo_app
 flutter pub get
 ```
 
@@ -267,8 +291,8 @@ service cloud.firestore {
 
 Built with care using Flutter, BLoC/Cubit, FastAPI, and Firebase.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/<your-username>/nvio)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/<your-handle>)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/romisaa5/nivo_app)
+[![GitHub Profile](https://img.shields.io/badge/Developer-%40romisaa5-6552DD?style=for-the-badge&logo=github)](https://github.com/romisaa5)
 
 <br />
 
