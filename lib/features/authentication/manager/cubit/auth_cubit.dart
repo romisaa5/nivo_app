@@ -66,6 +66,8 @@ class AuthCubit extends Cubit<AuthState> {
     required String fullName,
     required String email,
     required String password,
+    List<String>? activeAreas,
+    List<String>? priorities,
   }) async {
     if (isBusy) return;
     emit(const AuthRegisterLoading());
@@ -74,6 +76,8 @@ class AuthCubit extends Cubit<AuthState> {
         fullName: fullName,
         email: email,
         password: password,
+        activeAreas: activeAreas,
+        priorities: priorities,
       );
       if (isClosed) return;
       _currentUser = user;

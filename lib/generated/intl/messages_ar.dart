@@ -1108,6 +1108,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "nevoWelcomeMessage": MessageLookupByLibrary.simpleMessage(
       "أنا هنا. تحب تحكي، نفهم حاجة سوا، ولا نرتّب يومك؟",
     ),
+    "onboardingAreasFinishButton": MessageLookupByLibrary.simpleMessage(
+      "كمّل وأنشئ حسابك",
+    ),
+    "onboardingAreasFooterNote": MessageLookupByLibrary.simpleMessage(
+      "اختياراتك بتتحفظ في حسابك بعد التسجيل بس.",
+    ),
+    "onboardingAreasSubtitle": MessageLookupByLibrary.simpleMessage(
+      "اختار مجال أو أكتر (اختياري)، وبعدها لحد أولويتين. تقدر تغيّرهم بعدين.",
+    ),
+    "onboardingAreasTitle": MessageLookupByLibrary.simpleMessage(
+      "إيه المهم ليك دلوقتي؟",
+    ),
     "onboardingHaveAccount": MessageLookupByLibrary.simpleMessage("عندي حساب"),
     "onboardingHaveAccountMessage": MessageLookupByLibrary.simpleMessage(
       "سيتم توجيهك لتسجيل الدخول قريباً.",
@@ -1120,6 +1132,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "onboardingIntroTitle": MessageLookupByLibrary.simpleMessage(
       "استنى... إنت مين؟",
+    ),
+    "onboardingPrioritiesLabel": MessageLookupByLibrary.simpleMessage(
+      "الأهم دلوقتي (لحد 2)",
+    ),
+    "onboardingPrioritiesMaxLimit": MessageLookupByLibrary.simpleMessage(
+      "لحد أولويتين بس",
     ),
     "onboardingStartedMessage": MessageLookupByLibrary.simpleMessage(
       "تم تجهيز نيفو للانطلاق!",
@@ -1136,6 +1154,33 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "onboardingStoryTitle": MessageLookupByLibrary.simpleMessage(
       "حكايتي باختصار",
+    ),
+    "onboardingWelcomeStartButton": MessageLookupByLibrary.simpleMessage(
+      "يلا نبدأ",
+    ),
+    "onboardingWelcomeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "أنا نيفو، رفيقك عشان تفهم نفسك وتختار خطوتك الجاية من غير زحمة.",
+    ),
+    "onboardingWelcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "أهلاً في NVIO",
+    ),
+    "onboardingWorkContinueButton": MessageLookupByLibrary.simpleMessage(
+      "كمّل",
+    ),
+    "onboardingWorkDemoNote": MessageLookupByLibrary.simpleMessage(
+      "العرض ده تجريبي: ردودي مبنية على قواعد بسيطة مش AI حقيقي.",
+    ),
+    "onboardingWorkParagraph1": MessageLookupByLibrary.simpleMessage(
+      "بسمعك الأول، ومش بحوّل كل كلام لمهام.",
+    ),
+    "onboardingWorkParagraph2": MessageLookupByLibrary.simpleMessage(
+      "بتسجّل حالتك لو حبيت، وأقترح قليل وبسبب واضح.",
+    ),
+    "onboardingWorkParagraph3": MessageLookupByLibrary.simpleMessage(
+      "انت اللي بتقرر، وبرشّحلك أدوات وكتب برا لو أنسب.",
+    ),
+    "onboardingWorkTitle": MessageLookupByLibrary.simpleMessage(
+      "إزاي بنمشي سوا",
     ),
     "onboardingWorkflowButton": MessageLookupByLibrary.simpleMessage(
       "يلا نبدأ",

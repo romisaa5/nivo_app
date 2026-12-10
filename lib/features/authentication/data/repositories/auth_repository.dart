@@ -15,6 +15,8 @@ abstract class AuthRepository {
     required String fullName,
     required String email,
     required String password,
+    List<String>? activeAreas,
+    List<String>? priorities,
   });
 
   Future<AuthUserModel?> restoreSession();

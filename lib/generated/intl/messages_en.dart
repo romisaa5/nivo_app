@@ -1159,6 +1159,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "nevoWelcomeMessage": MessageLookupByLibrary.simpleMessage(
       "I\'m here. Want to talk, reflect together, or organize your day?",
     ),
+    "onboardingAreasFinishButton": MessageLookupByLibrary.simpleMessage(
+      "Continue & Create Account",
+    ),
+    "onboardingAreasFooterNote": MessageLookupByLibrary.simpleMessage(
+      "Your choices are saved to your account only after registering.",
+    ),
+    "onboardingAreasSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Pick one or more areas (optional), then choose up to 2 priorities. You can change them later.",
+    ),
+    "onboardingAreasTitle": MessageLookupByLibrary.simpleMessage(
+      "What matters to you right now?",
+    ),
     "onboardingHaveAccount": MessageLookupByLibrary.simpleMessage(
       "I have an account",
     ),
@@ -1173,6 +1185,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "onboardingIntroTitle": MessageLookupByLibrary.simpleMessage(
       "Wait... who are you?",
+    ),
+    "onboardingPrioritiesLabel": MessageLookupByLibrary.simpleMessage(
+      "Top Priorities (up to 2)",
+    ),
+    "onboardingPrioritiesMaxLimit": MessageLookupByLibrary.simpleMessage(
+      "Up to 2 priorities only",
     ),
     "onboardingStartedMessage": MessageLookupByLibrary.simpleMessage(
       "Nivo is ready to get started!",
@@ -1189,6 +1207,33 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "onboardingStoryTitle": MessageLookupByLibrary.simpleMessage(
       "My story in short",
+    ),
+    "onboardingWelcomeStartButton": MessageLookupByLibrary.simpleMessage(
+      "Let\'s Start",
+    ),
+    "onboardingWelcomeSubtitle": MessageLookupByLibrary.simpleMessage(
+      "I\'m Nevo, your companion to understand yourself and pick your next step without overwhelm.",
+    ),
+    "onboardingWelcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Welcome to NVIO",
+    ),
+    "onboardingWorkContinueButton": MessageLookupByLibrary.simpleMessage(
+      "Continue",
+    ),
+    "onboardingWorkDemoNote": MessageLookupByLibrary.simpleMessage(
+      "Demo preview: my replies use simple rule-based logic rather than live AI.",
+    ),
+    "onboardingWorkParagraph1": MessageLookupByLibrary.simpleMessage(
+      "I listen first, and I don\'t turn everything you say into tasks.",
+    ),
+    "onboardingWorkParagraph2": MessageLookupByLibrary.simpleMessage(
+      "Log your state whenever you like, and I\'ll suggest sparingly with a clear reason.",
+    ),
+    "onboardingWorkParagraph3": MessageLookupByLibrary.simpleMessage(
+      "You decide, and I\'ll recommend tools or books outside the app if they fit better.",
+    ),
+    "onboardingWorkTitle": MessageLookupByLibrary.simpleMessage(
+      "How we work together",
     ),
     "onboardingWorkflowButton": MessageLookupByLibrary.simpleMessage(
       "Let\'s start",

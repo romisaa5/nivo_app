@@ -225,6 +225,156 @@ class S {
     );
   }
 
+  /// `أهلاً في NVIO`
+  String get onboardingWelcomeTitle {
+    return Intl.message(
+      'أهلاً في NVIO',
+      name: 'onboardingWelcomeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `أنا نيفو، رفيقك عشان تفهم نفسك وتختار خطوتك الجاية من غير زحمة.`
+  String get onboardingWelcomeSubtitle {
+    return Intl.message(
+      'أنا نيفو، رفيقك عشان تفهم نفسك وتختار خطوتك الجاية من غير زحمة.',
+      name: 'onboardingWelcomeSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `يلا نبدأ`
+  String get onboardingWelcomeStartButton {
+    return Intl.message(
+      'يلا نبدأ',
+      name: 'onboardingWelcomeStartButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إزاي بنمشي سوا`
+  String get onboardingWorkTitle {
+    return Intl.message(
+      'إزاي بنمشي سوا',
+      name: 'onboardingWorkTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بسمعك الأول، ومش بحوّل كل كلام لمهام.`
+  String get onboardingWorkParagraph1 {
+    return Intl.message(
+      'بسمعك الأول، ومش بحوّل كل كلام لمهام.',
+      name: 'onboardingWorkParagraph1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `بتسجّل حالتك لو حبيت، وأقترح قليل وبسبب واضح.`
+  String get onboardingWorkParagraph2 {
+    return Intl.message(
+      'بتسجّل حالتك لو حبيت، وأقترح قليل وبسبب واضح.',
+      name: 'onboardingWorkParagraph2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `انت اللي بتقرر، وبرشّحلك أدوات وكتب برا لو أنسب.`
+  String get onboardingWorkParagraph3 {
+    return Intl.message(
+      'انت اللي بتقرر، وبرشّحلك أدوات وكتب برا لو أنسب.',
+      name: 'onboardingWorkParagraph3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `العرض ده تجريبي: ردودي مبنية على قواعد بسيطة مش AI حقيقي.`
+  String get onboardingWorkDemoNote {
+    return Intl.message(
+      'العرض ده تجريبي: ردودي مبنية على قواعد بسيطة مش AI حقيقي.',
+      name: 'onboardingWorkDemoNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `كمّل`
+  String get onboardingWorkContinueButton {
+    return Intl.message(
+      'كمّل',
+      name: 'onboardingWorkContinueButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `إيه المهم ليك دلوقتي؟`
+  String get onboardingAreasTitle {
+    return Intl.message(
+      'إيه المهم ليك دلوقتي؟',
+      name: 'onboardingAreasTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اختار مجال أو أكتر (اختياري)، وبعدها لحد أولويتين. تقدر تغيّرهم بعدين.`
+  String get onboardingAreasSubtitle {
+    return Intl.message(
+      'اختار مجال أو أكتر (اختياري)، وبعدها لحد أولويتين. تقدر تغيّرهم بعدين.',
+      name: 'onboardingAreasSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `الأهم دلوقتي (لحد 2)`
+  String get onboardingPrioritiesLabel {
+    return Intl.message(
+      'الأهم دلوقتي (لحد 2)',
+      name: 'onboardingPrioritiesLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `لحد أولويتين بس`
+  String get onboardingPrioritiesMaxLimit {
+    return Intl.message(
+      'لحد أولويتين بس',
+      name: 'onboardingPrioritiesMaxLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `كمّل وأنشئ حسابك`
+  String get onboardingAreasFinishButton {
+    return Intl.message(
+      'كمّل وأنشئ حسابك',
+      name: 'onboardingAreasFinishButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `اختياراتك بتتحفظ في حسابك بعد التسجيل بس.`
+  String get onboardingAreasFooterNote {
+    return Intl.message(
+      'اختياراتك بتتحفظ في حسابك بعد التسجيل بس.',
+      name: 'onboardingAreasFooterNote',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `NIVO`
   String get authBrandName {
     return Intl.message('NIVO', name: 'authBrandName', desc: '', args: []);

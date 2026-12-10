@@ -8,7 +8,8 @@ import 'package:nivo/core/utils/shared_pref_keys.dart';
 import 'package:nivo/features/authentication/presentation/screens/create_account_screen.dart';
 import 'package:nivo/features/authentication/presentation/screens/login_screen.dart';
 import 'package:nivo/features/main_shell/presentation/views/main_shell_view.dart';
-import 'package:nivo/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:nivo/features/onboarding/data/models/onboarding_selections.dart';
+import 'package:nivo/features/onboarding/presentation/views/onboarding_view.dart';
 
 abstract class AppRouter {
   static late final GoRouter router;
@@ -34,7 +35,7 @@ abstract class AppRouter {
       routes: [
         GoRoute(
           path: Routes.onboarding,
-          builder: (context, state) => const OnboardingScreen(),
+          builder: (context, state) => const OnboardingView(),
         ),
         GoRoute(
           path: Routes.login,
@@ -47,7 +48,11 @@ abstract class AppRouter {
           path: Routes.createAccount,
           pageBuilder: (context, state) => _buildTransitionPage(
             state: state,
-            child: const CreateAccountScreen(),
+            child: CreateAccountScreen(
+              initialSelections: state.extra is OnboardingSelections
+                  ? state.extra as OnboardingSelections
+                  : null,
+            ),
           ),
         ),
         GoRoute(

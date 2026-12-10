@@ -63,6 +63,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required String fullName,
     required String email,
     required String password,
+    List<String>? activeAreas,
+    List<String>? priorities,
   }) async {
     final user = await _authService.createUserWithEmailAndPassword(
       fullName: fullName,
@@ -75,6 +77,8 @@ class AuthRepositoryImpl implements AuthRepository {
       model,
       isNewRegistration: true,
       explicitName: fullName.trim(),
+      activeAreas: activeAreas,
+      priorities: priorities,
     );
     return model;
   }
@@ -111,6 +115,8 @@ class AuthRepositoryImpl implements AuthRepository {
     AuthUserModel model, {
     required bool isNewRegistration,
     String? explicitName,
+    List<String>? activeAreas,
+    List<String>? priorities,
   }) async {
     try {
       final existing = await _firestoreService.getUserDoc(model.uid);
@@ -119,6 +125,11 @@ class AuthRepositoryImpl implements AuthRepository {
           : (model.displayName ?? '');
 
       if (existing == null || isNewRegistration) {
+        final hasOnboardingAreas =
+            activeAreas != null && activeAreas.isNotEmpty;
+        final hasOnboardingPrios =
+            priorities != null && priorities.isNotEmpty;
+
         await _firestoreService.setUserDoc(
           {
             'uid': model.uid,
@@ -132,10 +143,17 @@ class AuthRepositoryImpl implements AuthRepository {
               'locale': 'ar',
             if (existing == null || !existing.containsKey('availableHours'))
               'availableHours': 2,
-            if (existing == null || !existing.containsKey('activeAreas'))
-              'activeAreas': const ['learn', 'well', 'hab', 'fit'],
-            if (existing == null || !existing.containsKey('priorities'))
-              'priorities': const ['learn', 'well'],
+            if (hasOnboardingAreas ||
+                existing == null ||
+                !existing.containsKey('activeAreas'))
+              'activeAreas': hasOnboardingAreas
+                  ? activeAreas
+                  : const ['well', 'learn'],
+            if (hasOnboardingPrios ||
+                existing == null ||
+                !existing.containsKey('priorities'))
+              'priorities':
+                  hasOnboardingPrios ? priorities : const ['learn'],
             if (existing == null || !existing.containsKey('recPreferences'))
               'recPreferences': {
                 'interests': const ['math', 'stats', 'os'],
